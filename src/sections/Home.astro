@@ -99,12 +99,6 @@ const picks = await getHomeStream(lang, 3);
         ))}
       </p>
     </div>
-    {/* 1차 지시서: 주요 도선 버튼 — 소개 문구 바로 아래. ja 전용(/korea 가 ja 뿐) */}
-    {lang === 'ja' && (
-      <div class="wrap k-herocta">
-        <a class="btn btn--on-dark" href="/korea/"><span>訪日韓国人向けの販促支援を見る</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
-      </div>
-    )}
   </div>
 </section>
 
@@ -129,7 +123,7 @@ const picks = await getHomeStream(lang, 3);
         <p class="kflow__loop">旅アトの発信は、次のお客様の「旅マエ」につながります。</p>
       </div>
       <p class="ksvc__cta">
-        <a class="btn" href="/korea/"><span>店頭販促・購買導線の支援を見る</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
+        <a class="btn" href="/korea/"><span>訪日韓国人向けの販促支援を見る</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
       </p>
     </div>
   </section>
@@ -309,26 +303,6 @@ const picks = await getHomeStream(lang, 3);
 <ClosingCta lang={lang} koreaCta />
 
 <style>
-  /* 1차 지시서(2026-12-02) 추가분 */
-  .k-herocta { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
-  /* 첫 화면 버튼 노출 보장 — 높이가 제한된 화면에서만 히어로를 줄인다. 카피·버튼 크기는 불변.
-     검증 기준 뷰포트: 1440×900 / 390×844 / 375×667 / 320×568 (지시서 보완 2026-12-02).
-     .vhero 를 앞에 붙여 전역보다 명시도를 올린다(로드 순서 무관하게 이긴다) */
-  @media (min-width: 48rem) and (max-height: 57rem) {
-    .vhero .vhero__panels { height: 44svh; min-height: 19rem; }
-    .vhero .vhero__band { padding-block: clamp(2rem, 4vh, 2.75rem) 1rem; }
-    .vhero .k-herocta { margin-top: 1.4rem; padding-bottom: 1.8rem; }
-  }
-  @media (max-width: 48rem) {
-    .vhero .vhero__panels { height: 42svh; min-height: 14rem; }
-    .vhero .vhero__band { padding-block: 2rem .9rem; }
-    .vhero .k-herocta { margin-top: 1.3rem; padding-bottom: 1.5rem; }
-  }
-  @media (max-width: 48rem) and (max-height: 38rem) {
-    .vhero .vhero__panels { height: 31svh; min-height: 10rem; }
-    .vhero .vhero__band { padding-block: 1.2rem .6rem; }
-    .vhero .k-herocta { margin-top: .9rem; padding-bottom: 1.1rem; }
-  }
   .ksvc { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: 1fr; grid-template-areas: 'head' 'fig' 'cta'; }
   @media (min-width: 60rem) {
     .ksvc { grid-template-columns: 1.15fr 1fr; grid-template-areas: 'head fig' 'cta fig'; align-items: start; column-gap: clamp(3rem, 6vw, 5rem); }
