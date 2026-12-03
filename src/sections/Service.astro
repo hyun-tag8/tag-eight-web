@@ -70,9 +70,10 @@ const all = getCases(lang);
           <summary class="cap__head">
             <span class="cap__titles">
               <span class="cap__en">{b.title}</span>
-              <span class="cap__ja">{b.ja}</span>
-              {/* 항목을 제목에 붙인다. 떨어져 있으면 제목이 「이것만 한다」로 읽힌다 */}
+              {/* 지시서 수정2(2026-12-03): 항목 5개를 하나의 목록으로 먼저, 설명문은 그 아래 전체 폭.
+                  항목이 줄바꿈으로 설명문 아래 떨어져 그룹이 깨져 보이던 문제의 처방 */}
               <span class="cap__items">{b.items.map((it) => <span>{it}</span>)}</span>
+              <span class="cap__ja">{b.ja}</span>
             </span>
             <span class="cap__chev" aria-hidden="true"></span>
           </summary>
@@ -108,6 +109,72 @@ const all = getCases(lang);
   </div>
 </section>
 
+{/* ご依頼いただける業務 — 상품 카탈로그 v1 의 클라이언트판 (2026-12-03 대표 지시).
+    규칙(카탈로그 §6): 가격·실증마크·클라이언트명 비공개, 増分検証(가설) 제외. ja 전용 */}
+{lang === 'ja' && (
+  <section class="sec">
+    <div class="wrap">
+      <p class="seclabel">WHAT WE DO</p>
+      <h2 class="h-md team__head" style="margin-top:clamp(1.75rem,4vh,2.5rem)"><T text="調べる、つくる、届ける、測る。私たちが担う仕事です。" lang={lang} /></h2>
+      <p class="menu__note"><T text="単体でも、組み合わせでも。実施内容に合わせて、費用と期間をご提案します。" lang={lang} /></p>
+      {[
+        { g: '調べる', items: [
+          ['現地実測診断', '貴社ブランドが韓国の検索でいまどう見えているかを実測し、打ち手を設計します。'],
+          ['市場・生活者調査（韓国・台湾）', '現地の検索・SNS・コミュニティを実測し、出典つきで報告します。'],
+          ['インフルエンサー選定リサーチ', '起用前に、フォロワー純度・反応・過去案件をデータで確認します。'],
+        ]},
+        { g: 'つくる', items: [
+          ['検索設計型コンテンツ（韓国語・繁体字）', '「見つけられる場所に、読みたくなる答え」を設計・制作します。翻訳ではなく、国ごとの別設計です。'],
+          ['クリエイティブ・映像制作', '現地で伝わるコンセプト・コピー・映像。AI生成の活用を含みます。'],
+          ['リスク対応・ガイドライン', '医薬品等の表現確認、インフルエンサー起用ガイドライン、有事の対応文書まで。'],
+        ]},
+        { g: '届ける', items: [
+          ['露出から購買までの導線設計（PPL＋NAVERシーディング）', '番組内の露出から、NAVERの受け皿、派生検索語の先取り、購買までを一つの導線に。'],
+          ['インフルエンサー・KOL起用（韓国・台湾）', 'キャスティングからディレクション、現地運用、報告まで。'],
+          ['UGC公募型キャンペーン', '参加者が投稿する構造を設計し、公募から投稿完了まで運営します。'],
+          ['参加型SNSキャンペーン', '宣伝ではなく「遊び」として参加される仕掛けをつくります。'],
+          ['セレブ・タレント起用', '日本の地域と韓国タレントの組み合わせを設計します。'],
+          ['韓国メディアPR・プレスリリース', '韓国国内メディアへの配信とリレーション。'],
+          ['自治体・観光プロモーション', 'メディア×クリエイター×送客までの一貫設計。旅マエ（旅行前）から旅アト（旅行後）まで。'],
+          ['スポンサードトリップ・ファムツアー設計', 'クリエイター招聘の設計と、成果の設計。'],
+        ]},
+        { g: '測る', items: [
+          ['実測レポート', '検索量・リーチ・回答数を、第三者データで報告します。出典を示せない数字は使いません。'],
+          ['検証と改善提案', '実施後の反応を検証し、次の打ち手につなげます。'],
+        ]},
+      ].map((grp) => (
+        <>
+          <p class="menu__g">{grp.g}</p>
+          <div class={grp.g === '届ける' ? 'menu__rows menu__rows--grid' : 'menu__rows'}>
+            {grp.items.map(([t, dsc]) => (
+              <div class="menu__row">
+                <p class="menu__t"><T text={t} lang={lang} /></p>
+                <p class="menu__d"><T text={dsc} lang={lang} /></p>
+              </div>
+            ))}
+          </div>
+        </>
+      ))}
+    </div>
+  </section>
+)}
+
 <MarketLinks lang={lang} />
 
 <ClosingCta lang={lang} />
+
+<style>
+  /* ご依頼いただける業務 (2026-12-03) */
+  .menu__note { margin-top: 1rem; font-size: var(--step--1); color: var(--ink-55); }
+  .menu__g { margin-top: clamp(2.25rem, 5vh, 3.25rem); font-size: var(--step-0); font-weight: 600; letter-spacing: .08em; }
+  .menu__rows { margin-top: .9rem; border-top: 1px solid var(--ink); }
+  .menu__row { display: grid; grid-template-columns: 1fr; gap: .3rem 1.5rem; padding-block: 1.05rem; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 52rem) { .menu__row { grid-template-columns: 19rem minmax(0, 1fr); align-items: baseline; } }
+  .menu__t { font-size: var(--step-0); font-weight: 500; letter-spacing: .02em; }
+  .menu__d { font-size: var(--step--1); line-height: 1.9; color: var(--ink-55); max-width: 40em; }
+  /* 지시서 수정4: 届ける 8항목은 넓은 화면에서 2열 — 세로 길이 절반 */
+  @media (min-width: 60rem) {
+    .menu__rows--grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.75rem; }
+    .menu__rows--grid .menu__row { grid-template-columns: 1fr; align-content: start; gap: .3rem; }
+  }
+</style>

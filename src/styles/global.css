@@ -2206,12 +2206,13 @@ body {
 .capcase__title {
   margin-top: 0.6rem; font-weight: 300; font-size: var(--step-1);
   line-height: 1.5; letter-spacing: 0.02em; text-wrap: pretty;
-  max-width: 34em;
+  /* 2026-12-03 지시서 수정1: 대표 이미지가 없는 케이스는 텍스트를 전폭(최대 720px)으로 — 오른쪽 공백 해소 */
+  max-width: 45rem;
 }
 .capcase__essence {
   margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--rule);
   font-size: var(--step--1); line-height: 1.9; color: var(--ink-55); text-wrap: pretty;
-  max-width: 46em;
+  max-width: 45rem; /* 수정1과 동일 폭 */
 }
 /* 괘선이 화면 끝까지 뻗으면 본문 폭과 어긋난다 */
 .capcase__essence { border-top-color: var(--rule); }

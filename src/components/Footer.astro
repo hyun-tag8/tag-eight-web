@@ -24,7 +24,8 @@ const available = (langs ?? langsFor(path)).filter((l) => PUBLIC_LANGS.includes(
       <a class="site-footer__mark" href={localePath(lang, '/')} aria-label={company.legalNameEn}>
         <Logo variant="mark" height="0.9rem" />
       </a>
-      <span>© {year} {company.legalNameEn}</span>
+      {/* 지시서 수정5(2026-12-03): 일본어 페이지는 정식 명칭 合同会社 표기. 마크 로고는 불변 */}
+      <span>© {year} {lang === 'ja' ? company.legalName : company.legalNameEn}</span>
       <a class="site-footer__legal" href={localePath(lang, '/privacy')}>{t[lang].privacy.head}</a>
     </p>
     {available.length > 1 && (

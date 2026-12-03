@@ -13,24 +13,35 @@ const { lang } = Astro.props;
   <section class="sec">
     <div class="wrap">
       <h2 class="h-md team__head"><T text="市場別のご支援" lang={lang} /></h2>
-      <div class="guides">
-        <a class="guide" href="/korea/">
-          <span class="guide__no" aria-hidden="true">韓国</span>
-          <span class="guide__body">
-            <span class="guide__title"><T text="訪日韓国人向け ブランド・購買プロモーション" lang={lang} /></span>
-            <span class="guide__ex"><T text="旅行前の「気になる」を、日本での「体験したい」「買いたい」へ。" lang={lang} /></span>
-          </span>
-          <Arrow variant="chev" cls="guide__arw" />
+      <div class="mkts">
+        <a class="mkt-card" href="/korea/">
+          <span class="mkt-card__no">韓国</span>
+          <span class="mkt-card__title"><T text="訪日韓国人向け ブランド・購買プロモーション" lang={lang} /></span>
+          <span class="mkt-card__ex"><T text="旅行前の「気になる」を、日本での「体験したい」「買いたい」へ。" lang={lang} /></span>
+          <Arrow variant="chev" cls="mkt-card__arw" />
         </a>
-        <a class="guide" href="/korea/strategy/">
-          <span class="guide__no" aria-hidden="true">韓国</span>
-          <span class="guide__body">
-            <span class="guide__title"><T text="韓国市場 攻略設計図 — Korea Behavior Strategy" lang={lang} /></span>
-            <span class="guide__ex"><T text="「何本つくるか」から、戦略を始めない。設計図を公開しています。" lang={lang} /></span>
-          </span>
-          <Arrow variant="chev" cls="guide__arw" />
+        <a class="mkt-card" href="/korea/strategy/">
+          <span class="mkt-card__no">韓国</span>
+          <span class="mkt-card__title"><T text="韓国市場攻略設計図 — Korea Behavior Strategy" lang={lang} /></span>
+          <span class="mkt-card__ex"><T text="「何本つくるか」から、戦略を始めない。設計図を公開しています。" lang={lang} /></span>
+          <Arrow variant="chev" cls="mkt-card__arw" />
         </a>
       </div>
     </div>
   </section>
 )}
+
+<style>
+  /* 지시서 수정3(2026-12-03): 카드 인식(1px 테두리)·데스크톱 2열·문절 줄바꿈.
+     줄바꿈은 T(BudouX)의 wbr + line-break:strict. word-break:auto-phrase 지원 브라우저는 그걸 우선 */
+  .mkts { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+  @media (min-width: 52rem) { .mkts { grid-template-columns: repeat(2, minmax(22rem, 1fr)); gap: 1.25rem; } }
+  .mkt-card { position: relative; display: block; border: 1px solid var(--rule); padding: 1.5rem 3rem 1.5rem 1.6rem;
+    line-break: strict; transition: border-color .25s; }
+  @supports (word-break: auto-phrase) { .mkt-card { word-break: auto-phrase; } }
+  .mkt-card:hover { border-color: var(--ink); }
+  .mkt-card__no { display: block; font-size: var(--step--1); letter-spacing: .14em; color: var(--ink-25); }
+  .mkt-card__title { display: block; margin-top: .6rem; font-size: var(--step-0); font-weight: 500; letter-spacing: .02em; line-height: 1.6; }
+  .mkt-card__ex { display: block; margin-top: .5rem; font-size: var(--step--1); line-height: 1.85; color: var(--ink-55); }
+  :global(.mkt-card__arw) { position: absolute; right: 1.2rem; top: 1.6rem; width: .9rem; height: .9rem; color: var(--ink-25); }
+</style>
