@@ -8,8 +8,8 @@ import Arrow from './Arrow.astro';
 import T from './T.astro';
 import { t, localePath, type Lang } from '../data/i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; /** 1차 지시서(2026-12-02): 홈에서만 한국 서비스 전용 문의 링크를 추가한다 */ koreaCta?: boolean }
+const { lang, koreaCta = false } = Astro.props;
 const d = t[lang];
 ---
 <section class="sec invert closing">
@@ -29,5 +29,15 @@ const d = t[lang];
     <p class="closing__cta">
       <a class="btn btn--on-dark" href={localePath(lang, '/contact')}><span>{d.nav.contact}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
     </p>
+    {koreaCta && lang === 'ja' && (
+      <p class="closing__cta2">
+        <a class="ulink" href="/contact?s=korea"><span>自社の商品・店舗について相談する</span><Arrow variant="chev" cls="ulink__arw" /></a>
+      </p>
+    )}
   </div>
 </section>
+
+<style>
+  .closing__cta2 { margin-top: 1.5rem; }
+  .closing__cta2 .ulink { color: #fff; }
+</style>

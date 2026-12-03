@@ -1,0 +1,36 @@
+---
+/**
+ * 市場別のご支援 — 시장별 서비스 랜딩으로 가는 행 목록. CAPABILITIES·홈 공용 (2026-11-30).
+ * ja 전용(/korea 계열이 ja 뿐). /taiwan 랜딩이 생기면 이 파일에만 행을 추가한다.
+ */
+import T from './T.astro';
+import Arrow from './Arrow.astro';
+import type { Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+{lang === 'ja' && (
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="h-md team__head"><T text="市場別のご支援" lang={lang} /></h2>
+      <div class="guides">
+        <a class="guide" href="/korea/">
+          <span class="guide__no" aria-hidden="true">韓国</span>
+          <span class="guide__body">
+            <span class="guide__title"><T text="訪日韓国人向け ブランド・購買プロモーション" lang={lang} /></span>
+            <span class="guide__ex"><T text="旅行前の「気になる」を、日本での「体験したい」「買いたい」へ。" lang={lang} /></span>
+          </span>
+          <Arrow variant="chev" cls="guide__arw" />
+        </a>
+        <a class="guide" href="/korea/strategy/">
+          <span class="guide__no" aria-hidden="true">韓国</span>
+          <span class="guide__body">
+            <span class="guide__title"><T text="韓国市場 攻略設計図 — Korea Behavior Strategy" lang={lang} /></span>
+            <span class="guide__ex"><T text="「何本つくるか」から、戦略を始めない。設計図を公開しています。" lang={lang} /></span>
+          </span>
+          <Arrow variant="chev" cls="guide__arw" />
+        </a>
+      </div>
+    </div>
+  </section>
+)}

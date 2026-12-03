@@ -32,8 +32,12 @@ const FORM_ACTION = '/api/contact';
  *   프리필에 필요한 「기사ID → 用件·제목」 대응표는 빌드 시 만들어 data 속성으로 넘긴다.
  */
 const posts = await getPosts(lang);
-const PREFILL = Object.fromEntries(
-  posts.map((e) => [
+const PREFILL = Object.fromEntries([
+  /* 서비스 랜딩(/korea)발 문의 — 1차 지시서 보완(2026-12-02).
+     ご用件만 「韓国のご相談」으로 기본 선택(변경 가능), 相談内容은 비워 둔다.
+     일반 /contact(s 없음)는 기존 플레이스홀더 그대로. */
+  ['korea', { s: f.subjects[0], t: '' }],
+  ...posts.map((e) => [
     e.data.postId,
     {
       /* 기사의 분류로 用件을 고른다. guide 는 어느 시장인지 알 수 없으므로 비운다.
@@ -41,8 +45,8 @@ const PREFILL = Object.fromEntries(
       s: e.data.category === 'taiwan' ? f.subjects[1] : e.data.category === 'korea' ? f.subjects[0] : '',
       t: e.data.title,
     },
-  ])
-);
+  ]),
+]);
 ---
 {/* 지도 패널 — 왼쪽에 위치와 연락처, 오른쪽에 폼 카드.
     이전에는 머리 → 오피스 사진 → 연락처 → 폼 순으로 쌓여 3293px(3화면)였다.
@@ -191,7 +195,7 @@ const PREFILL = Object.fromEntries(
         if (sel && hit.s) sel.value = hit.s;
         const msg = document.getElementById('cf-message') as HTMLTextAreaElement | null;
         // 이미 쓰던 내용이 있으면 덮지 않는다(뒤로가기로 돌아온 경우)
-        if (msg && !msg.value) msg.value = hit.t + '\n\n';
+        if (msg && !msg.value && hit.t) msg.value = hit.t + '\n\n';
       }
     } catch { /* 대응표가 깨져도 폼 자체는 살려 둔다 */ }
   }
