@@ -6,7 +6,8 @@
 import T from '../components/T.astro';
 import Arrow from '../components/Arrow.astro';
 import ClosingCta from '../components/ClosingCta.astro';
-import { t, localePath, type Lang } from '../data/i18n';
+import { t, localePath, langMeta, type Lang } from '../data/i18n';
+import { company } from '../data/company';
 import { render } from 'astro:content';
 import { fmtDate, getByCategory, CAT_SLUG, type Post, type Category } from '../lib/insight';
 
@@ -48,7 +49,40 @@ const recs = siblings.filter((e) => e.data.postId !== post.data.postId).slice(0,
      직접 정규식으로 긁으면 코드블록 안의 # 까지 잡힌다. */
 const { headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
+
+/* Article 구조화 데이터 (0005-01, 2026-12-09)
+   「언제·누가 쓴 글인가」를 기계가 읽게 한다. 템플릿에 두므로 기존 기사 전부에 소급된다.
+   author 는 회사(Organization). 실명 저자 도입은 경영 판단 — 정해지면 Person 으로 바꾼다.
+   dateModified 는 넣지 않는다. 수정일 필드가 없는데 게시일을 복사하면 거짓 신호가 된다.
+   URL 은 Head.astro 의 canonical 과 같은 규칙(말미 슬래시). */
+const site = Astro.site ?? new URL(company.url);
+const postUrl = (() => {
+  const u = new URL(localePath(lang, `/insight/${post.data.postId}`), site);
+  if (!u.pathname.endsWith('/')) u.pathname += '/';
+  return u.toString();
+})();
+const org = {
+  '@type': 'Organization',
+  name: company.legalName,
+  alternateName: company.legalNameEn,
+  url: company.url,
+};
+const articleLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  ...(post.data.excerpt ? { description: post.data.excerpt } : {}),
+  datePublished: post.data.date.toISOString().slice(0, 10),
+  inLanguage: langMeta[lang].htmlLang,
+  image: [new URL(post.data.cover ?? '/og.jpg', site).toString()],
+  mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+  url: postUrl,
+  author: org,
+  publisher: { ...org, logo: { '@type': 'ImageObject', url: `${company.url}/og.jpg` } },
+  ...(post.data.tags.length ? { keywords: post.data.tags.join(', ') } : {}),
+});
 ---
+<script type="application/ld+json" is:inline set:html={articleLd} />
 <article data-layout="post-v199">
   <header class="case-head">
     <div class="wrap">

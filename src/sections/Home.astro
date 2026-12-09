@@ -32,6 +32,25 @@ const panels = [
   { key: 'taipei', label: 'TAIWAN', city: 'TAIPEI', tz: 'Asia/Taipei', zone: 'CST' },
 ];
 const svcImg = ['think', 'create', 'activate'];
+/* 서비스 3블록 사진의 alt (0005-01, 2026-12-09). 사진에 실제로 보이는 것만 적는다.
+   링크 자체는 aria-label 로 이름이 붙지만, 이미지 검색·크롤러는 alt 를 읽는다. */
+const svcAlt: Record<Lang, string[]> = {
+  ja: [
+    'ワイヤーフレームと付箋が並ぶボードで、企画の構成を検討している様子',
+    'カメラを置いた作業机で、レイアウトのラフスケッチを手描きしている手元',
+    '商業施設のポップアップ売場で、来場者が商品をスマートフォンで撮影している様子',
+  ],
+  ko: [
+    '와이어프레임과 포스트잇이 붙은 보드 앞에서 기획 구성을 검토하는 모습',
+    '카메라가 놓인 작업 책상에서 레이아웃 러프 스케치를 손으로 그리는 모습',
+    '상업시설 팝업 매장에서 방문객이 상품을 스마트폰으로 촬영하는 모습',
+  ],
+  'zh-tw': [
+    '在貼滿線框圖與便利貼的白板前，檢討企劃架構的情景',
+    '在放著相機的工作桌上，手繪版面草圖的情景',
+    '商場快閃櫃位中，來客以手機拍攝商品的情景',
+  ],
+};
 
 /* 홈에 띄울 3건 — 분류마다 최신 1건씩.
    「최신 3건」으로 뽑으면 한국 글만 3개 뜨는 날이 생기고,
@@ -201,7 +220,7 @@ const picks = await getHomeStream(lang, 3);
             <img
               src={`/img/work-${svcImg[i]}-sm.webp`}
               width="700" height="467"
-              alt="" loading="lazy" decoding="async"
+              alt={svcAlt[lang][i]} loading="lazy" decoding="async"
             />
           </figure>
           <p class="svc-brief__meta">
