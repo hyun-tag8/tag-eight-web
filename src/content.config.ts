@@ -24,6 +24,8 @@ const insight = defineCollection({
     /** 목록·메타 설명에 쓰는 한 줄 */
     excerpt: z.string().optional(),
     date: z.coerce.date(),
+    /** Verified first-publication timestamp only; never infer a time from date. */
+    publishedAt: z.string().datetime({ offset: true }).optional(),
     /**
      * 분류. 페이지 안에서 자리가 갈린다.
      *   guide  → 상단 「常設」 블록. 검색 착지점이 되는 해설 기사
