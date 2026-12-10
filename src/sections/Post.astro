@@ -72,7 +72,9 @@ const articleLd = JSON.stringify({
   '@type': 'Article',
   headline: post.data.title,
   ...(post.data.excerpt ? { description: post.data.excerpt } : {}),
-  datePublished: post.data.date.toISOString().slice(0, 10),
+  // Calendar-only dates do not establish a publication time. Keep the visible date;
+  // emit Google's optional DateTime only when an explicit, timezone-aware value exists.
+  ...(post.data.publishedAt ? { datePublished: post.data.publishedAt } : {}),
   inLanguage: langMeta[lang].htmlLang,
   image: [new URL(post.data.cover ?? '/og.jpg', site).toString()],
   mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
