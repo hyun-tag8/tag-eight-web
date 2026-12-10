@@ -78,7 +78,7 @@ const articleLd = JSON.stringify({
   mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
   url: postUrl,
   author: org,
-  publisher: { ...org, logo: { '@type': 'ImageObject', url: `${company.url}/og.jpg` } },
+  publisher: org,
   ...(post.data.tags.length ? { keywords: post.data.tags.join(', ') } : {}),
 });
 ---
