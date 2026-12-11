@@ -96,6 +96,8 @@ const PREFILL = Object.fromEntries([
         {/* 유입 출처 — ?s= 파라미터 · 직전 페이지 · 최초 외부 referrer. 스크립트가 채운다.
             GA4 없이 「어느 페이지·어느 채널이 문의를 만들었나」를 통지 메일로 받기 위한 것 (2026-09-07) */}
         <input type="hidden" name="_src" id="cf-src" value="" />
+        {/* 표시 시각(base36 ms). 3초 미만 송신은 봇으로 보고 서버가 버린다 (2026-12-11) */}
+        <input type="hidden" name="_t" id="cf-t" value="" />
         {/* 봇 트랩. 사람에게는 보이지 않는다 */}
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="cform__trap" aria-hidden="true" />
 
@@ -173,6 +175,9 @@ const PREFILL = Object.fromEntries([
   }
 
   const src = q.get('s');
+
+  const tEl = document.getElementById('cf-t') as HTMLInputElement | null;
+  if (tEl) tEl.value = Date.now().toString(36);
 
   /* 출처 필드 — s 파라미터 / 직전 페이지 / 최초 외부 유입(세션 보존).
      sessionStorage 가 막힌 환경에서도 폼은 살아야 하므로 전부 try 로 감싼다 */

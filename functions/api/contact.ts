@@ -108,6 +108,41 @@ const FIELD: Record<Lang, Record<string, string>> = {
   'zh-TW': { company: '公司／團體名稱', name: '姓名', email: '電子郵件', subject: '諮詢類型', message: '訊息' },
 };
 
+/**
+ * 営業・スパム判定 (2026-12-11)
+ * ----------------------------------------------------------------
+ * Turnstile は「ボットかどうか」しか見ない。2026-10〜12 に届いた不要な問い合わせの大半は
+ * 人間(またはフォーム営業代行)が手で送った営業文で、Turnstile を正規に通過している。
+ * → ここでは捨てずに「印を付ける」だけにする。誤判定で本物の相談を失うほうが高くつく。
+ *   印が付いた通知は件名に【要確認】が付き、自動応答は送らない(営業リストへの「生存確認」を返さない)。
+ */
+const SALES_PATTERNS: [RegExp, string][] = [
+  [/配信停止|配信不要|配信を?希望されない|案内停止|停止をご希望|unsubscribe|opt[- ]?out/i, '配信停止文言'],
+  [/突然のご連絡(を)?失礼|突然のメール失礼|突然のご連絡(を)?お許し/, '営業定型文'],
+  [/弊社(サービス|では).{0,40}(ご提案|ご紹介|ご案内)/, '営業定型文'],
+];
+
+/** 用件 select の選択肢(src/data/i18n.ts の subjects と同じ)。これ以外は直接 POST の証拠 */
+const SUBJECTS = new Set([
+  '韓国のご相談', '台湾のご相談', '日本のご相談', '採用について', 'その他',
+  '한국 관련 상담', '대만 관련 상담', '일본 관련 상담', '채용 문의', '기타',
+  '韓國相關洽詢', '台灣相關洽詢', '日本相關洽詢', '徵才相關', '其他',
+]);
+
+function suspicion(message: string, company: string, name: string, subject: string): string[] {
+  const why: string[] = [];
+  if (!SUBJECTS.has(subject)) why.push('用件が選択肢外');
+  // 名前・会社名に URL = 自動応答を踏み台にして第三者へ宣伝文を送らせる手口
+  if (/https?:|www\.|\.(com|net|xyz|top|ru|de)\b/i.test(company + ' ' + name)) why.push('名前/会社名にURL');
+  for (const [re, label] of SALES_PATTERNS) if (re.test(message) && !why.includes(label)) why.push(label);
+  const urls = message.match(/https?:\/\/\S+/gi) ?? [];
+  if (urls.length >= 3) why.push(`URL${urls.length}件`);
+  // 日本語・韓国語・中国語が一文字もない本文に URL = 海外スパムの典型(12-10 dsas/renta)
+  const cjk = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+  if (urls.length && !cjk.test(message + company + name)) why.push('CJKなし+URL');
+  return why;
+}
+
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
@@ -200,9 +235,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // 봇에게는 성공한 것처럼 보여주고 실제로는 보내지 않는다.
     if (clean(form.get('_gotcha'), 50)) return back('/contact/thanks/');
 
+    // 入力時間チェック — ページ表示(_t)から3秒未満の送信は人間には無理。ボットとして黙って捨てる。
+    // _t が無い(古いキャッシュのページ等)ときは判定しない。
+    const t0 = parseInt(clean(form.get('_t'), 20), 36);
+    if (Number.isFinite(t0) && t0 > 0 && Date.now() - t0 < 3000) return back('/contact/thanks/');
+
+    let ts = 'skipped';
+
     // ⚠ Cloudflare Turnstile 검증 — 허니팟을 통과하는 봇을 여기서 막는다.
     //   SECRET 이 설정돼 있을 때만 검사한다. 미설정이면 종전대로 통과(폼이 죽지 않게).
-    if (env.TURNSTILE_SECRET) {
+    if (!env.TURNSTILE_SECRET) {
+      // ⚠ 秘密鍵が消えると Turnstile 検証が丸ごと無効になる(フォームを止めないための fail-open)。
+      //   黙って緩まないよう、ログと通知メールの両方に残す。
+      console.error('[contact] TURNSTILE_SECRET 未設定 — Turnstile 検証をスキップしている');
+    } else {
       const token = clean(form.get('cf-turnstile-response'), 2048);
       // 토큰이 아예 없는 요청 = 폼을 거치지 않은 직접 POST. 그 자리에서 끝낸다.
       // (2026-09-02 스팸: ご相談内容「???」— select 로는 나올 수 없는 값 = 직접 POST 의 증거)
@@ -217,6 +263,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         const out = (await r.json()) as { success?: boolean };
         // ⚠ 09-01 판의 버그: out 을 받아놓고 success 를 확인하지 않아 검증이 무효였다.
         if (!out.success) return back('/contact/?e=1');
+        ts = 'ok';
       } catch {
         return back('/contact/?e=1');
       }
@@ -239,6 +286,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // 클라이언트 required 는 우회되므로 서버에서도 막는다.
     if (!subject) return back('/contact/?e=1');
 
+    const flags = suspicion(message, company, name, subject);
+
     const send = makeSender(env);
     const to = env.MAIL_TO || 'info@tag-8.com';
     const { name: fromName, email: fromEmail } = parseFrom(env.MAIL_FROM || 'TAG EIGHT <no-reply@tag-8.com>');
@@ -251,6 +300,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       [L.subject, subject || '—'],
       [L.message, message || '—'],
     ];
+    const cell = ([k, v]: string[]) =>
+      `<tr><th align="left" style="padding:8px 16px 8px 0;vertical-align:top;color:#6b6b6a;font-weight:400;white-space:nowrap">${esc(
+        k
+      )}</th><td style="padding:8px 0;color:#0b0b0a">${esc(v).replace(/\n/g, '<br>')}</td></tr>`;
+    // 自動応答には自由記述(メッセージ)を載せない。載せると、他人のアドレスを入れて送信するだけで
+    // 当社の Workspace から任意の宣伝文を第三者へ送らせることができてしまう(踏み台化)。
+    const replyTable = rows.slice(0, 4).map(cell).join('');
     const table = rows
       .map(
         ([k, v]) =>
@@ -266,14 +322,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       fromEmail,
       to,
       replyTo: email,
-      subject: `【サイト問い合わせ】${subject}｜${company} / ${name}`,
+      subject: `${flags.length ? '【要確認】' : ''}【サイト問い合わせ】${subject}｜${company} / ${name}`,
       html: `<div style="font-family:sans-serif;font-size:14px;line-height:1.8"><table>${table}</table>
-        <p style="margin-top:24px;color:#adadad;font-size:12px">lang: ${lang} / ${new Date().toISOString()}${src ? `<br>流入: ${esc(src)}` : ''}</p></div>`,
+        <p style="margin-top:24px;color:#adadad;font-size:12px">lang: ${lang} / ${new Date().toISOString()}${src ? `<br>流入: ${esc(src)}` : ''}<br>Turnstile: ${ts === 'ok' ? 'ok' : '⚠ 未検証(TURNSTILE_SECRET 未設定)'}${flags.length ? `<br>判定: ${esc(flags.join(' / '))}(自動応答は送信していません)` : ''}</p></div>`,
     });
 
-    // ② 자동응답
+    // ② 자동응답 — 営業・スパム判定に掛かったものには返さない
     const R = REPLY[lang];
-    await send({
+    if (!flags.length) await send({
       fromName,
       fromEmail,
       to: email,
@@ -282,7 +338,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       html: `<div style="font-family:sans-serif;font-size:14px;line-height:1.9;color:#333">
         <p>${esc(R.greet(name))}</p>
         ${R.body.map((p) => `<p>${esc(p)}</p>`).join('')}
-        <table style="margin:24px 0;border-top:1px solid #e6e6e6;padding-top:16px">${table}</table>
+        <table style="margin:24px 0;border-top:1px solid #e6e6e6;padding-top:16px">${replyTable}</table>
         <p style="color:#6b6b6a;font-size:12px;line-height:1.8;border-top:1px solid #e6e6e6;padding-top:16px">
           ${R.sign.map(esc).join('<br>')}
         </p></div>`,
