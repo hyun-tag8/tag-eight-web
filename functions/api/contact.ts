@@ -122,8 +122,18 @@ const SALES_PATTERNS: [RegExp, string][] = [
   [/弊社(サービス|では).{0,40}(ご提案|ご紹介|ご案内)/, '営業定型文'],
 ];
 
-function suspicion(message: string, company: string, name: string): string[] {
+/** 用件 select の選択肢(src/data/i18n.ts の subjects と同じ)。これ以外は直接 POST の証拠 */
+const SUBJECTS = new Set([
+  '韓国のご相談', '台湾のご相談', '日本のご相談', '採用について', 'その他',
+  '한국 관련 상담', '대만 관련 상담', '일본 관련 상담', '채용 문의', '기타',
+  '韓國相關洽詢', '台灣相關洽詢', '日本相關洽詢', '徵才相關', '其他',
+]);
+
+function suspicion(message: string, company: string, name: string, subject: string): string[] {
   const why: string[] = [];
+  if (!SUBJECTS.has(subject)) why.push('用件が選択肢外');
+  // 名前・会社名に URL = 自動応答を踏み台にして第三者へ宣伝文を送らせる手口
+  if (/https?:|www\.|\.(com|net|xyz|top|ru|de)\b/i.test(company + ' ' + name)) why.push('名前/会社名にURL');
   for (const [re, label] of SALES_PATTERNS) if (re.test(message) && !why.includes(label)) why.push(label);
   const urls = message.match(/https?:\/\/\S+/gi) ?? [];
   if (urls.length >= 3) why.push(`URL${urls.length}件`);
@@ -276,7 +286,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // 클라이언트 required 는 우회되므로 서버에서도 막는다.
     if (!subject) return back('/contact/?e=1');
 
-    const flags = suspicion(message, company, name);
+    const flags = suspicion(message, company, name, subject);
 
     const send = makeSender(env);
     const to = env.MAIL_TO || 'info@tag-8.com';
@@ -290,6 +300,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       [L.subject, subject || '—'],
       [L.message, message || '—'],
     ];
+    const cell = ([k, v]: string[]) =>
+      `<tr><th align="left" style="padding:8px 16px 8px 0;vertical-align:top;color:#6b6b6a;font-weight:400;white-space:nowrap">${esc(
+        k
+      )}</th><td style="padding:8px 0;color:#0b0b0a">${esc(v).replace(/\n/g, '<br>')}</td></tr>`;
+    // 自動応答には自由記述(メッセージ)を載せない。載せると、他人のアドレスを入れて送信するだけで
+    // 当社の Workspace から任意の宣伝文を第三者へ送らせることができてしまう(踏み台化)。
+    const replyTable = rows.slice(0, 4).map(cell).join('');
     const table = rows
       .map(
         ([k, v]) =>
@@ -321,7 +338,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       html: `<div style="font-family:sans-serif;font-size:14px;line-height:1.9;color:#333">
         <p>${esc(R.greet(name))}</p>
         ${R.body.map((p) => `<p>${esc(p)}</p>`).join('')}
-        <table style="margin:24px 0;border-top:1px solid #e6e6e6;padding-top:16px">${table}</table>
+        <table style="margin:24px 0;border-top:1px solid #e6e6e6;padding-top:16px">${replyTable}</table>
         <p style="color:#6b6b6a;font-size:12px;line-height:1.8;border-top:1px solid #e6e6e6;padding-top:16px">
           ${R.sign.map(esc).join('<br>')}
         </p></div>`,
