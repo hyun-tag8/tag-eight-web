@@ -2,7 +2,7 @@
 lang: ja
 category: korea
 postId: naver-ai-answers
-title: NAVERのAI回答に、自社の情報はどう届いているか
+title: NAVERのAI検索で、公式案内が正しく伝わるかを確かめる
 date: 2026-12-11
 excerpt: NAVERのAI回答で、自社の施設や商品の情報は正しく伝わっているか。出典と広告を分けて確認し、公式案内で見直すべき点を整理します。
 tags:
