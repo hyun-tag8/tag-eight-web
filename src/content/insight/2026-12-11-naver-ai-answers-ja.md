@@ -4,7 +4,11 @@ category: korea
 postId: naver-ai-answers
 title: NAVERのAI回答に、自社の情報はどう届いているか
 date: 2026-12-11
-tags: []
+excerpt: NAVERのAI回答で、自社の施設や商品の情報は正しく伝わっているか。出典と広告を分けて確認し、公式案内で見直すべき点を整理します。
+tags:
+  - NAVER
+  - AI検索
+  - 韓国市場
 promo: false
 featured: false
 draft: false
@@ -42,4 +46,3 @@ NAVERは、統合検索のAIブリーフィング内テキスト広告と、シ�
 ### 参考資料
 
 - 出典：NAVER広告公式告知 <https://ads.naver.com/notice/31888> 、 <https://ads.naver.com/notice/35690> 、 <https://ads.naver.com/notice/35807>
-- 実測記録：<https://drive.google.com/file/d/1G6kTl4_weuFi1USQbHNKHmL6hda5yQWZ/view>
