@@ -2089,6 +2089,24 @@ body {
 .btn--on-dark { color: #fff; }
 .btn--on-dark:hover { background: #fff; color: var(--ink); }
 
+/* 채운 버튼 — 페이지 말미의 「다음으로」 도선. 흰 바탕 위에서 테두리 박스만으로는
+   본문과 무게가 같아 지나친다(2026-12-11 동현 확인). 검정으로 채우고
+   호버하면 흰 바탕으로 반전 — 평상시/호버가 .btn 의 정확한 역상이다.
+   일본어 라벨이라 대문자·넓은 자간 대신 CJK 서체를 쓰고,
+   꺾쇠는 처음부터 보인다(채운 면 안이라 선이 두 겹이 되지 않는다).
+   ⚠ .btn.btn--solid 두 단계 — 뒤에 오는 좁은 화면용 .btn 규칙에 자간이 덮이지 않게. */
+.btn.btn--solid {
+  background: var(--ink); color: var(--white); border-color: var(--ink);
+  font-family: var(--cjk); letter-spacing: .08em; text-transform: none;
+}
+.btn--solid .btn__slot { width: .55rem; margin-left: 1rem; opacity: 1; }
+.btn--solid .btn__arrow { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.btn--solid:hover { background: var(--white); color: var(--ink); }
+.btn--solid:hover .btn__arrow { transform: translateX(3px); }
+/* 라벨 확대는 끈다 — 꺾쇠가 상주하므로 커진 글자가 꺾쇠에 붙는다. 움직임은 꺾쇠가 맡는다 */
+.btn--solid:hover > span:not(.btn__arrow):not(.btn__slot) { transform: none; }
+.btn--solid:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) {
   .btn > span, .btn__arrow, .btn__slot { transition: none; }
   .btn:hover > span:not(.btn__arrow):not(.btn__slot) { transform: none; }
