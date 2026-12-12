@@ -44,6 +44,8 @@
  *                    ※ Apps Script 경로에서는 이름만 쓰이고 주소는 Workspace 계정이 된다
  */
 
+import { t as siteText } from '../../src/data/i18n';
+
 interface Env {
   GAS_URL?: string;
   GAS_TOKEN?: string;
@@ -122,16 +124,14 @@ const SALES_PATTERNS: [RegExp, string][] = [
   [/弊社(サービス|では).{0,40}(ご提案|ご紹介|ご案内)/, '営業定型文'],
 ];
 
-/** 用件 select の選択肢(src/data/i18n.ts の subjects と同じ)。これ以外は直接 POST の証拠 */
-const SUBJECTS = new Set([
-  '韓国のご相談', '台湾のご相談', '日本のご相談', '採用について', 'その他',
-  '한국 관련 상담', '대만 관련 상담', '일본 관련 상담', '채용 문의', '기타',
-  '韓國相關洽詢', '台灣相關洽詢', '日本相關洽詢', '徵才相關', '其他',
-]);
+/**
+ * 用件 select の選択肢。サイトの文言(src/data/i18n.ts)から直接読むので、選択肢を変えてもずれない。
+ * これ以外の値はフォームを経由していない証拠 → 2026-12-12 から通知せず破棄する(下記 onRequestPost)。
+ */
+const SUBJECTS = new Set(Object.values(siteText).flatMap((d) => d.contact.f.subjects));
 
-function suspicion(message: string, company: string, name: string, subject: string): string[] {
+function suspicion(message: string, company: string, name: string): string[] {
   const why: string[] = [];
-  if (!SUBJECTS.has(subject)) why.push('用件が選択肢外');
   // 名前・会社名に URL = 自動応答を踏み台にして第三者へ宣伝文を送らせる手口
   if (/https?:|www\.|\.(com|net|xyz|top|ru|de)\b/i.test(company + ' ' + name)) why.push('名前/会社名にURL');
   for (const [re, label] of SALES_PATTERNS) if (re.test(message) && !why.includes(label)) why.push(label);
@@ -286,7 +286,26 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     // 클라이언트 required 는 우회되므로 서버에서도 막는다.
     if (!subject) return back('/contact/?e=1');
 
-    const flags = suspicion(message, company, name, subject);
+    // 用件が選択肢外(「??????」等) = select を通っていない送信。通知も自動応答も送らず破棄する。
+    // 送信者には通常の完了画面を返し、弾かれたことを悟らせない。
+    // 監査用に Pages Functions のログ(Cloudflare ダッシュボード → Functions → Real-time Logs)へ残す。
+    if (!SUBJECTS.has(subject)) {
+      console.warn(
+        '[contact] dropped: subject not in options',
+        JSON.stringify({
+          at: new Date().toISOString(),
+          ip: request.headers.get('CF-Connecting-IP') || '',
+          country: request.headers.get('CF-IPCountry') || '',
+          subject: subject.slice(0, 40),
+          company: company.slice(0, 40),
+          emailDomain: email.split('@')[1] || '',
+          turnstile: ts,
+        })
+      );
+      return back('/contact/thanks/');
+    }
+
+    const flags = suspicion(message, company, name);
 
     const send = makeSender(env);
     const to = env.MAIL_TO || 'info@tag-8.com';
