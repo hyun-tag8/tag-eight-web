@@ -49,6 +49,12 @@ draft: false
 .a01-shot{margin:2.4rem 0}
 .a01-shot img{display:block;width:100%;height:auto;object-fit:contain;filter:none;border:1px solid rgba(11,11,10,.14)}
 .a01-shot--tall img{max-width:420px;margin:0 auto}
+.prose a.a01-cta{display:inline-flex;align-items:center;gap:.7em;margin-top:1.4rem;border:1px solid #B5502E;color:#B5502E;border-radius:999px;padding:.95rem 1.9rem;font-size:.88rem;font-weight:500;letter-spacing:.02em;text-decoration:none;background-image:none;box-shadow:none;transition:background-color .25s ease,color .25s ease}
+.prose a.a01-cta::after{content:"";width:.48em;height:.48em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none}
+.prose a.a01-cta:hover{background-color:#B5502E;color:#fff}
+.prose .a01-ask{color:#B5502E;font-weight:500}
+.a01-ref{font-size:.8rem;line-height:1.8;color:rgba(11,11,10,.62)}
+.a01-ref p{margin:.6rem 0}
 </style>
 
 <p class="a01-sub">韓国消費者の購買行動から考える、これからのコンテンツ設計</p>
@@ -279,9 +285,15 @@ AI検索時代に必要なのは、コンテンツを増やすことだけでは
 
 その出発点となるのは、企業が何を伝えたいかだけでなく、消費者が何を知りたいかという視点です。
 
-韓国の消費者が、御社のブランド名をもう一度検索したとき、そこには、選ぶために必要な情報が揃っているでしょうか。
+<p class="a01-ask">韓国の消費者が、御社のブランド名をもう一度検索したとき、そこには、選ぶために必要な情報が揃っているでしょうか。</p>
+
+<p>ブランド名や商品名をお知らせいただければ、韓国語で検索したときにどのような情報が表示されるのか、まず一緒に確かめます。</p>
+
+<a class="a01-cta" href="/contact/?s=korea-ai-search-content-strategy">韓国での検索結果を一緒に確かめる</a>
 
 ## 参考資料・調査について
+
+<div class="a01-ref">
 
 Criteo（2026年11月30日）<br>
 「2026 하반기 한국 소비자 트렌드: AI 활용부터 구매 행태까지 데이터로 살펴보기」<br>
@@ -290,3 +302,5 @@ Criteo（2026年11月30日）<br>
 2026年9月に実施されたグローバル消費者調査に基づく韓国市場の分析です。
 
 なお、ホテルおよびスキンケア商品の事例は、訪日韓国人向けコンテンツ設計の考え方を説明するための仮想例であり、実際の予約・購買行動を追跡した調査結果ではありません。
+
+</div>
