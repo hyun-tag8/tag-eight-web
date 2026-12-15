@@ -39,7 +39,7 @@ draft: false
 .a01-row .v{font-size:.86rem;font-weight:500;text-align:right;white-space:nowrap}
 @media(max-width:560px){.a01-row{grid-template-columns:minmax(0,1fr) 3em;gap:.35rem .6rem}.a01-row .k{grid-column:1/3}.a01-track{grid-column:1/2}}
 .a01-lbl{margin:0 0 .6rem;font-size:.78rem;font-weight:500;letter-spacing:.04em}
-.prose .a01-fig figcaption.a01-cap,.a01-cap{margin:.9rem 0 0;text-align:left;font-size:.73rem;line-height:1.75;color:rgba(11,11,10,.62)}
+.prose .a01-fig figcaption.a01-cap,.prose .a01-shot figcaption.a01-cap,.a01-cap{margin:.9rem 0 0;text-align:left;font-size:.73rem;line-height:1.75;color:rgba(11,11,10,.62)}
 .prose .a01-tbl{font-size:.84rem;width:100%}
 .prose .a01-tbl td,.prose .a01-tbl th{white-space:normal;vertical-align:top}
 .prose .a01-tbl td:first-child,.prose .a01-tbl th:first-child{white-space:nowrap}
@@ -90,7 +90,7 @@ Criteoが2026年11月に公開した韓国消費者に関する調査では、�
 <li><span>レビューや評価を追加で確認</span><b>54%</b></li>
 <li><span>購入前に複数のチャネルを行き来して情報収集</span><b>54%</b></li>
 </ul>
-<p class="a01-src">出典：Criteo「2026年下半期 韓国消費者トレンド」（2026年11月30日公開）。ChatGPT・Geminiの利用率は過去1年間についての回答。</p>
+<p class="a01-src">出典：Criteo 韓国消費者調査（2026年11月）</p>
 </div>
 
 <figure class="a01-fig" aria-labelledby="a01-f1">
@@ -98,7 +98,7 @@ Criteoが2026年11月に公開した韓国消費者に関する調査では、�
 <div class="a01-row"><span class="k">AI推薦ブランドを再検索</span><span class="a01-track"><i class="a01-fill" style="width:55%"></i></span><span class="v">55%</span></div>
 <div class="a01-row"><span class="k">レビュー・評価を確認</span><span class="a01-track"><i class="a01-fill" style="width:54%"></i></span><span class="v">54%</span></div>
 <div class="a01-row"><span class="k">AIで新商品を発見</span><span class="a01-track"><i class="a01-fill" style="width:27%"></i></span><span class="v">27%</span></div>
-<figcaption class="a01-cap">出典：Criteo（2026年11月30日）。設問ごとの回答割合であり、同一の購買行動の順序を示すものではありません。</figcaption>
+<figcaption class="a01-cap">出典：Criteo（2026年11月）</figcaption>
 </figure>
 
 AIが新たな商品発見の接点になる一方で、従来の検索エンジンやレビューも、購入を検討する際の情報源として利用されていることが分かります。
@@ -142,7 +142,7 @@ AI検索への関心が高まる中、GEO（Generative Engine Optimization）と
 
 <figure class="a01-shot">
 <img src="/img/insight/2026-12-15-korea-ai-search-chatgpt-hotel.webp" alt="韓国語でChatGPTに温泉ホテルのおすすめを質問した回答画面" width="1600" height="1473" loading="lazy">
-<figcaption class="a01-cap">2026年12月時点・ChatGPTの回答画面（韓国語の質問例）。回答内容はAIによる生成例であり、当社や特定施設の評価・推薦ではありません。</figcaption>
+<figcaption class="a01-cap">ChatGPTの回答画面（2026年12月・回答は一例）</figcaption>
 </figure>
 
 AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿泊施設に出会うことができます。
@@ -155,7 +155,7 @@ AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿
 
 <figure class="a01-shot a01-shot--tall">
 <img src="/img/insight/2026-12-15-korea-ai-search-naver-hotel.webp" alt="AIで知ったホテル名をNAVERで再検索したモバイル画面" width="900" height="1469" loading="lazy">
-<figcaption class="a01-cap">2026年12月時点・NAVERモバイル検索画面。AIで知ったホテル名を再検索した例。価格・評点は検索時点の表示です。</figcaption>
+<figcaption class="a01-cap">NAVERの検索画面（2026年12月）</figcaption>
 </figure>
 
 例えば、美しい露天風呂を紹介する動画は、ホテルへの興味や憧れを生み出すきっかけになります。
@@ -180,7 +180,7 @@ AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿
 
 <figure class="a01-shot">
 <img src="/img/insight/2026-12-15-korea-ai-search-ai-skincare.webp" alt="韓国語で生成AIにビタミンC配合スキンケア商品を質問した回答画面" width="1600" height="913" loading="lazy">
-<figcaption class="a01-cap">2026年12月時点・生成AIの回答画面（韓国語）。画面内の効能に関する記述は伏せています。回答内容はAIによる生成例であり、特定商品の評価・推薦ではありません。</figcaption>
+<figcaption class="a01-cap">生成AIの回答画面（2026年12月・回答は一例）</figcaption>
 </figure>
 
 AIを通じて商品を知ったとしても、消費者はさらに情報を確かめたいと考えるかもしれません。
@@ -226,8 +226,7 @@ AIを通じて商品を知ったとしても、消費者はさらに情報を確
 <tr><td>比較</td><td data-l="ホテル">立地、客室、食事、料金</td><td data-l="商品">成分、容量、価格、使用方法</td></tr>
 <tr><td>選択</td><td data-l="ホテル">予約方法、キャンセル条件</td><td data-l="商品">販売店舗、免税条件、購入方法</td></tr>
 </tbody></table>
-<p class="a01-src">TAG EIGHTによるコンテンツ設計例。実際の消費者行動を追跡した結果ではありません。</p>
-<figcaption class="a01-cap">TAG EIGHTによる情報設計の概念図。消費者の実際の行動順序を示すものではありません。</figcaption>
+<figcaption class="a01-cap">TAG EIGHTによる概念図</figcaption>
 </figure>
 
 もちろん、すべての消費者が「発見・検証・比較・選択」という順序で行動するわけではありません。
