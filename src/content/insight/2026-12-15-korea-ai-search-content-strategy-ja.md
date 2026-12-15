@@ -4,7 +4,7 @@ category: korea
 postId: korea-ai-search-content-strategy
 title: AIで見つけた商品を、なぜもう一度検索するのか？
 seoTitle: AI検索と韓国消費者の購買行動｜TAG EIGHT
-description: AIで商品を見つけた後、韓国消費者の55%が再検索。ホテルとスキンケア商品を例に、訪日韓国人向けマーケティングで見直したいコンテンツ設計を解説します。
+description: AIがすすめたブランドを、購入前に検索エンジンで調べ直す韓国消費者は55%。ホテルとスキンケア商品を例に、訪日韓国人向けマーケティングで見直したいコンテンツ設計を解説します。
 excerpt: 韓国消費者の購買行動から考える、これからのコンテンツ設計
 date: 2026-12-15
 tags:
