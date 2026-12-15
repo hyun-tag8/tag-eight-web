@@ -46,6 +46,9 @@ draft: false
 @media(max-width:640px){.prose .a01-tbl,.prose .a01-tbl tbody,.prose .a01-tbl tr,.prose .a01-tbl td{display:block;width:100%}.prose .a01-tbl thead{display:none}.prose .a01-tbl tr{padding:.8rem 0;border-bottom:1px solid rgba(11,11,10,.12)}.prose .a01-tbl td{padding:.15rem 0;border:0!important;white-space:normal!important}.prose .a01-tbl td:first-child{font-weight:500}.prose .a01-tbl td[data-l]::before{content:attr(data-l)"：";color:rgba(11,11,10,.55);font-size:.92em}}
 .a01-q{margin:1.2rem 0;padding-left:1rem;border-left:2px solid var(--ink,#0b0b0a)}
 .a01-q p{margin:.3rem 0}
+.a01-shot{margin:2.4rem 0}
+.a01-shot img{display:block;width:100%;height:auto;object-fit:contain;filter:none;border:1px solid rgba(11,11,10,.14)}
+.a01-shot--tall img{max-width:420px;margin:0 auto}
 </style>
 
 <p class="a01-sub">韓国消費者の購買行動から考える、これからのコンテンツ設計</p>
@@ -137,6 +140,11 @@ AI検索への関心が高まる中、GEO（Generative Engine Optimization）と
 <p>「両親と一緒に泊まるなら、日本のどの温泉ホテルがおすすめ？」</p>
 </div>
 
+<figure class="a01-shot">
+<img src="/img/insight/2026-12-15-korea-ai-search-chatgpt-hotel.webp" alt="韓国語でChatGPTに温泉ホテルのおすすめを質問した回答画面" width="1600" height="1473" loading="lazy">
+<figcaption class="a01-cap">2026年12月時点・ChatGPTの回答画面（韓国語の質問例）。回答内容はAIによる生成例であり、当社や特定施設の評価・推薦ではありません。</figcaption>
+</figure>
+
 AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿泊施設に出会うことができます。
 
 しかし、ホテルを知ることと、実際に予約することは別の話です。
@@ -144,6 +152,11 @@ AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿
 両親との旅行であれば、客室の構造、交通アクセス、温泉施設、食事、館内の移動のしやすさなど、さまざまな条件が気になるかもしれません。
 
 旅行者はこうした情報を確かめるために、ホテル名を再検索したり、韓国人宿泊者のレビューを探したりすることが考えられます。
+
+<figure class="a01-shot a01-shot--tall">
+<img src="/img/insight/2026-12-15-korea-ai-search-naver-hotel.webp" alt="AIで知ったホテル名をNAVERで再検索したモバイル画面" width="900" height="1469" loading="lazy">
+<figcaption class="a01-cap">2026年12月時点・NAVERモバイル検索画面。AIで知ったホテル名を再検索した例。価格・評点は検索時点の表示です。</figcaption>
+</figure>
 
 例えば、美しい露天風呂を紹介する動画は、ホテルへの興味や憧れを生み出すきっかけになります。
 
@@ -164,6 +177,11 @@ AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿
 <div class="a01-q">
 <p>「日本旅行で買っておきたいビタミンC配合のスキンケア商品は？」</p>
 </div>
+
+<figure class="a01-shot">
+<img src="/img/insight/2026-12-15-korea-ai-search-ai-skincare.webp" alt="韓国語で生成AIにビタミンC配合スキンケア商品を質問した回答画面" width="1600" height="913" loading="lazy">
+<figcaption class="a01-cap">2026年12月時点・生成AIの回答画面（韓国語）。画面内の効能に関する記述は伏せています。回答内容はAIによる生成例であり、特定商品の評価・推薦ではありません。</figcaption>
+</figure>
 
 AIを通じて商品を知ったとしても、消費者はさらに情報を確かめたいと考えるかもしれません。
 
