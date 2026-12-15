@@ -4,7 +4,7 @@ category: korea
 postId: korea-ai-search-content-strategy
 title: AIで見つけた商品を、なぜもう一度検索するのか？
 seoTitle: AI検索と韓国消費者の購買行動｜TAG EIGHT
-description: AIで商品を見つけた後、韓国消費者の55%が再検索。ホテルとスキンケア商品を例に、訪日韓国人向けマーケティングで見直したいコンテンツ設計を解説します。
+description: AIがすすめたブランドを、購入前に検索エンジンで改めて調べる韓国消費者は55%。ホテルとスキンケア商品を例に、訪日韓国人向けマーケティングで見直したいコンテンツ設計を解説します。
 excerpt: 韓国消費者の購買行動から考える、これからのコンテンツ設計
 date: 2026-12-15
 tags:
@@ -53,7 +53,7 @@ draft: false
 
 <p class="a01-sub">韓国消費者の購買行動から考える、これからのコンテンツ設計</p>
 
-AIにおすすめされた商品を、購入前にもう一度検索する韓国消費者は55%。レビューや評価を追加で確認する人も54%に上ります。
+AIがすすめたブランドについて、購入前に検索エンジンで改めて調べると回答した韓国の消費者は55%に上ります。レビューや評価を追加で確認するという回答も54%ありました。
 
 AIが新しいブランドとの出会いを生み出す一方で、消費者はさまざまな情報を確かめながら、自分に合った商品やサービスを選んでいます。
 
@@ -86,11 +86,11 @@ Criteoが2026年11月に公開した韓国消費者に関する調査では、�
 <li><span>商品探索・購入の過程でChatGPTを利用</span><b>56%</b></li>
 <li><span>同じ過程でGoogle Geminiを利用</span><b>52%</b></li>
 <li><span>AIを通じて新しい商品を発見</span><b>27%</b></li>
-<li><span>AIが推薦したブランドを購入前に再検索</span><b>55%</b></li>
+<li><span>AIが推薦したブランドを、購入前に検索エンジンで再検索</span><b>55%</b></li>
 <li><span>レビューや評価を追加で確認</span><b>54%</b></li>
 <li><span>購入前に複数のチャネルを行き来して情報収集</span><b>54%</b></li>
 </ul>
-<p class="a01-src">出典：Criteo 韓国消費者調査（2026年11月）</p>
+<p class="a01-src">出典：Criteo グローバル消費者調査 韓国市場分析（2026年9月実施、2026年11月30日公開）</p>
 </div>
 
 <figure class="a01-fig" aria-labelledby="a01-f1">
@@ -98,7 +98,7 @@ Criteoが2026年11月に公開した韓国消費者に関する調査では、�
 <div class="a01-row"><span class="k">AI推薦ブランドを再検索</span><span class="a01-track"><i class="a01-fill" style="width:55%"></i></span><span class="v">55%</span></div>
 <div class="a01-row"><span class="k">レビュー・評価を確認</span><span class="a01-track"><i class="a01-fill" style="width:54%"></i></span><span class="v">54%</span></div>
 <div class="a01-row"><span class="k">AIで新商品を発見</span><span class="a01-track"><i class="a01-fill" style="width:27%"></i></span><span class="v">27%</span></div>
-<figcaption class="a01-cap">出典：Criteo（2026年11月）</figcaption>
+<figcaption class="a01-cap">出典：Criteo（2026年9月調査、2026年11月30日公開）</figcaption>
 </figure>
 
 AIが新たな商品発見の接点になる一方で、従来の検索エンジンやレビューも、購入を検討する際の情報源として利用されていることが分かります。
@@ -278,6 +278,8 @@ TAG EIGHTは、韓国消費者の情報探索環境や文化的な背景を理�
 AI検索時代に必要なのは、コンテンツを増やすことだけではなく、一つひとつのコンテンツが「なぜ必要なのか」「どのような役割を果たすのか」を改めて考えることではないでしょうか。
 
 その出発点となるのは、企業が何を伝えたいかだけでなく、消費者が何を知りたいかという視点です。
+
+韓国の消費者が、御社のブランド名をもう一度検索したとき、そこには、選ぶために必要な情報が揃っているでしょうか。
 
 ## 参考資料・調査について
 
