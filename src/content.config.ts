@@ -23,6 +23,10 @@ const insight = defineCollection({
     title: z.string(),
     /** 목록·메타 설명에 쓰는 한 줄 */
     excerpt: z.string().optional(),
+    /** 검색 결과용 <title>. 없으면 「제목｜INSIGHT｜TAG EIGHT」 */
+    seoTitle: z.string().optional(),
+    /** meta description. 없으면 excerpt → 제목 순 */
+    description: z.string().optional(),
     date: z.coerce.date(),
     /** Verified first-publication timestamp only; never infer a time from date. */
     publishedAt: z.string().datetime({ offset: true }).optional(),

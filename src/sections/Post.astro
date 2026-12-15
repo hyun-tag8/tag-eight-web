@@ -71,7 +71,7 @@ const articleLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: post.data.title,
-  ...(post.data.excerpt ? { description: post.data.excerpt } : {}),
+  ...((post.data.description ?? post.data.excerpt) ? { description: post.data.description ?? post.data.excerpt } : {}),
   // Calendar-only dates do not establish a publication time. Keep the visible date;
   // emit Google's optional DateTime only when an explicit, timezone-aware value exists.
   ...(post.data.publishedAt ? { datePublished: post.data.publishedAt } : {}),

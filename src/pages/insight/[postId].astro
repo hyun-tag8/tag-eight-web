@@ -16,8 +16,8 @@ const lang = 'ja' as const;
 // 번역이 있는 언어만 hreflang·언어 스위처에 싣는다 — 없는 언어를 실으면 404 를 가리킨다
 const langs = await langsForPost(post.data.postId);
 ---
-<Base lang={lang} title={`${post.data.title}｜INSIGHT｜TAG EIGHT`}
-      description={post.data.excerpt ?? post.data.title} path={`/insight/${post.data.postId}`}
+<Base lang={lang} title={post.data.seoTitle ?? `${post.data.title}｜INSIGHT｜TAG EIGHT`}
+      description={post.data.description ?? post.data.excerpt ?? post.data.title} path={`/insight/${post.data.postId}`}
       image={post.data.cover} langs={langs}>
   <Post lang={lang} post={post} />
 </Base>

@@ -118,6 +118,20 @@ collections:
           検索結果とSNSシェアに出る一文です。60〜90字目安。
           ※ 分類一覧には出ません（そこはタイトルとタグだけ）。解説記事では特に大事です。
 
+      - label: 検索用タイトル（任意）
+        name: seoTitle
+        widget: string
+        required: false
+        hint: >-
+          検索結果・ブラウザのタブに出るタイトル。空欄なら「タイトル｜INSIGHT｜TAG EIGHT」。
+
+      - label: 検索用説明文（任意）
+        name: description
+        widget: text
+        required: false
+        hint: >-
+          meta description。空欄なら一行要約を使います。
+
       - label: 公開日
         name: date
         widget: datetime
