@@ -24,7 +24,7 @@ const cases = FEATURED.map((sl) => all.find((c) => c.slug === sl)).filter(Boolea
 
 /* 밴드 설명문에서 흰색으로 띄울 낱말. 회사명과 업종명 두 개.
    split 에 캡처 그룹을 쓰면 구분자도 배열에 남는다. */
-const HL = /(TAG EIGHT|Creative Agency|創意代理商)/;
+const HL = /(韓国・日本・台湾|한국·일본·대만|韓國、日本、台灣)/;
 
 const panels = [
   { key: 'seoul',  label: 'KOREA',  city: 'SEOUL',  tz: 'Asia/Seoul',  zone: 'KST' },
@@ -105,8 +105,8 @@ const picks = await getHomeStream(lang, 3);
         <p class="vband__statement"><T text={d.hero.statement[0]} lang={lang} /></p>
       </div>
       <p class="vband__body">
-        {/* 「누구인가」와 「무엇인가」 두 낱말만 흰색으로 띄운다.
-            문장 처음과 끝을 잡아 괄호처럼 작동한다 */}
+        {/* 강조는 3시장 「韓国・日本・台湾」 한 곳만 (2026-12-21 대표 지시).
+            회사명·Creative Agency는 히어로 영문과 중복되므로 강조하지 않는다 */}
         {d.hero.body.split('\n').map((l) => (
           <span class="jp-line">
             {l.split(HL).filter(Boolean).map((part) =>
