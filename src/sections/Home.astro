@@ -122,33 +122,6 @@ const picks = await getHomeStream(lang, 3);
 </section>
 
 
-<!-- 1.5 訪日韓国人 서비스 블록 — 1차 지시서(2026-12-02). 첫 스크롤에서 「무엇을 해주는 회사인가」가 잡히게 한다. ja 전용 -->
-{lang === 'ja' && (
-  <section class="sec">
-    <div class="wrap ksvc">
-      <div class="ksvc__head">
-        <h2 class="ksvc__h">旅マエの検索から、<wbr>日本での来店・購入へ。</h2>
-        <p class="ksvc__body"><Sentences text={'韓国のお客様が商品や店舗を知り、日本で来店・購入するまで。どこで迷うのかを確かめ、検索から店頭までの導線を整えます。'} lang={lang} /></p>
-        <p class="ksvc__scope">対象:メーカー／小売・商業施設／飲食ブランド／体験型施設</p>
-      </div>
-      {/* 도식 — 旅マエ・旅ナカ・旅アト 3시간 축 + 순환 한 줄 (2026-12-02 대표 피드백: 타이틀·연속성) */}
-      <div class="ksvc__fig">
-        <p class="kflow__cap">訪日韓国人の購買行動</p>
-        <ol class="kflow" aria-label="旅マエ・旅ナカ・旅アトの三段階">
-          <li class="kflow__item"><span class="kflow__no">旅マエ</span><span class="kflow__t">韓国で、見つけて調べる<small>SNS・クチコミ → NAVER・ブログ</small></span></li>
-          <li class="kflow__item"><span class="kflow__no">旅ナカ</span><span class="kflow__t">日本の店頭で、選んで買う<small>売場・店頭ツール・韓国語案内</small></span></li>
-          <li class="kflow__item"><span class="kflow__no">旅アト</span><span class="kflow__t">帰国後に、共有する<small>レビュー・SNS投稿</small></span></li>
-        </ol>
-        <p class="kflow__loop">旅アトの発信は、次のお客様の「旅マエ」につながります。</p>
-      </div>
-      <p class="ksvc__cta">
-        <a class="btn" href="/korea/"><span>訪日韓国人向けの販促支援を見る</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
-      </p>
-    </div>
-  </section>
-)}
-
-
 <!-- 3. WORKS — 증거가 약속보다 먼저 온다 -->
 <section class="sec">
   <div class="wrap">
@@ -187,7 +160,6 @@ const picks = await getHomeStream(lang, 3);
     <p style="margin-top:clamp(2.5rem,6vh,3.5rem)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
   </div>
 </section>
-
 
 
 <!-- 4. SERVICE -->
@@ -322,24 +294,6 @@ const picks = await getHomeStream(lang, 3);
 <ClosingCta lang={lang} koreaCta />
 
 <style>
-  .ksvc { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: 1fr; grid-template-areas: 'head' 'fig' 'cta'; }
-  @media (min-width: 60rem) {
-    .ksvc { grid-template-columns: 1.15fr 1fr; grid-template-areas: 'head fig' 'cta fig'; align-items: start; column-gap: clamp(3rem, 6vw, 5rem); }
-  }
-  .ksvc__head { grid-area: head; }
-  .ksvc__fig { grid-area: fig; max-width: 26rem; }
-  .ksvc__cta { grid-area: cta; margin-top: .5rem; }
-  .ksvc__h { font-family: var(--cjk); font-weight: 300; font-size: clamp(1.7rem, 3.4vw, 2.6rem); line-height: 1.5; letter-spacing: .02em; max-width: none; }
-  .ksvc__body { margin-top: clamp(1.25rem, 3vh, 1.75rem); font-size: var(--step-0); line-height: 1.95; color: var(--ink-55); max-width: 40em; }
-  .ksvc__scope { margin-top: 1.1rem; font-size: var(--step--1); color: var(--ink-25); }
-  .kflow__cap { font-family: var(--sans); font-size: .66rem; letter-spacing: .22em; color: var(--ink-25); margin-bottom: .9rem; }
-  .kflow { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-  .kflow__item { display: grid; grid-template-columns: 5rem minmax(0,1fr); gap: 0 1.1rem; align-items: baseline;
-    padding-block: 1.2rem; border-bottom: 1px solid var(--rule); }
-  .kflow__no { font-size: var(--step-0); font-weight: 500; letter-spacing: .06em; color: var(--ink); }
-  .kflow__loop { margin-top: 1rem; font-size: var(--step--1); line-height: 1.9; color: var(--ink-55); }
-  .kflow__t { font-size: var(--step-1); font-weight: 500; letter-spacing: .02em; }
-  .kflow__t small { display: block; margin-top: .35rem; font-size: var(--step--1); font-weight: 400; color: var(--ink-55); letter-spacing: .04em; }
   .wcard__stat { margin-top: .95rem; font-size: var(--step-0); color: var(--ink); }
   .wcard__stat b { font-weight: 600; letter-spacing: .01em; }
   .wcard__statnote { margin-top: .3rem; font-size: var(--step--1); color: var(--ink-25); }
