@@ -28,6 +28,10 @@ const available = (langs ?? langsFor(path)).filter((l) => PUBLIC_LANGS.includes(
       <span>© {year} {company.legalNameEn}</span>
       <a class="site-footer__legal" href={localePath(lang, '/privacy')}>{t[lang].privacy.head}</a>
     </p>
+    <nav class="site-footer__sns" aria-label="SNS">
+      <a href={company.social.instagram} target="_blank" rel="noopener">Instagram</a>
+      <a href={company.social.threads} target="_blank" rel="noopener">Threads</a>
+    </nav>
     {available.length > 1 && (
     <nav class="lang-switch" aria-label="Language">
       {available.map((l) => (

@@ -48,6 +48,9 @@ export const company = {
 
   social: {
     facebook: 'https://www.facebook.com/tageight8',
+    /* TAG EIGHT LAB — 2026-12-27 대표 확인 계정. 계정명이 바뀌면 여기만 고친다 */
+    instagram: 'https://www.instagram.com/tageight.lab/',
+    threads: 'https://www.threads.com/@tageight.lab',
   },
 } as const;
 
@@ -107,6 +110,6 @@ export function organizationJsonLd() {
       { '@type': 'Country', name: 'South Korea' },
       { '@type': 'Country', name: 'Taiwan' },
     ],
-    sameAs: [company.social.facebook],
+    sameAs: [company.social.instagram, company.social.threads, company.social.facebook],
   };
 }
