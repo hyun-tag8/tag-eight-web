@@ -86,7 +86,7 @@ function noBreakDots(chunk: string): string {
 }
 
 /** 모바일(폭 390px)에서 가장 큰 본문인 강조문(20px)도 한 줄에 들어가는 글자 수 */
-const LINE_CHARS = 16;
+const LINE_CHARS = 18;
 
 /**
  * 렌더된 기사 HTML 의 p·li·h2·h3 안에 <wbr> 를 넣는다. 문장 자체는 한 글자도 바꾸지 않는다.
@@ -107,7 +107,10 @@ export function phraseHtml(html: string, lang: Lang): string {
     /<(style|script|pre)\b[\s\S]*?<\/\1>|<(p|li|h2|h3)\b[^>]*>[\s\S]*?<\/\2>/g,
     (block, skip) => {
       if (skip || block.includes('<wbr')) return block;
-      return block.replace(/(<[^>]*>)|([^<]+)/g, (_, tag, text) =>
+      // <wbr> 도 요소라서, 넣고 나면 강조문 스타일의 strong:only-child 가 풀린다.
+      // 원래 유일한 자식이던 문단에 표식을 남겨 같은 모양을 유지한다
+      const solo = /^<p>[^<]*<(strong|em)>[^<]*<\/\1>[^<]*<\/p>$/.test(block);
+      return (solo ? block.replace('<p>', '<p class="solo">') : block).replace(/(<[^>]*>)|([^<]+)/g, (_, tag, text) =>
         // 문자 참조(&amp; 등)는 중간에서 끊기면 깨지므로 통째로 남긴다
         tag ?? text
           .split(/(&[#\w]+;)/)
