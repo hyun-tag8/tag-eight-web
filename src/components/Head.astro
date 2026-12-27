@@ -118,7 +118,9 @@ const jsonLd = JSON.stringify(organizationJsonLd());
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href={fontHref} />
 
-<style is:inline set:html={`:root { --cjk: ${cjkFamily[lang]}, system-ui, sans-serif; }`}></style>
+{/* ⚠ html:root 인 이유 — 뒤에 로드되는 global.css 의 :root 가 같은 우선순위면 이 값을 덮는다.
+    그러면 ko·zh-tw 도 Noto Sans JP 로 나온다 */}
+<style is:inline set:html={`html:root { --cjk: ${cjkFamily[lang]}, system-ui, sans-serif; }`}></style>
 
 <script type="application/ld+json" is:inline set:html={jsonLd} />
 

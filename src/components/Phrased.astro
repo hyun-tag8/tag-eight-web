@@ -1,0 +1,9 @@
+---
+/** 기사 본문(마크다운)에 문절 줄바꿈을 넣는다. 상세는 lib/wbr.ts 의 phraseHtml */
+import { phraseHtml } from '../lib/wbr';
+import type { Lang } from '../data/i18n';
+
+interface Props { lang: Lang }
+const html = phraseHtml(await Astro.slots.render('default'), Astro.props.lang);
+---
+<Fragment set:html={html} />

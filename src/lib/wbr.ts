@@ -86,6 +86,30 @@ function noBreakDots(chunk: string): string {
 }
 
 /**
+ * 렌더된 기사 HTML 의 p·li 안에 <wbr> 를 넣는다. 문장 자체는 한 글자도 바꾸지 않는다.
+ *
+ * 마크다운 기사는 T 컴포넌트를 거치지 않아 <wbr> 가 없다. 그 상태로 keep-all 이 걸리면
+ * 「。」 하나만 다음 줄로 떨어진다. 이미 <wbr> 를 손으로 넣은 문단은 건드리지 않는다.
+ */
+export function phraseHtml(html: string, lang: Lang): string {
+  const parser = parsers[lang as 'ja' | 'zh-tw'];
+  if (!parser) return html;
+  return html.replace(
+    /<(style|script|pre)\b[\s\S]*?<\/\1>|<(p|li)\b[^>]*>[\s\S]*?<\/\2>/g,
+    (block, skip) => {
+      if (skip || block.includes('<wbr')) return block;
+      return block.replace(/(<[^>]*>)|([^<]+)/g, (_, tag, text) =>
+        // 문자 참조(&amp; 등)는 중간에서 끊기면 깨지므로 통째로 남긴다
+        tag ?? text
+          .split(/(&[#\w]+;)/)
+          .map((s: string) => (/^&[#\w]+;$/.test(s) ? s : mergeChunks(parser.parse(s)).join('<wbr>')))
+          .join(''),
+      );
+    },
+  );
+}
+
+/**
  * 본문을 문장 단위로 쪼갠다.
  *
  * 왜 필요한가 — 긴 단락을 그대로 흘리면 줄바꿈이 문장 한가운데,

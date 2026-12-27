@@ -6,6 +6,7 @@
 import T from '../components/T.astro';
 import Arrow from '../components/Arrow.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import Phrased from '../components/Phrased.astro';
 import { t, localePath, langMeta, type Lang } from '../data/i18n';
 import { company } from '../data/company';
 import { render } from 'astro:content';
@@ -105,7 +106,7 @@ const articleLd = JSON.stringify({
 
   <section class="sec sec--flush postbody">
     <div class="wrap postbody__grid">
-      <div class="prose"><Content /></div>
+      <div class="prose"><Phrased lang={lang}><Content /></Phrased></div>
 
       {/* 읽는 동안 따라다니는 사이드바.
           目次 → おすすめ → 상담 순서인 이유 —
