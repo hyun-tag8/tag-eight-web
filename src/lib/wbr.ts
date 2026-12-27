@@ -85,11 +85,11 @@ function noBreakDots(chunk: string): string {
   return chunk.replace(/・/g, '\u2060・\u2060');
 }
 
-/** 모바일(폭 360~390px) 본문 한 줄에 확실히 들어가는 글자 수 */
-const LINE_CHARS = 20;
+/** 모바일(폭 390px)에서 가장 큰 본문인 강조문(20px)도 한 줄에 들어가는 글자 수 */
+const LINE_CHARS = 16;
 
 /**
- * 렌더된 기사 HTML 의 p·li 안에 <wbr> 를 넣는다. 문장 자체는 한 글자도 바꾸지 않는다.
+ * 렌더된 기사 HTML 의 p·li·h2·h3 안에 <wbr> 를 넣는다. 문장 자체는 한 글자도 바꾸지 않는다.
  *
  * 마크다운 기사는 T 컴포넌트를 거치지 않아 <wbr> 가 없다. 그 상태로 keep-all 이 걸리면
  * 「。」 하나만 다음 줄로 떨어진다. 이미 <wbr> 를 손으로 넣은 문단은 건드리지 않는다.
@@ -104,7 +104,7 @@ export function phraseHtml(html: string, lang: Lang): string {
       .map((seg) => (seg.length <= LINE_CHARS ? seg : mergeChunks(parser.parse(seg)).join('<wbr>')))
       .join('');
   return html.replace(
-    /<(style|script|pre)\b[\s\S]*?<\/\1>|<(p|li)\b[^>]*>[\s\S]*?<\/\2>/g,
+    /<(style|script|pre)\b[\s\S]*?<\/\1>|<(p|li|h2|h3)\b[^>]*>[\s\S]*?<\/\2>/g,
     (block, skip) => {
       if (skip || block.includes('<wbr')) return block;
       return block.replace(/(<[^>]*>)|([^<]+)/g, (_, tag, text) =>
