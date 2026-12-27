@@ -5,7 +5,7 @@ import T from './T.astro';
 import { company } from '../data/company';
 import { labPosts } from '../data/lab';
 ---
-<section class="sec lab">
+<section class="sec lab" id="lab" data-tone="color">
   <div class="wrap">
    <p class="seclabel">TAG EIGHT LAB</p>
    <div class="lab__in">
@@ -34,6 +34,21 @@ import { labPosts } from '../data/lab';
   </div>
 </section>
 
+{/* 비교용 전환 바 — 미리보기 브랜치 전용. main 에 넣지 않는다 */}
+<div class="labsw" role="group" aria-label="LAB 색상 비교" lang="ko">
+  <button type="button" data-set="color" aria-pressed="true">컬러</button>
+  <button type="button" data-set="soft" aria-pressed="false">채도 낮춤</button>
+  <button type="button" data-set="mono" aria-pressed="false">흑백</button>
+</div>
+<script>
+  const lab = document.getElementById('lab')!;
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.labsw button')];
+  const set = (v: string) => { lab.dataset.tone = v; btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === v))); };
+  btns.forEach((b) => b.addEventListener('click', () => { set(b.dataset.set!); lab.scrollIntoView({ block: 'center' }); }));
+  const q = new URLSearchParams(location.search).get('lab');
+  if (q && btns.some((b) => b.dataset.set === q)) set(q);
+</script>
+
 <style>
   .lab { border-top: 1px solid var(--rule); }
   .lab__in { margin-top: clamp(1.75rem, 4vh, 2.5rem); display: grid; gap: clamp(2rem, 5vh, 3rem); }
@@ -55,4 +70,9 @@ import { labPosts } from '../data/lab';
     .lab__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
     .lab__list li { scroll-snap-align: start; }
   }
+  .lab[data-tone='color'] .lab__list img { filter: none; }
+  .lab[data-tone='soft'] .lab__list img { filter: saturate(.5); }
+  .labsw { position: fixed; z-index: 90; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; background: #fff; border: 1px solid var(--ink); }
+  .labsw button { min-height: 44px; padding: 0 1.1rem; border: 0; background: #fff; color: var(--ink); font: 500 .875rem/1 var(--cjk); white-space: nowrap; cursor: pointer; }
+  .labsw button[aria-pressed='true'] { background: var(--ink); color: #fff; }
 </style>
