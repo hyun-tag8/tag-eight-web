@@ -85,6 +85,9 @@ function noBreakDots(chunk: string): string {
   return chunk.replace(/・/g, '\u2060・\u2060');
 }
 
+/** 모바일(폭 360~390px) 본문 한 줄에 확실히 들어가는 글자 수 */
+const LINE_CHARS = 20;
+
 /**
  * 렌더된 기사 HTML 의 p·li 안에 <wbr> 를 넣는다. 문장 자체는 한 글자도 바꾸지 않는다.
  *
@@ -94,6 +97,12 @@ function noBreakDots(chunk: string): string {
 export function phraseHtml(html: string, lang: Lang): string {
   const parser = parsers[lang as 'ja' | 'zh-tw'];
   if (!parser) return html;
+  /* 구두점 사이가 한 줄에 들어가는 토막은 그대로 둔다. 거기까지 끊으면
+     「、」「。」에서 쉬던 줄이 전부 꽉 채워져 호흡이 사라진다 */
+  const phraseLong = (s: string) =>
+    s.split(/(?<=[、。？！])/)
+      .map((seg) => (seg.length <= LINE_CHARS ? seg : mergeChunks(parser.parse(seg)).join('<wbr>')))
+      .join('');
   return html.replace(
     /<(style|script|pre)\b[\s\S]*?<\/\1>|<(p|li)\b[^>]*>[\s\S]*?<\/\2>/g,
     (block, skip) => {
@@ -102,7 +111,7 @@ export function phraseHtml(html: string, lang: Lang): string {
         // 문자 참조(&amp; 등)는 중간에서 끊기면 깨지므로 통째로 남긴다
         tag ?? text
           .split(/(&[#\w]+;)/)
-          .map((s: string) => (/^&[#\w]+;$/.test(s) ? s : mergeChunks(parser.parse(s)).join('<wbr>')))
+          .map((s: string) => (/^&[#\w]+;$/.test(s) ? s : phraseLong(s)))
           .join(''),
       );
     },
