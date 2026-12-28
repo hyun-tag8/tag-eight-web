@@ -1495,6 +1495,23 @@ a { color: inherit; text-decoration: none; }
 }
 .site-footer__mark { display: block; opacity: 0.9; transition: opacity 0.25s; }
 .site-footer__mark:hover { opacity: 1; }
+.site-footer__sns { display: flex; gap: .5rem; margin-left: auto; }
+/* SNS 버튼 — 검은 원에 로고. 외부 채널에만 쓴다.
+   푸터는 검은 바탕이라 원을 뒤집고 로고만 둔다 (2026-12-28) */
+.snsbtn {
+  display: inline-flex; align-items: center; gap: .75rem;
+  color: var(--ink); font-family: var(--cjk); font-size: 1rem; font-weight: 500; line-height: 1.2;
+}
+.snsbtn__ic {
+  flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+  background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--ink); font-size: 1.25rem;
+  transition: color .16s ease-out, background-color .16s ease-out;
+}
+.snsbtn:hover .snsbtn__ic, .snsbtn:active .snsbtn__ic { background: #fff; color: var(--ink); }
+.snsbtn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.site-footer .snsbtn__ic { width: 2.75rem; height: 2.75rem; font-size: 1rem; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #fff; }
+.site-footer .snsbtn:hover .snsbtn__ic, .site-footer .snsbtn:active .snsbtn__ic { background: var(--ink); color: #fff; }
+@media (max-width: 52rem) { .site-footer__sns { margin-left: 0; } }
 .lang-switch { display: flex; gap: 1.4rem; flex-wrap: wrap; }
 .lang-switch a {
   font-family: var(--sans); letter-spacing: .06em; color: var(--ink-55);
