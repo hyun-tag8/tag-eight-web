@@ -1,0 +1,95 @@
+---
+/** 홈 WORKS — 세 도시를 잇는 노선도 + 사례 목록. 목록을 가리키면 그 사례의 길이 진해진다.
+    점의 위치는 실제 위도·경도 비율(서울 37.6N 127.0E / 도쿄 35.7N 139.7E / 타이베이 25.0N 121.6E) */
+import T from './T.astro';
+import { localePath, type Lang } from '../data/i18n';
+import type { Case } from '../data/cases';
+interface Props { cases: Case[]; lang: Lang; stat: { label: string; unit: string; note: string } }
+const { cases, lang, stat } = Astro.props;
+const NAME = { ja: ['ソウル', '東京', '台北'], ko: ['서울', '도쿄', '타이베이'], 'zh-tw': ['首爾', '東京', '台北'] }[lang];
+/* 서울을 기준으로 경도 1° × cos(31°), 위도 1° 를 같은 배율(약 26.6)로 옮긴 값 */
+const C = [
+  { id: 'kr', x: 165, y: 105, r: 78, img: 'seoul' },
+  { id: 'jp', x: 455, y: 158, r: 92, img: 'tokyo' },
+  { id: 'tw', x: 43, y: 440, r: 78, img: 'taipei' },
+];
+/* 도착점 쪽에 화살촉. 같은 구간을 지나는 두 건은 휘어지는 방향을 달리한다 */
+const PATH: Record<string, string> = {
+  'without-words': 'M372 118 Q318 62 250 82',
+  'search-first-content': 'M364 172 Q300 186 246 134',
+  'from-interest-to-action': 'M54 356 Q66 262 128 190',
+  'region-as-story': 'M404 240 Q320 392 132 436',
+};
+---
+<div class="wm" data-wm>
+  <svg class="wm__map" viewBox="-37 -16 588 572" aria-hidden="true">
+    <defs>
+      <marker id="wmh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="context-stroke" stroke-width="1.6" /></marker>
+      {C.map((c) => <clipPath id={`wm-${c.id}`}><circle cx={c.x} cy={c.y} r={c.r} /></clipPath>)}
+    </defs>
+    {C.map((c) => (
+      <g data-city={c.id}>
+        <image href={`/video/${c.img}-poster.webp`} x={c.x - c.r} y={c.y - c.r} width={c.r * 2} height={c.r * 2} preserveAspectRatio="xMidYMid slice" clip-path={`url(#wm-${c.id})`} />
+      </g>
+    ))}
+    {cases.map((c, i) => <path class:list={['wm__path', { 'is-on': i === 0 }]} data-path={c.slug} d={PATH[c.slug]} pathLength="1" marker-end="url(#wmh)" />)}
+    <text x="165" y="12" text-anchor="middle">{NAME[0]}</text>
+    <text x="455" y="54" text-anchor="middle">{NAME[1]}</text>
+    <text x="43" y="546" text-anchor="middle">{NAME[2]}</text>
+  </svg>
+  <div class="wm__list">
+    {cases.map((c, i) => (
+      <a class:list={['wm__row', { 'is-on': i === 0 }]} data-case={c.slug} href={localePath(lang, `/works/${c.slug}`)}>
+        <p class="wm__meta"><span class="wm__route">{c.route}</span><span>{c.category}</span></p>
+        <h3 class="wm__title"><T text={c.title} lang={lang} /></h3>
+        {i === 0 ? (
+          <>
+            <p class="wm__n"><span>1,800<span class="wm__to">→</span></span>4,371<small>{stat.unit}</small></p>
+            <p class="wm__note"><b>{stat.label}</b> <T text={stat.note} lang={lang} /></p>
+          </>
+        ) : <p class="wm__ap"><T text={c.approach} lang={lang} /></p>}
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .wm { margin-top: var(--head-gap); display: grid; gap: 1.5rem; }
+  .wm__map { display: block; width: 100%; max-width: 26rem; height: auto; margin-inline: auto; overflow: visible; }
+  .wm__map image { filter: grayscale(1); }
+  .wm__map text { font-family: var(--cjk); font-size: 20px; font-weight: 400; fill: var(--ink); }
+  .wm__path { fill: none; stroke: rgba(11, 11, 10, .3); stroke-width: 1.5; transition: stroke .2s, stroke-width .2s; }
+  .wm__path.is-on { stroke: var(--ink); stroke-width: 4; }
+  .wm__list { border-top: 1px solid var(--ink); }
+  .wm__row { display: block; padding-block: 1.4rem; border-bottom: 1px solid var(--rule); }
+  .wm__meta { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-size: .875rem; line-height: 1.7; color: var(--ink-55); }
+  .wm__route { color: var(--ink); font-weight: 500; }
+  .wm__title { margin-top: .25rem; font-weight: 400; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; text-wrap: pretty; }
+  .wm__row:first-child .wm__title { font-weight: 500; font-size: clamp(1.5rem, 2.2vw, 1.9rem); text-wrap: balance; }
+  .wm__ap { margin-top: .25rem; font-size: var(--step-0); line-height: 1.8; color: var(--ink-55); text-wrap: pretty; }
+  .wm__n { margin-top: 1rem; font-family: var(--sans); font-weight: 300; font-size: clamp(3.2rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+  .wm__n > span { font-size: .4em; letter-spacing: -.01em; color: var(--ink-55); }
+  .wm__to { margin-inline: .4em .45em; }
+  .wm__n small { margin-left: .3em; font-family: var(--cjk); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+  .wm__note { margin-top: .7rem; font-size: .8125rem; line-height: 1.65; color: var(--ink-55); }
+  .wm__note b { margin-right: .5em; font-weight: 500; color: var(--ink); }
+  @media (min-width: 60rem) {
+    .wm { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+    .wm__map { max-width: none; position: sticky; top: 5.5rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wm__path.is-on { stroke-dasharray: 1; animation: wm-draw .7s cubic-bezier(.16, 1, .3, 1); }
+  }
+  @keyframes wm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-wm]').forEach((root) => {
+    const paths = root.querySelectorAll<SVGPathElement>('[data-path]');
+    const on = (slug?: string) => paths.forEach((p) => p.classList.toggle('is-on', p.dataset.path === slug));
+    root.querySelectorAll<HTMLElement>('[data-case]').forEach((a) => {
+      a.addEventListener('pointerenter', () => on(a.dataset.case));
+      a.addEventListener('focus', () => on(a.dataset.case));
+    });
+  });
+</script>
