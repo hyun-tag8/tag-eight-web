@@ -1,0 +1,59 @@
+---
+/** 홈 WORKS — 화면 폭 사진 위에 대표 사례, 아래에 나머지 세 건 */
+import T from './T.astro';
+import { localePath, type Lang } from '../data/i18n';
+import type { Case } from '../data/cases';
+interface Props { cases: Case[]; lang: Lang; stat: { label: string; unit: string; note: string } }
+const { cases, lang, stat } = Astro.props;
+const [lead, ...rest] = cases;
+---
+<a class="wp__lead" href={localePath(lang, `/works/${lead.slug}`)}>
+  <img src="/img/works-band.webp" srcset="/img/works-band-sm.webp 1260w, /img/works-band.webp 2520w" sizes="100vw" width="2520" height="720" alt="" loading="lazy" decoding="async" />
+  <div class="wrap wp__in">
+    <div>
+      <p class="wp__meta"><span>{lead.category}</span><span>{lead.route}</span></p>
+      <h3 class="wp__title"><T text={lead.title} lang={lang} /></h3>
+      <p class="wp__ap"><T text={lead.approach} lang={lang} /></p>
+    </div>
+    <div class="wp__stat">
+      <p class="wp__label">{stat.label}</p>
+      <p class="wp__n"><span>1,800<span class="wp__to">→</span></span>4,371<small>{stat.unit}</small></p>
+      <p class="wp__note"><T text={stat.note} lang={lang} /></p>
+    </div>
+  </div>
+</a>
+<div class="wrap wp__rest">
+  {rest.map((c) => (
+    <a class="wp__item" href={localePath(lang, `/works/${c.slug}`)}>
+      <p class="wp__meta"><span>{c.category}</span><span>{c.route}</span></p>
+      <h3 class="wp__t2"><T text={c.title} lang={lang} /></h3>
+      <p class="wp__ap"><T text={c.approach} lang={lang} /></p>
+    </a>
+  ))}
+</div>
+
+<style>
+  .wp__lead { position: relative; display: grid; align-items: end; margin-top: var(--head-gap); min-height: min(78vh, 44rem); overflow: hidden; background: #000; color: #fff; }
+  .wp__lead img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; transition: transform 1.2s cubic-bezier(.16, 1, .3, 1); }
+  .wp__lead::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.78) 62%, rgba(0,0,0,.94) 100%); }
+  .wp__in { position: relative; z-index: 1; display: grid; gap: 1.75rem; padding-block: 12rem 2.5rem; }
+  .wp__meta { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-size: .875rem; line-height: 1.7; color: var(--ink-55); }
+  .wp__lead .wp__meta, .wp__lead .wp__ap, .wp__note { color: rgba(255, 255, 255, .82); }
+  .wp__title { margin-top: .5rem; font-weight: 500; font-size: clamp(1.7rem, 3.4vw, 3rem); line-height: 1.4; text-wrap: balance; }
+  .wp__ap { margin-top: .5rem; font-size: var(--step-0); line-height: 1.8; color: var(--ink-55); text-wrap: pretty; }
+  .wp__label { font-size: .875rem; font-weight: 500; }
+  .wp__n { margin-top: .35rem; font-family: var(--sans); font-weight: 300; font-size: clamp(3.2rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+  .wp__n > span { font-size: .4em; letter-spacing: -.01em; color: rgba(255, 255, 255, .82); }
+  .wp__to { margin-inline: .4em .45em; }
+  .wp__n small { margin-left: .3em; font-family: var(--cjk); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+  .wp__note { margin-top: .7rem; font-size: .8125rem; line-height: 1.65; }
+  .wp__rest { display: grid; }
+  .wp__item { display: block; padding-block: 1.75rem; border-bottom: 1px solid var(--rule); }
+  .wp__t2 { margin-top: .5rem; font-weight: 400; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; text-wrap: balance; }
+  @media (hover: hover) { .wp__lead:hover img { transform: scale(1.03); } .wp__item:hover .wp__t2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; } }
+  @media (min-width: 60rem) {
+    .wp__in { grid-template-columns: minmax(0, 1fr) 23rem; align-items: end; }
+    .wp__rest { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); }
+    .wp__item { padding-block: 2.25rem 0; border-bottom: 0; }
+  }
+</style>
