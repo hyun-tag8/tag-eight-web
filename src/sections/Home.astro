@@ -9,6 +9,8 @@ import { t, localePath, type Lang } from '../data/i18n';
 import { getHomeStream, fmtDate, CAT_SLUG } from '../lib/insight';
 import NewBadge from '../components/NewBadge.astro';
 import PromoBadge from '../components/PromoBadge.astro';
+import HomeWorks from '../components/HomeWorks.astro';
+import HomeServices from '../components/HomeServices.astro';
 import LabStrip from '../components/LabStrip.astro';
 
 interface Props { lang: Lang }
@@ -124,6 +126,7 @@ const picks = await getHomeStream(lang, 3);
 
 
 <!-- 3. WORKS — 증거가 약속보다 먼저 온다 -->
+{lang === 'ja' ? <HomeWorks lang={lang} cases={cases} /> : (
 <section class="sec">
   <div class="wrap">
     <p class="seclabel">{d.works.eyebrow}</p>
@@ -161,9 +164,11 @@ const picks = await getHomeStream(lang, 3);
     <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
   </div>
 </section>
+)}
 
 
 <!-- 4. SERVICE — 앞뒤(WORKS 흰색 / CLIENTS 검정)와 바탕을 달리해 어디서 바뀌는지 보이게 한다 -->
+{lang === 'ja' ? <HomeServices lang={lang} /> : (
 <section class="sec sec--flush sec--tint">
   <div class="wrap">
     <p class="seclabel">{d.whatWeDo.eyebrow}</p>
@@ -216,6 +221,7 @@ const picks = await getHomeStream(lang, 3);
     </p>
   </div>
 </section>
+)}
 
 <!-- 3. CLIENTS — 실명 대신 영역으로 -->
 <section class="sec invert">
