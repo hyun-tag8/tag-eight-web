@@ -85,6 +85,42 @@ function noBreakDots(chunk: string): string {
   return chunk.replace(/・/g, '\u2060・\u2060');
 }
 
+/** 모바일(폭 390px)에서 가장 큰 본문인 강조문(20px)도 한 줄에 들어가는 글자 수 */
+const LINE_CHARS = 18;
+
+/**
+ * 렌더된 기사 HTML 의 p·li·h2·h3 안에 <wbr> 를 넣는다. 문장 자체는 한 글자도 바꾸지 않는다.
+ *
+ * 마크다운 기사는 T 컴포넌트를 거치지 않아 <wbr> 가 없다. 그 상태로 keep-all 이 걸리면
+ * 「。」 하나만 다음 줄로 떨어진다. 이미 <wbr> 를 손으로 넣은 문단은 건드리지 않는다.
+ */
+export function phraseHtml(html: string, lang: Lang): string {
+  const parser = parsers[lang as 'ja' | 'zh-tw'];
+  if (!parser) return html;
+  /* 구두점 사이가 한 줄에 들어가는 토막은 그대로 둔다. 거기까지 끊으면
+     「、」「。」에서 쉬던 줄이 전부 꽉 채워져 호흡이 사라진다 */
+  const phraseLong = (s: string) =>
+    s.split(/(?<=[、。？！])/)
+      .map((seg) => (seg.length <= LINE_CHARS ? seg : mergeChunks(parser.parse(seg)).join('<wbr>')))
+      .join('');
+  return html.replace(
+    /<(style|script|pre)\b[\s\S]*?<\/\1>|<(p|li|h2|h3)\b[^>]*>[\s\S]*?<\/\2>/g,
+    (block, skip) => {
+      if (skip || block.includes('<wbr')) return block;
+      // <wbr> 도 요소라서, 넣고 나면 강조문 스타일의 strong:only-child 가 풀린다.
+      // 원래 유일한 자식이던 문단에 표식을 남겨 같은 모양을 유지한다
+      const solo = /^<p>[^<]*<(strong|em)>[^<]*<\/\1>[^<]*<\/p>$/.test(block);
+      return (solo ? block.replace('<p>', '<p class="solo">') : block).replace(/(<[^>]*>)|([^<]+)/g, (_, tag, text) =>
+        // 문자 참조(&amp; 등)는 중간에서 끊기면 깨지므로 통째로 남긴다
+        tag ?? text
+          .split(/(&[#\w]+;)/)
+          .map((s: string) => (/^&[#\w]+;$/.test(s) ? s : phraseLong(s)))
+          .join(''),
+      );
+    },
+  );
+}
+
 /**
  * 본문을 문장 단위로 쪼갠다.
  *

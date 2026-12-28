@@ -28,11 +28,11 @@ const posts = await getByCategory(lang, cat);
     INSIGHT 부분은 상위로 돌아가는 링크다(분류 페이지는 항상 도중이다). */}
 <section class="sec sec--flush page-head page-head--slim">
   <div class="wrap">
-    <p class="label catnav__row">
+    <h1 class="label catnav__row">
       <a class="catnav" href={localePath(lang, '/insight')}>{d.journal.eyebrow}</a>
       <span class="catnav__sep" aria-hidden="true">/</span>
       <span class="catnav__now">{d.journal.cat[cat]}</span>
-    </p>
+    </h1>
   </div>
 </section>
 
