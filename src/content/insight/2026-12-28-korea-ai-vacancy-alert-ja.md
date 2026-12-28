@@ -52,9 +52,15 @@ draft: false
 .k28-msg [lang=ko] span{display:block;font-size:1rem;line-height:1.7}
 .k28-msg [lang=ko] span:first-child{font-size:1.2rem;font-weight:500;line-height:1.5}
 .prose .k28-msg .ja{max-width:31rem;margin:1.1rem auto 0;font-size:.86rem;line-height:1.9;color:rgba(255,255,255,.86)}
-.prose .k28-take{margin:2.8rem 0 2rem;padding:.1rem 0 .1rem 1.2rem;border-left:3px solid #B5502E}
-.k28-take .h{margin:0 0 .4rem;font-size:.8rem;font-weight:500;color:#B5502E}
-.k28-take .b{margin:0;font-size:1.08em;font-weight:500;line-height:1.95;color:var(--ink)}
+.prose .k28-take{margin:clamp(3rem,8vh,4.5rem) 0 0;padding-top:1.4rem;border-top:3px solid #B5502E;color:var(--ink)}
+.k28-take>*+*{margin-top:1.3rem}
+.k28-take .h{margin:0;font-size:.82rem;font-weight:500;color:#B5502E}
+.prose .k28-take h2{margin-top:.5rem;font-size:clamp(1.45rem,6vw,2.1rem);line-height:1.55}
+.prose .k28-take ol{list-style:none;margin:1.6rem 0;padding:0;counter-reset:v}
+.prose .k28-take li{display:grid;grid-template-columns:2.4rem 1fr;align-items:baseline;margin:0;padding:.8rem 0;border-top:1px solid var(--rule);font-weight:500;line-height:1.7;counter-increment:v}
+.prose .k28-take li:last-child{border-bottom:1px solid var(--rule)}
+.k28-take li::before{content:counter(v);font:300 1.5rem/1 var(--sans);color:#B5502E}
+.k28-take .b{margin-top:1.8rem;font-size:1.08em;font-weight:500;line-height:1.95}
 .prose .k28-ref{margin-top:2rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-size:.8rem;line-height:1.8}
 .prose .k28-ref ul{list-style:none;margin:.5rem 0 0;padding:0}
 .prose .k28-ref li{margin:0;padding:.35rem 0;line-height:1.7}
@@ -93,6 +99,22 @@ AIごとに、本人の操作が必要な場面も異なります。韓国のNAV
 <p class="ja">空室が出ました。まだ予約は確定していません。下のリンクから先着順でご予約ください。</p>
 </figure>
 
-<div class="k28-take"><p class="h">TAG EIGHT の視点</p><p class="b">自社の通知を、件名と冒頭の一文だけにして読んでみてください。「今、何を確保できたか」「次に誰が動くか」。この二つに答えられるでしょうか。</p></div>
+<div class="k28-take">
+
+<p class="h">TAG EIGHT の視点</p>
+
+## 見つけてもらう言葉の次は、迷わせない言葉。
+
+AI対応というと、検索結果やAIの回答に自社を載せる話になりがちです。私たちは、その先で届く一文にも、同じだけ手をかけるべきだと考えます。
+
+ソウルではAIが予約を済ませ、名古屋では本人が手続きを終えました。お客様がAIにどこまで任せるかを、宿や店は選べません。選べるのは、自社が送る言葉です。だから通知には、次の三つをこの順番で入れます。
+
+<ol><li>何が起きたか</li><li>何がまだ決まっていないか</li><li>次に誰が何をするか</li></ol>
+
+先ほどの韓国語文案も、この順番です。韓国語に訳す前に、まず日本語の通知を並べ替える。韓国のお客様に向けた改善は、そこから始められます。
+
+<p class="b">自社の通知を、件名と冒頭の一文だけにして読んでみてください。「今、何を確保できたか」「次に誰が動くか」。この二つに答えられるでしょうか。</p>
+
+</div>
 
 <div class="k28-ref"><p class="n">※ 韓国の利用例は一人の体験です。日本の2社は案内方法の参考例で、両社とAIの連携や予約の実行は検証していません。文案はTAG EIGHTの作例です。</p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://heypop.kr/n/146550/" target="_blank" rel="noopener">HEYPOP｜Pickleの利用記 2026.11.18</a></li><li><a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035002" target="_blank" rel="noopener">NAVER｜Birdの設計 2026.12.16</a></li><li><a href="https://hoshinoresorts.com/ja/sp/faq/bookingFAQs/onlinereservations/" target="_blank" rel="noopener">星野リゾート｜公式サイト予約</a></li><li><a href="https://www.biccamera.com/bc/c/info/order/shop.jsp" target="_blank" rel="noopener">ビックカメラ｜ネット取り置き</a></li></ul></div>

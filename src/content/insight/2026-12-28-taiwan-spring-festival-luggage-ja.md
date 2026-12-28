@@ -40,9 +40,15 @@ draft: false
 .t28-card [lang=zh-Hant] span{display:block;font-size:1.08rem;line-height:1.8}
 .t28-card [lang=zh-Hant] span:first-child{font-size:clamp(1.3rem,5.6vw,1.75rem);font-weight:500;line-height:1.5}
 .prose .t28-card .ja{margin:1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.9}
-.prose .t28-take{margin:2.8rem 0 2rem;padding:.1rem 0 .1rem 1.2rem;border-left:3px solid #B5502E}
-.t28-take .h{margin:0 0 .4rem;font-size:.8rem;font-weight:500;color:#B5502E}
-.t28-take .b{margin:0;font-size:1.08em;font-weight:500;line-height:1.95;color:var(--ink)}
+.prose .t28-take{margin:clamp(3rem,8vh,4.5rem) 0 0;padding-top:1.4rem;border-top:3px solid #B5502E;color:var(--ink)}
+.t28-take>*+*{margin-top:1.3rem}
+.t28-take .h{margin:0;font-size:.82rem;font-weight:500;color:#B5502E}
+.prose .t28-take h2{margin-top:.5rem;font-size:clamp(1.45rem,6vw,2.1rem);line-height:1.55}
+.prose .t28-take ol{list-style:none;margin:1.6rem 0;padding:0;counter-reset:v}
+.prose .t28-take li{display:grid;grid-template-columns:2.4rem 1fr;align-items:baseline;margin:0;padding:.8rem 0;border-top:1px solid var(--rule);font-weight:500;line-height:1.7;counter-increment:v}
+.prose .t28-take li:last-child{border-bottom:1px solid var(--rule)}
+.t28-take li::before{content:counter(v);font:300 1.5rem/1 var(--sans);color:#B5502E}
+.t28-take .b{margin-top:1.8rem;font-size:1.08em;font-weight:500;line-height:1.95}
 .prose .t28-ref{margin-top:2rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-size:.8rem;line-height:1.8}
 .prose .t28-ref ul{list-style:none;margin:.5rem 0 0;padding:0}
 .prose .t28-ref li{margin:0;padding:.35rem 0;line-height:1.7}
@@ -79,6 +85,22 @@ draft: false
 <div class="in"><div lang="zh-Hant"><span>入住當天可免費寄放行李。</span><span>沒有交通IC卡，請洽櫃檯。</span></div><p class="ja">チェックイン当日は荷物を無料で預けられます。交通系ICカードをお持ちでない方はフロントへ。</p></div>
 </figure>
 
-<div class="t28-take"><p class="h">TAG EIGHT の視点</p><p class="b">自社の宿が載っている台湾の旅行商品を一つ開き、到着便の時刻を見てください。客室を選ぶ画面で、その日の最初の行き先まで決められますか。</p></div>
+<div class="t28-take">
+
+<p class="h">TAG EIGHT の視点</p>
+
+## 部屋に入れない時間まで、宿の魅力として見せる。
+
+この便で着く人の一日目は、15時ではなく6時25分に始まります。「チェックインは15時から」だけなら、それまでは待つ時間に見えます。隣に荷物の預け方があれば、浅草を歩く時間として考えられます。
+
+春節の発信に足したいのは、観光地の魅力をもう一つ、ではなく、到着日の時刻と条件だと私たちは考えます。新しい設備の話ではありません。すでにあるサービスを、客室を選ぶ画面まで前に出します。
+
+<ol><li>荷物を預けられる時刻</li><li>預け方と、困ったときの相談先</li><li>15時までに歩いて行ける場所</li></ol>
+
+一つ目がすぐに書けないなら、それが春節までに館内で決めておきたいことです。
+
+<p class="b">自社の宿が載っている台湾の旅行商品を一つ開き、到着便の時刻を見てください。客室を選ぶ画面で、その日の最初の行き先まで決められますか。</p>
+
+</div>
 
 <div class="t28-ref"><p class="n">※ 航空便は認可等により変更の可能性があり、空港送迎は含まれません。客室・航空便は申込後に確認が必要です。ロッカーの空きや早朝の利用を保証するものではありません。</p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://www.dgpa.gov.tw/FileConversion?filename=dgpa%2Ffiles%2F202605%2Fb3f2c62b-8de9-4e29-b8ea-64069be0cc2b.pdf&amp;name=%E9%99%84%E8%A1%A81.pdf&amp;nfix=" target="_blank" rel="noopener">台湾行政院人事行政総処｜2027年の連休一覧</a></li><li><a href="https://ea.ezfly.com/prodwp/prod/WPKG000005606/TYOP05ZG20427A" target="_blank" rel="noopener">ezfly｜東京5日間・2月4日発</a></li><li><a href="https://hoteltavinos.com/tw/asakusa/service/" target="_blank" rel="noopener">HOTEL TAVINOS 浅草｜設備とサービス（繁体字）</a></li></ul></div>
