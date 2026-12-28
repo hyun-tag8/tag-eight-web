@@ -3,6 +3,7 @@ import Sentences from '../components/Sentences.astro';
 import Arrow from '../components/Arrow.astro';
 import T from '../components/T.astro';
 import AboutWhy from '../components/AboutWhy.astro';
+import NameGlyph from '../components/NameGlyph.astro';
 import { t, localePath, type Lang } from '../data/i18n';
 
 interface Props { lang: Lang }
@@ -10,273 +11,146 @@ const { lang } = Astro.props;
 const d = t[lang];
 const faces = ['kr', 'jp', 'tw'];
 const creeds = [d.philosophy.vision, d.philosophy.mission, d.philosophy.values];
-/* ── 비교 시안용 (미리보기 전용) ── */
-const cities = {
-  seoul: { label: 'SEOUL', tz: 'Asia/Seoul' },
-  tokyo: { label: 'TOKYO', tz: 'Asia/Tokyo' },
-  taipei: { label: 'TAIPEI', tz: 'Asia/Taipei' },
-} as const;
-type City = keyof typeof cities;
-/* 선언 하나가 두 도시 사이에 선다: 서울–도쿄, 도쿄–타이베이, 타이베이–서울 */
-const pairs: [City, City][] = [['seoul', 'tokyo'], ['tokyo', 'taipei'], ['taipei', 'seoul']];
+/* 세 도시 영상 띠 (홈 첫 화면과 같은 소재) */
+const cities = [
+  { key: 'seoul', label: 'SEOUL', tz: 'Asia/Seoul' },
+  { key: 'tokyo', label: 'TOKYO', tz: 'Asia/Tokyo' },
+  { key: 'taipei', label: 'TAIPEI', tz: 'Asia/Taipei' },
+];
 /* 긴 제목은 읽점에서 줄을 나눈다 */
 const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 ---
-<div class="abx" data-ab="b">
+{/* ABOUT = 사상. 선언문(큰 문장이 차례로, 읽고 있는 문장만 진하게) + 이름의 유래(# × ∞ 가 굵은 획으로 그어진다).
+    2026-12-29 대표: "다의 선언문을 기준으로 가의 움직이는 회사 유래를 추가, 굵은 폰트를 그리는 느낌으로".
+    ⚠ 비교용: 유래를 맨 위에 둘지(t) 맨 아래 검정 화면에 둘지(e) 를 아래 버튼으로 바꿔 본다. */}
+<div class="abx" data-ab="t" data-ph="v">
 
-{/* ═══ 지금(라이브) ═══ */}
-<div class="abv abv--o">
-
-{/* VISION 비주얼 — 전체 폭 밴드. CAPABILITIES 와 같은 문법으로 페이지를 연다.
-    ------------------------------------------------------------
-    구 버전은 본문 안에 끼운 3열 인물 사진(AI 모델 컷)이었다.
-    모델 컷은 「우리가 이런 사람들과 일한다」로 읽힌다. 시점을 위로 올려
-    군상(群像)으로 바꾸니 개인이 아니라 흐름이 보인다.
-
-    ⚠ 선 다섯 개의 색은 임의 배색이 아니다.
-      COMPANY 페이지 멤버 5명의 퍼스널 컬러다.
-        #F37021 DONGHYUN LEE  / #3F8F63 YONGJUN PARK
-        #2E6FB7 JEEHYUN YONG  / #C0417A HESTER LIN
-        #6B7043 SHISEI AOKI
-      멤버가 바뀌면 이 이미지도 다시 만들어야 한다.
-
-    ⚠ 후처리 3단계가 파일에 구워져 있다. CSS filter 를 쓰지 않는다 —
-      다른 효과와 겹치면 브라우저마다 결과가 갈린다.
-
-        ① 화이트밸런스
-           원본 종이는 아이보리(R252.8 G248.5 B243.6)였다. 사이트가 순백·검정
-           체계라 이 한 장만 누렇게 떴다. 채널별로 나눠 R-B 편차를 +9.1 → +0.07 로 잡음.
-
-        ② 종이 클리핑 (244 이상 → 순백)
-           화이트포인트만으로는 부족했다. 종이 그레인이 245~255 에 퍼져 있어
-           회색빛이 남았다. 244 에서 잘라 완전 순백 83.2% 를 확보.
-           사람 그림자(중간톤 9.8%)와 선은 100% 살아남는 지점이다.
-
-        ③ 선에 퍼스널 컬러 입히기 (strength 0.75)
-           ⚠ 채도 보정으로는 해결되지 않았다. AI 가 그린 선의 47% 가
-             애초에 무채색이었고, 무채색은 채도를 몇 배로 곱해도 0 x n = 0 이다.
-             색을 「보정」한 게 아니라 「입혔다」.
-           사람(굵은 덩어리 2.20%)과 선(가는 구조 4.53%)을 형태로 분리해
-           선에만 칠했다. 사람은 건드리지 않는다.
-           좌→우 5구역에 멤버 순서대로, 경계는 부드럽게 겹쳐 칠했다.
-           밝기는 원본 그대로 유지 — 단색으로 덮으면 스티커처럼 뜬다.
-           결과: 선의 무채 비율 47% → 6.0%
-
-      원본은 public/img/vision-color.webp 에 남겨뒀다.
-      농도를 바꾸려면 strength 값만 조정해 다시 굽는다. */}
-{/* ⚠ 파일명에 버전을 붙인다(-v133). 이미지는 _headers 에서 1년 캐시(immutable)라
-    같은 이름으로 덮어쓰면 방문자 브라우저가 옛 파일을 계속 쓴다.
-    2026-08-24 에 이것 때문에 「배포해도 반영이 안 된다」로 여러 번 헤맸다.
-    이미지를 바꿀 때는 반드시 숫자를 올리고 파일명을 새로 만든다. */}
-<figure class="capband capband--top">
-  <img src="/img/vision-band-v133.webp"
-       srcset="/img/vision-band-sm-v133.webp 1100w, /img/vision-band-v133.webp 2200w"
-       sizes="100vw" width="2200" height="931"
-       alt="" loading="eager" decoding="async" fetchpriority="high" />
-</figure>
-
-{/* ABOUT = 사상. 실체(대표 메시지·팀·会社概要)는 /company 로 분리했다.
-    VISION → MISSION → VALUES 는 하나의 흐름이므로 괘선으로 끊지 않는다.
-    셋의 제목은 크기·굵기·자간을 완전히 통일한다 — 위계가 생기면 「부속」처럼 읽힌다. */}
-{creeds.map((c, i) => (
-  <section class={i === 0 ? 'sec sec--flush page-head--band sec--vision' : 'sec sec--creed'}>
-    <div class="wrap">
-      <div class="creed">
-        <p class="label">{c.label}</p>
-        {i === 0
-          ? <h1 class="creed__head"><T text={c.head} lang={lang} /></h1>
-          : <h2 class="creed__head"><T text={c.head} lang={lang} /></h2>}
-        <p class="creed__en">{c.en}</p>
-        <p class="creed__body"><Sentences text={c.body} lang={lang} /></p>
-      </div>
-    </div>
-  </section>
-))}
-<AboutWhy lang={lang} />
-</div>
-
-{/* ═══ 가. 이름에서 시작 — # 과 ∞ 를 첫 화면에 크게, 선언 셋은 줄로 ═══ */}
-<div class="abv abv--a">
-  <section class="sec sec--flush aa">
+  {/* t: 첫 화면 — 이름의 유래 */}
+  <section class="sec sec--flush an abx__t">
     <div class="wrap">
       <p class="seclabel">ABOUT</p>
-      <div class="aa__glyph" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><path pathLength="1" d="M36 6 L28 94 M70 6 L62 94 M8 33 L94 33 M6 67 L92 67" /></svg>
-        <span>&times;</span>
-        <svg viewBox="0 0 160 92"><path pathLength="1" d="M80 46 C64 16, 24 16, 20 46 C24 76, 64 76, 80 46 C96 16, 136 16, 140 46 C136 76, 96 76, 80 46 Z" /></svg>
-      </div>
-      <div class="aa__why">
+      <div class="an__glyph"><NameGlyph /></div>
+      <div class="an__why">
         {d.why.lines.map((block) => (
           <p>{block.map((l) => <span><Sentences text={l} lang={lang} /></span>)}</p>
         ))}
       </div>
     </div>
   </section>
-  <section class="sec sec--flush">
-    <div class="wrap">
-      <div class="arows">
-        {creeds.map((c) => (
-          <div class="arow">
-            <p class="arow__label"><span>{c.label}</span></p>
-            <div>
-              <h2 class="arow__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>
-              <p class="arow__en">{c.en}</p>
-              <p class="arow__body"><Sentences text={c.body} lang={lang} /></p>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p class="ab__cta"><a class="btn" href={localePath(lang, '/company')}><span>{d.nav.company}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
-    </div>
-  </section>
-</div>
 
-{/* ═══ 나. 세 도시 사이 — 선언 하나가 두 도시 사이에 선다 ═══ */}
-<div class="abv abv--b">
-  <section class="sec sec--flush bb">
-    <div class="wrap">
-      <p class="seclabel">ABOUT</p>
-      {creeds.map((c, i) => (
-        <div class="brow">
-          {pairs[i].map((k, j) => (
-            <figure class={`bstrip tone bstrip--${j === 0 ? 'l' : 'r'}`} data-tz={cities[k].tz}>
-              <video muted loop playsinline preload="none" poster={`/video/${k}-poster.webp`}>
-                <source src={`/video/${k}.mp4`} type="video/mp4" />
-              </video>
-              <figcaption><span>{cities[k].label}</span><span data-clock>--:--</span></figcaption>
-            </figure>
-          ))}
-          <div class="btext">
-            <p class="label">{c.label}</p>
-            <h2 class="btext__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>
-            <p class="btext__en">{c.en}</p>
-            <p class="btext__body"><Sentences text={c.body} lang={lang} /></p>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-  <AboutWhy lang={lang} />
-</div>
-
-{/* ═══ 다. 선언문 — 큰 문장이 차례로, 읽고 있는 문장만 진하다 ═══ */}
-<div class="abv abv--c">
-  <figure class="capband capband--top">
-    <img src="/img/vision-band-v133.webp" srcset="/img/vision-band-sm-v133.webp 1100w, /img/vision-band-v133.webp 2200w" sizes="100vw" width="2200" height="931" alt="" loading="lazy" decoding="async" />
+  {/* 군상 밴드. 파일명 버전(-v133) 규칙은 그대로 — 이미지를 바꾸면 숫자를 올린다 */}
+  {/* 사진 비교: v = 세 도시 영상 띠 / c = 지금의 군상 그림 */}
+  <div class="cband abx__pv">
+    {cities.map((c) => (
+      <figure class="cband__p tone" data-tz={c.tz}>
+        <video muted loop playsinline preload="none" poster={`/video/${c.key}-poster.webp`}>
+          <source src={`/video/${c.key}.mp4`} type="video/mp4" />
+        </video>
+        <figcaption><span>{c.label}</span><span data-clock>--:--</span></figcaption>
+      </figure>
+    ))}
+  </div>
+  <figure class="capband capband--top abx__pc">
+    <img src="/img/vision-band-v133.webp"
+         srcset="/img/vision-band-sm-v133.webp 1100w, /img/vision-band-v133.webp 2200w"
+         sizes="100vw" width="2200" height="931" alt="" decoding="async" />
   </figure>
+
   <section class="sec sec--flush">
     <div class="wrap">
-      <p class="seclabel">ABOUT</p>
+      <p class="seclabel abx__e">ABOUT</p>
       <div class="mfs">
-        {creeds.map((c) => (
+        {creeds.map((c, i) => (
           <div class="mf">
             <p class="label">{c.label}</p>
-            <h2 class="mf__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>
+            {i === 0
+              ? <h1 class="mf__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h1>
+              : <h2 class="mf__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>}
             <p class="mf__en">{c.en}</p>
             <p class="mf__body"><Sentences text={c.body} lang={lang} /></p>
           </div>
         ))}
       </div>
+      <p class="ab__cta abx__t"><a class="btn" href={localePath(lang, '/company')}><span>{d.nav.company}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
     </div>
   </section>
-  <AboutWhy lang={lang} />
-</div>
 
-<div class="absw" role="group" aria-label="ABOUT 비교" lang="ko">
-  <button data-to="a" aria-pressed="false">가 이름에서 시작</button>
-  <button data-to="b" aria-pressed="true">나 세 도시 사이</button>
-  <button data-to="c" aria-pressed="false">다 선언문</button>
-  <button data-to="o" aria-pressed="false">지금</button>
-</div>
+  {/* e: 마지막 검정 화면 — 이름의 유래 */}
+  <div class="abx__e"><AboutWhy lang={lang} /></div>
+
+  <div class="absw absw--ph" role="group" aria-label="사진 비교" lang="ko">
+    <span>사진</span>
+    <button data-k="ph" data-to="v" aria-pressed="true">세 도시 영상</button>
+    <button data-k="ph" data-to="c" aria-pressed="false">지금 그림</button>
+  </div>
+  <div class="absw" role="group" aria-label="유래 위치 비교" lang="ko">
+    <span>이름 유래</span>
+    <button data-k="ab" data-to="t" aria-pressed="true">맨 위에</button>
+    <button data-k="ab" data-to="e" aria-pressed="false">맨 아래에</button>
+  </div>
 </div>
 
 <script>
   {
     const box = document.querySelector<HTMLElement>('.abx')!;
     const btns = box.querySelectorAll<HTMLButtonElement>('.absw button');
+    /* 화면 가운데에 온 문장만 진하게 */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      box.classList.add('is-focus');
+      const fio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+      box.querySelectorAll('.mf').forEach((m) => fio.observe(m));
+    }
+    /* 세 도시 영상: 화면에 들어왔을 때만 재생, 현지 시각 */
+    const panels = [...box.querySelectorAll<HTMLElement>('.cband__p')];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    /* 나: 화면에 들어온 도시 영상만 재생, 현지 시각 */
-    const strips = [...box.querySelectorAll<HTMLElement>('.bstrip')];
     const vio = new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target.querySelector('video')!;
       if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
-    }), { threshold: 0.2 });
-    strips.forEach((s) => vio.observe(s));
-    const fmt = (tz: string) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false });
-    const tick = () => strips.forEach((s) => { s.querySelector('[data-clock]')!.textContent = fmt(s.dataset.tz!).format(new Date()); });
+    }), { threshold: 0.15 });
+    panels.forEach((p) => vio.observe(p));
+    const tick = () => panels.forEach((p) => {
+      p.querySelector('[data-clock]')!.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: p.dataset.tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+    });
     tick(); setInterval(tick, 15000);
 
-    /* 다: 화면 가운데에 온 문장만 진하게 */
-    const mfs = [...box.querySelectorAll<HTMLElement>('.mf')];
-    if (!reduce) {
-      box.classList.add('is-focus');
-      const fio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
-      mfs.forEach((m) => fio.observe(m));
-    }
-
-    const show = (v: string) => {
-      box.dataset.ab = v; btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.to === v)));
-      /* 가: 기호를 다시 긋는다 */
-      const g = box.querySelector<HTMLElement>('.aa__glyph'); if (g) { g.classList.remove('is-drawn'); void g.offsetWidth; g.classList.add('is-drawn'); }
-    };
-    btns.forEach((b) => b.addEventListener('click', () => { show(b.dataset.to!); scrollTo({ top: 0 }); }));
-    const q = new URLSearchParams(location.search).get('ab');
-    show(q && 'abco'.includes(q) ? q : box.dataset.ab!);
+    /* 비교 버튼 */
+    const q = new URLSearchParams(location.search);
+    const cur: Record<string, string> = { ab: q.get('ab') === 'e' ? 'e' : 't', ph: q.get('ph') === 'c' ? 'c' : 'v' };
+    const paint = () => { box.dataset.ab = cur.ab; box.dataset.ph = cur.ph; btns.forEach((b) => b.setAttribute('aria-pressed', String(cur[b.dataset.k!] === b.dataset.to))); };
+    btns.forEach((b) => b.addEventListener('click', () => {
+      cur[b.dataset.k!] = b.dataset.to!;
+      if (b.dataset.k === 'ab') location.search = `?ab=${cur.ab}&ph=${cur.ph}`; else { paint(); history.replaceState(null, '', `?ab=${cur.ab}&ph=${cur.ph}`); }
+    }));
+    paint();
   }
 </script>
 
 <style>
-  .abv { display: none; }
-  .abx[data-ab='o'] .abv--o, .abx[data-ab='a'] .abv--a, .abx[data-ab='b'] .abv--b, .abx[data-ab='c'] .abv--c { display: block; }
+  .abx[data-ab='t'] .abx__e, .abx[data-ab='e'] .abx__t { display: none; }
+  .abx[data-ph='v'] .abx__pc, .abx[data-ph='c'] .abx__pv { display: none; }
+
+  /* 세 도시 영상 띠 */
+  .cband { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--ink); }
+  .cband__p { position: relative; margin: 0; overflow: hidden; }
+  .cband__p video { display: block; width: 100%; height: clamp(11rem, 42vw, 38rem); max-height: 68vh; object-fit: cover; }
+  .cband__p figcaption { position: absolute; left: clamp(.6rem, 1.6vw, 1.5rem); right: clamp(.6rem, 1.6vw, 1.5rem); bottom: clamp(.5rem, 1.4vw, 1.2rem); display: flex; justify-content: space-between; gap: .5rem; font-family: var(--sans); font-size: var(--step-note); letter-spacing: .12em; color: #fff; text-shadow: 0 0 12px rgba(0, 0, 0, .55); }
+  .abx[data-ab='t'] .cband { margin-top: var(--section-y); }
+  @media (max-width: 40rem) { .cband__p figcaption { flex-direction: column; gap: 0; font-size: .6875rem; } }
   .ab__cta { margin-top: var(--head-gap); }
 
-  /* ── 가. 이름에서 시작 ── */
-  .aa__glyph { display: flex; align-items: center; gap: clamp(1.25rem, 4vw, 4rem); margin-top: var(--head-gap); color: var(--ink); }
-  .aa__glyph svg { height: clamp(4.75rem, 21vw, 17rem); width: auto; display: block; overflow: visible; }
-  .aa__glyph path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
-  .aa__glyph span { font-family: var(--sans); font-weight: 200; font-size: clamp(1.6rem, 4vw, 3.4rem); color: var(--ink-55); }
-  .aa__glyph.is-drawn path { animation: aa-draw 2.2s cubic-bezier(.65, 0, .35, 1) both; }
-  .aa__glyph.is-drawn svg + span + svg path { animation-delay: .5s; }
-  @keyframes aa-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { .aa__glyph.is-drawn path { animation: none; } }
-  .aa__why { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: var(--head-gap); }
-  .aa__why p { font-size: var(--hm-t); font-weight: 300; line-height: 1.8; }
-  .aa__why span { display: block; }
-  @media (min-width: 62rem) { .aa__why { grid-template-columns: auto auto; justify-content: start; } }
-  .arows { border-top: 1px solid var(--ink); }
-  .arow { display: grid; gap: .9rem 1.5rem; padding-block: clamp(2rem, 5vh, 3rem); border-bottom: 1px solid var(--rule); }
-  .arow__label { font-family: var(--sans); font-size: var(--step-note); font-weight: 500; letter-spacing: .12em; }
-  .arow__head { margin: 0; font-size: clamp(1.7rem, 4.4vw, 3.9rem); font-weight: 200; line-height: 1.35; }
-  .arow__head span { display: block; }
-  .arow__en { margin-top: .9rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
-  .arow__body { margin-top: 1.1rem; font-size: var(--hm-b); line-height: 1.9; color: var(--ink-55); }
-  @media (min-width: 62rem) { .arow { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; } }
+  /* 이름의 유래 (첫 화면) */
+  .an__glyph { margin-top: var(--head-gap); }
+  .an__why { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: var(--head-gap); }
+  .an__why p { font-size: var(--hm-t); font-weight: 300; line-height: 1.8; }
+  .an__why span { display: block; }
+  @media (min-width: 62rem) { .an__why { grid-template-columns: auto auto; justify-content: start; } }
+  .abx[data-ab='t'] .capband--top { margin-top: var(--section-y); }
 
-  /* ── 나. 세 도시 사이 ── */
-  .brow { display: grid; gap: 1.5rem; margin-top: var(--head-gap); }
-  .brow + .brow { margin-top: clamp(3rem, 9vh, 6rem); }
-  .bstrip { margin: 0; }
-  .bstrip video { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; background: var(--ink); }
-  .bstrip figcaption { display: flex; justify-content: space-between; margin-top: .6rem; font-family: var(--sans); font-size: var(--step-note); letter-spacing: .12em; color: var(--ink-55); }
-  .bstrip--r { display: none; }
-  .btext__head { margin: .9rem 0 0; font-size: clamp(1.6rem, 3.05vw, 2.75rem); font-weight: 200; line-height: 1.4; }
-  .btext__head span { display: block; }
-  .btext__en { margin-top: .9rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
-  .btext__body { margin-top: 1.1rem; font-size: var(--hm-b); line-height: 1.9; color: var(--ink-55); }
-  @media (min-width: 62rem) {
-    .brow { grid-template-columns: clamp(9rem, 16vw, 14rem) minmax(0, 1fr) clamp(9rem, 16vw, 14rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-    .bstrip video { aspect-ratio: 9 / 14; }
-    .bstrip--l { grid-column: 1; grid-row: 1; }
-    .bstrip--r { display: block; grid-column: 3; grid-row: 1; }
-    .btext { grid-column: 2; grid-row: 1; text-align: center; }
-    .btext__head span { white-space: nowrap; }
-  }
-
-  /* ── 다. 선언문 ── */
-  .mfs { margin-top: var(--head-gap); }
+  /* 선언문 */
+  .abx[data-ab='e'] .mfs { margin-top: var(--head-gap); }
   .mf { padding-block: clamp(2.5rem, 9vh, 6rem); border-top: 1px solid var(--rule); transition: opacity .5s ease; }
-  .mf:first-child { border-top-color: var(--ink); }
+  .abx[data-ab='e'] .mf:first-child { border-top-color: var(--ink); }
+  .abx[data-ab='t'] .mf:first-child { border-top: 0; padding-top: 0; }
   .mf__head { margin: 1.1rem 0 0; font-size: clamp(1.6rem, 6.4vw, 5.8rem); font-weight: 200; line-height: 1.28; }
   .mf__head span { display: block; }
   .mf__en { margin-top: 1.2rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
@@ -287,5 +161,7 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
   .absw { position: fixed; z-index: 90; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; background: var(--ink); padding: .25rem; white-space: nowrap; }
   .absw button { padding: .65rem .9rem; font-size: .875rem; color: #fff; background: none; border: 0; cursor: pointer; }
   .absw button[aria-pressed='true'] { background: #fff; color: var(--ink); }
-  @media (max-width: 40rem) { .absw button { padding-inline: .5rem; font-size: .75rem; } }
+  .absw { align-items: center; }
+  .absw span { padding: 0 .7rem; font-size: .75rem; color: rgba(255, 255, 255, .6); }
+  .absw--ph { bottom: 4.1rem; }
 </style>
