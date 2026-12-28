@@ -907,16 +907,7 @@ a { color: inherit; text-decoration: none; }
 }
 /* 탭 = 분류명. 점으로 두면 「무엇이 나올지」를 모른 채 넘겨야 한다.
    이름을 쓰면 넘기기 전에도 3개 시장을 다룬다는 것이 전해진다 */
-.leads__tabs { display: flex; gap: clamp(1rem, 2.5vw, 1.75rem); flex-wrap: wrap; }
-.leads__tab {
-  border: 0; background: transparent; padding: .35rem 0 .5rem; cursor: pointer;
-  font-family: var(--cjk); font-size: var(--step--1); letter-spacing: .04em;
-  color: var(--ink-25); border-bottom: 1px solid transparent;
-  transition: color .3s, border-color .3s;
-  white-space: nowrap;
-}
-.leads__tab:hover { color: var(--ink-55); }
-.leads__tab[aria-current="true"] { color: var(--ink); font-weight: 500; border-bottom-color: var(--ink); }
+.leads__tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
 .leads__arrows { display: flex; gap: .5rem; }
 .leads__arw {
   border: 0; background: transparent; padding: 0; cursor: pointer;
@@ -981,23 +972,7 @@ a { color: inherit; text-decoration: none; }
 .srow__head { padding-top: .1rem; }
 .srow__empty { font-size: var(--step--1); color: var(--ink-25); padding-top: .2rem; }
 
-/* 분류명 = 그 분류의 전체 목록으로 가는 문.
-   ⚠ 이전에는 굵은 검은 글씨라 그냥 라벨로 읽혔고, 옆의 카드가 먼저 눌렸다.
-      밑줄을 상주시켜 「누를 수 있다」를 먼저 보이게 한다 */
-.srow__link {
-  display: inline-flex; align-items: center; gap: .45rem; color: var(--ink);
-  font-family: var(--cjk); font-size: var(--step-0); font-weight: 500; letter-spacing: .04em;
-  padding-bottom: .3rem; border-bottom: 1px solid var(--ink);
-  transition: gap .35s cubic-bezier(.16,1,.3,1), transform .35s cubic-bezier(.16,1,.3,1);
-}
-/* 호버하면 글씨가 커진다. font-size 대신 scale 을 쓰는 이유 —
-   font-size 를 바꾸면 밑줄 폭과 행 높이가 흔들려 옆 카드까지 밀린다.
-   transform-origin 을 왼쪽에 두어 왼쪽 축은 고정된다 */
-.srow__link { transform-origin: left center; will-change: transform; }
-.srow__link:hover { gap: .7rem; transform: scale(1.14); }
-/* 꺾쇠는 상주. 테두리가 없는 밑줄 링크라 선이 겹치지 않는다 */
-.srow__arw { flex: none; transition: transform .35s cubic-bezier(.16,1,.3,1); }
-.srow__link:hover .srow__arw { transform: translateX(2px); }
+/* 분류명(.srow__link) = 그 분류의 전체 목록으로 가는 문. 모양은 「둥근 버튼」 블록에서 정한다 */
 /* 분류 페이지 머리의 INSIGHT 는 상위로 돌아가는 길이다 */
 .catnav { color: inherit; }
 .catnav:hover { opacity: .55; }
@@ -1060,7 +1035,6 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nbadge { animation: none; }
-  .srow__link:hover { transform: none; }
 }
 
 /* 홈의 INSIGHT 3분할 — 분류마다 1건씩.
@@ -1072,12 +1046,8 @@ a { color: inherit; text-decoration: none; }
 .hins { border-top: 1px solid var(--ink); }
 .hins .srow { padding-block: clamp(.95rem, 2.2vh, 1.35rem); }
 @media (min-width: 52rem) {
-  .hins .srow { grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 clamp(1.25rem, 3vw, 2.5rem); }
+  .hins .srow { grid-template-columns: 11rem minmax(0, 1fr); gap: 0 clamp(1.25rem, 3vw, 2.5rem); }
 }
-/* ⚠ 분류명이 기사 제목보다 작으면 위계가 뒤집힌다.
-     분류명은 그 분류 전체로 가는 「문」이므로 제목과 같거나 조금 커야 한다.
-     3열이던 시절에는 열 폭이 좁아 작게 뒀지만, 3행에서는 그 이유가 없다. (2026-08-27) */
-.hins .srow__link { font-size: var(--step-0); letter-spacing: .04em; }
 .hins .sitem { padding-block: .42rem; }
 .hins .sitem + .sitem { border-top: 1px solid var(--rule); }
 
@@ -1162,7 +1132,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-55); max-width: 46em;
 }
 .postcta__acts {
-  display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 4vw, 2.75rem);
+  display: flex; flex-wrap: wrap; gap: .75rem;
   margin-top: clamp(1.5rem, 3.5vh, 2rem);
 }
 /* ⚠ 상담 관련은 좁은 화면에서만. 넓은 화면에는 사이드바에 같은 버튼이 따라다닌다.
@@ -1174,25 +1144,28 @@ a { color: inherit; text-decoration: none; }
   .postcta { padding-block: clamp(2rem, 4.5vh, 3rem); }
 }
 
-/* ── 밑줄 링크 ──────────────────────────────────────────
-   상자를 두지 않는다. 기사 안에서 상자는 무겁고,
-   본문·사이드바·하단이 각기 다른 문법을 쓰면 화면이 시끄러워진다.
-   호버하면 글자가 커지고 굵어지며 밑줄이 진해진다.
-   ⚠ 크기는 transform 으로 바꾼다 — font-size 를 건드리면 행 높이가 흔들려
-     옆 요소까지 밀린다. transform-origin 을 왼쪽에 두어 축은 고정된다. */
-.ulink {
-  display: inline-flex; align-items: center; gap: .45rem;
-  color: var(--ink); font-family: var(--cjk);
-  font-size: var(--step-0); font-weight: 400; letter-spacing: .04em;
-  padding-bottom: .3rem; border-bottom: 1px solid var(--ink-25);
-  transform-origin: left center; will-change: transform;
-  transition: transform .35s cubic-bezier(.16,1,.3,1),
-              font-weight .2s, border-color .3s, gap .35s cubic-bezier(.16,1,.3,1);
+/* ── 둥근 버튼 ──────────────────────────────────────────
+   분류명·기사 하단·관련 페이지로 가는 링크가 모두 이 모양을 쓴다.
+   밑줄만으로는 본문과 구별되지 않아 버튼으로 읽히지 않았다. (2026-12-28)
+   호버는 색만 바꾼다. 크기나 굵기를 바꾸면 옆의 글이 흔들린다.
+   ⚠ 문장 속 링크와 메일 주소는 .link(밑줄)를 그대로 쓴다. */
+.ulink, .srow__link, .leads__tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 3rem; padding: .5rem 1.25rem; border: 0; border-radius: 1.5rem;
+  background: #ececea; color: var(--ink); cursor: pointer;
+  font-family: var(--cjk); font-size: 1rem; font-weight: 500; line-height: 1.4; letter-spacing: 0;
+  transition: color .16s ease-out, background-color .16s ease-out;
 }
-.ulink:hover { transform: scale(1.1); font-weight: 500; border-bottom-color: var(--ink); gap: .7rem; }
-.ulink__arw { flex: none; transition: transform .35s cubic-bezier(.16,1,.3,1); }
-.ulink:hover .ulink__arw { transform: translateX(2px); }
-@media (prefers-reduced-motion: reduce) { .ulink:hover { transform: none; } }
+.srow__link, .leads__tab { white-space: nowrap; }
+.leads__tab { min-height: 2.75rem; padding-inline: 1rem; font-size: .875rem; }
+.ulink:hover, .ulink:active, .srow__link:hover, .srow__link:active,
+.leads__tab[aria-current="true"] { background: var(--ink); color: var(--white); }
+/* 탭은 검정이 「지금 보는 것」이다. 호버까지 검정이면 둘이 선택된 것처럼 보인다 */
+@media (hover: hover) { .leads__tab:not([aria-current="true"]):hover { background: #dcdcda; } }
+.ulink:focus-visible, .srow__link:focus-visible, .leads__tab:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+.leads__tab[aria-current="true"]:focus-visible { outline-color: var(--ink); }
 
 /* ── 기사 사이드바 ──────────────────────────────────────
    읽는 동안 따라다닌다. 目次 → おすすめ → 상담 순.
@@ -1251,8 +1224,9 @@ a { color: inherit; text-decoration: none; }
 
 .pside__cta {
   margin-top: clamp(2rem, 5vh, 2.75rem);
-  font-size: var(--step--1); letter-spacing: .08em;
+  display: flex; width: fit-content; font-size: .875rem;
 }
+.pside__cta + .pside__cta { margin-top: .75rem; }
 
 /* ── 表 ────────────────────────────────────────────────
    ⚠ 지금까지 스타일이 없어 표가 그냥 텍스트로 뭉개졌다.

@@ -31,7 +31,7 @@ const d = t[lang];
     </p>
     {koreaCta && lang === 'ja' && (
       <p class="closing__cta2">
-        <a class="ulink" href="/contact?s=korea"><span>自社の商品・店舗について相談する</span><Arrow variant="chev" cls="ulink__arw" /></a>
+        <a class="ulink" href="/contact?s=korea"><span>自社の商品・店舗について相談する</span></a>
       </p>
     )}
   </div>
@@ -39,5 +39,6 @@ const d = t[lang];
 
 <style>
   .closing__cta2 { margin-top: 1.5rem; }
-  .closing__cta2 .ulink { color: #fff; }
+  .closing__cta2 .ulink { background: rgba(255, 255, 255, .16); color: #fff; }
+  .closing__cta2 .ulink:hover, .closing__cta2 .ulink:active { background: #fff; color: var(--ink); }
 </style>

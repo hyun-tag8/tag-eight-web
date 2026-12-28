@@ -155,7 +155,7 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
               가로 스트립에는 최근 것만 보이므로, 쌓인 글로 가는 길이 여기 하나뿐이다 */}
           <p class="srow__head">
             <a class="srow__link" href={localePath(lang, `/insight/${CAT_SLUG[c]}`)}>
-              <span>{d.journal.cat[c]}</span><Arrow variant="chev" cls="srow__arw" />
+              <span>{d.journal.cat[c]}</span>
             </a>
           </p>
           {rows(c).length === 0 ? (

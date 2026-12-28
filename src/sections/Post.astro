@@ -144,11 +144,11 @@ const articleLd = JSON.stringify({
 
           {svcHref && (
             <a class="ulink pside__cta" href={svcHref}>
-              <span>{svcLabel}</span><Arrow variant="chev" cls="ulink__arw" />
+              <span>{svcLabel}</span>
             </a>
           )}
           <a class="ulink pside__cta" href={ctaHref}>
-            <span>{ctaLabel}</span><Arrow variant="chev" cls="ulink__arw" />
+            <span>{ctaLabel}</span>
           </a>
         </div>
       </aside>
@@ -169,14 +169,14 @@ const articleLd = JSON.stringify({
         {/* 서비스 랜딩 링크도 좁은 화면 전용 — 넓은 화면에서는 사이드바에 같은 링크가 있다 */}
         {svcHref && (
           <a class="ulink postcta__ask" href={svcHref}>
-            <span>{svcLabel}</span><Arrow variant="chev" cls="ulink__arw" />
+            <span>{svcLabel}</span>
           </a>
         )}
         <a class="ulink postcta__ask" href={ctaHref}>
-          <span>{ctaLabel}</span><Arrow variant="chev" cls="ulink__arw" />
+          <span>{ctaLabel}</span>
         </a>
         <a class="ulink" href={localePath(lang, catHref)}>
-          <span>{d.journal.navAll.replace('{cat}', catLabel)}</span><Arrow variant="chev" cls="ulink__arw" />
+          <span>{d.journal.navAll.replace('{cat}', catLabel)}</span>
         </a>
       </div>
     </div>
