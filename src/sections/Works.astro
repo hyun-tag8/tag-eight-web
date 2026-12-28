@@ -32,9 +32,9 @@ const list = getCases(lang);
     <p class="lead"><Sentences text={d.works.sub} lang={lang} /></p>
 
     {list.length === 0 ? (
-      <div class="empty" style="margin-top:clamp(3rem,8vh,5rem)">{d.works.empty}</div>
+      <div class="empty" style="margin-top:var(--head-gap)">{d.works.empty}</div>
     ) : (
-      <div class="cases" data-layout="works-v162" style="margin-top:clamp(3rem,8vh,5rem)">
+      <div class="cases" data-layout="works-v162" style="margin-top:var(--head-gap)">
         {list.map((c) => (
           <a class="case-row" href={localePath(lang, `/works/${c.slug}`)}>
             <span class="num">{c.no}</span>

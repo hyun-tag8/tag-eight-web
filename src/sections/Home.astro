@@ -158,13 +158,13 @@ const picks = await getHomeStream(lang, 3);
         ))}
       </div>
     )}
-    <p style="margin-top:clamp(2.5rem,6vh,3.5rem)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
+    <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
   </div>
 </section>
 
 
-<!-- 4. SERVICE -->
-<section class="sec sec--flush" style="padding-block:clamp(4rem,11vh,7.5rem)">
+<!-- 4. SERVICE — 앞뒤(WORKS 흰색 / CLIENTS 검정)와 바탕을 달리해 어디서 바뀌는지 보이게 한다 -->
+<section class="sec sec--flush sec--tint">
   <div class="wrap">
     <p class="seclabel">{d.whatWeDo.eyebrow}</p>
     {/* 구두점 단위로 쪼개 각 동사 사이에 숨을 준다 */}
@@ -211,7 +211,7 @@ const picks = await getHomeStream(lang, 3);
       ))}
     </div>
 
-    <p style="margin-top:clamp(2.5rem,6vh,4rem)">
+    <p style="margin-top:var(--head-gap)">
       <a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
     </p>
   </div>
@@ -257,7 +257,7 @@ const picks = await getHomeStream(lang, 3);
       {/* 홈도 INSIGHT 페이지와 같은 3열. 다만 분류마다 최신 3건까지 세로로 쌓는다.
           1건만 세우면 「가끔 쓰는 곳」으로 보이고, 쌓여 있으면 「계속 쓰는 곳」이 된다.
           ⚠ 비어 있는 분류도 열을 남긴다 — 사라지면 그 시장은 안 한다로 읽힌다 */}
-      <div class="hins srows" style="margin-top:clamp(2rem,4.5vh,2.75rem)">
+      <div class="hins srows" style="margin-top:var(--head-gap)">
         {picks.map(({ cat, posts }) => (
           <div class="srow">
             <p class="srow__head">
@@ -282,7 +282,7 @@ const picks = await getHomeStream(lang, 3);
         ))}
       </div>
 
-      <p style="margin-top:clamp(2rem,4.5vh,2.75rem)">
+      <p style="margin-top:var(--head-gap)">
         <a class="btn" href={localePath(lang, '/insight')}>
           <span>{d.nav.insight}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span>
         </a>
