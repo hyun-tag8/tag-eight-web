@@ -1,8 +1,7 @@
 ---
 /**
- * 홈 — 맡는 일. 調べる・つくる・届ける・測る 네 줄을 누르면 업무가 펼쳐진다. (2026-12-28 대표 레퍼런스)
- * 줄의 문법은 WORKS·INSIGHT 와 같다(왼쪽 이름, 가운데 설명, 오른쪽 기호).
- * 문구는 CAPABILITIES 와 같은 data/services.ts 를 쓴다. ja 전용.
+ * 홈 CAPABILITIES — 네 동사를 가로 한 줄로 크게. 고른 동사 하나만 진하고, 아래에 그 업무가 한 줄씩 나온다.
+ * 2026-12-28 대표 확정(「가 가로 한 줄」). 업무 문구는 data/services.ts(CAPABILITIES 페이지와 공용), 문구 수정은 차후.
  */
 import T from './T.astro';
 import Arrow from './Arrow.astro';
@@ -12,34 +11,28 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t[lang];
 ---
-<section class="sec sec--flush sec--tint">
+<section class="sec sec--flush sec--tint hsvc">
   <div class="wrap">
     <p class="seclabel">{d.whatWeDo.eyebrow}</p>
-    {/* 큰 일본어는 아래 네 동사가 맡는다. 여기에 제목을 또 세우면 제목이 둘로 읽힌다.
-        문장은 CAPABILITIES 페이지와 같은 것 */}
     <p class="secsub hsvc__lead">
       <span class="jp-line"><T text="私たちが担う仕事です。" lang={lang} /></span>
       <span class="jp-line"><T text="単体でも、組み合わせでも。実施内容に合わせて、費用と期間をご提案します。" lang={lang} /></span>
     </p>
 
-    <div class="hsvc__list">
-      {serviceGroups.map((grp) => (
-        <details class="hsvc__item" name="home-services">
-          <summary class="hsvc__row">
-            <h3 class="hsvc__verb">{grp.g}</h3>
-            <span class="hsvc__sub"><T text={grp.sub} lang={lang} /></span>
-            <span class="hsvc__plus" aria-hidden="true"></span>
-          </summary>
-          {/* 펼친 안은 한 줄에 한 업무. 왼쪽 이름, 오른쪽 설명 */}
-          <ul class="hsvc__body">
+    <div class="hv">
+      <div class="ct__tabs" role="tablist" aria-label="CAPABILITIES">
+        {serviceGroups.map((grp, i) => (
+          <button class="ct__tab" role="tab" type="button" id={`ct-tab-${i}`} aria-controls={`ct-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{grp.g}</button>
+        ))}
+      </div>
+      {serviceGroups.map((grp, i) => (
+        <div class="ct__panel" role="tabpanel" id={`ct-panel-${i}`} aria-labelledby={`ct-tab-${i}`} hidden={i !== 0}>
+          <ul class="svl">
             {grp.items.map(([name, desc]) => (
-              <li>
-                <p class="hsvc__name"><T text={name} lang={lang} /></p>
-                <p class="hsvc__desc"><T text={desc} lang={lang} /></p>
-              </li>
+              <li><p class="svl__name"><T text={name} lang={lang} /></p><p class="svl__desc"><T text={desc} lang={lang} /></p></li>
             ))}
           </ul>
-        </details>
+        </div>
       ))}
     </div>
 
@@ -47,42 +40,52 @@ const d = t[lang];
   </div>
 </section>
 
+<script>
+  {
+    const sec = document.querySelector<HTMLElement>('.hsvc')!;
+    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('.ct__tab')];
+    const panels = [...sec.querySelectorAll<HTMLElement>('.ct__panel')];
+    const pick = (i: number, focus = false) => {
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => pick(i));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') pick((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') pick((i + tabs.length - 1) % tabs.length, true);
+      });
+    });
+  }
+</script>
+
 <style>
-  /* 축은 둘뿐이다. 왼쪽 = 동사, 12rem 부터 = 내용(닫힘: 한 줄 요약 / 열림: 업무 목록). WORKS 줄과 같은 축 */
   .hsvc__lead { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
-  .hsvc__list { margin-top: var(--head-gap); border-top: 1px solid var(--ink); }
   .hsvc__cta { margin-top: var(--head-gap); }
-  .hsvc__item { border-bottom: 1px solid rgba(11, 11, 10, .16); }
-  .hsvc__row {
-    display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; gap: .35rem 1.5rem; align-items: center;
-    padding-block: clamp(1.5rem, 3.6vh, 2.1rem); cursor: pointer; list-style: none;
-  }
-  .hsvc__row::-webkit-details-marker { display: none; }
-  .hsvc__verb { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(1.45rem, 3.3vw, 2.9rem); font-weight: 200; line-height: 1.4; }
-  .hsvc__sub { grid-column: 1; grid-row: 2; font-size: var(--hm-b); line-height: 1.7; color: var(--ink-55); transition: opacity .2s ease; }
-  /* 열리면 요약은 물러난다. 같은 말이 바로 아래 목록에 있다 */
-  .hsvc__item[open] .hsvc__sub { display: none; }
-  .hsvc__plus { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 1.25rem; height: 1.25rem; }
-  .hsvc__plus::before, .hsvc__plus::after {
-    content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink);
-    transition: transform .3s cubic-bezier(.16, 1, .3, 1);
-  }
-  .hsvc__plus::after { transform: rotate(90deg); }
-  .hsvc__item[open] .hsvc__plus::after { transform: rotate(0); }
+  .hv { margin-top: var(--head-gap); }
 
-  .hsvc__body { margin: 0; padding: 0 0 clamp(1.5rem, 3.6vh, 2.1rem); list-style: none; }
-  .hsvc__body li { display: grid; gap: .2rem; padding-block: .8rem; border-top: 1px solid var(--rule); }
-  .hsvc__name { font-size: var(--hm-b); font-weight: 500; line-height: 1.7; }
-  .hsvc__desc { font-size: var(--hm-b); line-height: 1.85; color: var(--ink-55); }
+  /* 공용: 업무 목록. 한 줄에 한 업무, 왼쪽 이름·오른쪽 설명 */
+  .svl { margin: 0; padding: 0; list-style: none; }
+  .svl li { display: grid; gap: .2rem; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
+  .svl__name { font-size: var(--hm-b); font-weight: 500; line-height: 1.7; }
+  .svl__desc { font-size: var(--hm-b); line-height: 1.85; color: var(--ink-55); }
+  @media (min-width: 62rem) { .svl li { grid-template-columns: 24rem minmax(0, 1fr); gap: 0 2rem; align-items: baseline; } }
 
+  /* 네 동사 — 고른 하나만 진하다 */
+  .ct__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; padding-bottom: clamp(1rem, 2.4vh, 1.5rem); border-bottom: 1px solid var(--ink); }
+  .ct__tab {
+    padding: 0; border: 0; background: none; cursor: pointer; text-align: left; white-space: nowrap;
+    font-family: inherit; font-size: clamp(2.6rem, 13vw, 4rem); font-weight: 200; line-height: 1.25; letter-spacing: 0;
+    color: var(--ink); opacity: .26; transition: opacity .25s ease;
+  }
+  .ct__tab:hover { opacity: .6; }
+  .ct__tab[aria-selected='true'] { opacity: 1; }
+  .ct__tab:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
   @media (min-width: 62rem) {
-    .hsvc__row { grid-template-columns: 12rem minmax(0, 1fr) 1.25rem; }
-    .hsvc__sub { grid-column: 2; grid-row: 1; }
-    .hsvc__item[open] .hsvc__sub { display: block; opacity: 0; }
-    .hsvc__plus { grid-column: 3; grid-row: 1; }
-    .hsvc__body { margin-top: -1.1rem; padding-left: 13.5rem; padding-right: 2.75rem; }
-    .hsvc__body li { grid-template-columns: 21rem minmax(0, 1fr); gap: 0 2rem; align-items: baseline; }
-    .hsvc__body li:first-child { border-top: 0; }
+    .ct__tabs { display: flex; justify-content: space-between; align-items: baseline; }
+    .ct__tab { font-size: clamp(4rem, 6.9vw, 7rem); }
   }
-  @media (prefers-reduced-motion: reduce) { .hsvc__plus::after, .hsvc__sub { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .ct__tab { transition: none; } }
+
 </style>
