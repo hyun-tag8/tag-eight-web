@@ -3,6 +3,7 @@ import Sentences from '../components/Sentences.astro';
 import Arrow from '../components/Arrow.astro';
 import T from '../components/T.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import CatLab from '../components/CatLab.astro';
 import { getCases } from '../data/cases';
 import { company } from '../data/company';
 import { t, localePath, type Lang } from '../data/i18n';
@@ -294,6 +295,7 @@ const picks = await getHomeStream(lang, 3);
 
 {lang === 'ja' && <LabStrip />}
 
+{lang === 'ja' && <CatLab />}
 <ClosingCta lang={lang} />
 
 <style>

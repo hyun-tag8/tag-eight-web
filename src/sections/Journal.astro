@@ -18,6 +18,7 @@ import Arrow from '../components/Arrow.astro';
 import NewBadge from '../components/NewBadge.astro';
 import PromoBadge from '../components/PromoBadge.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import CatLab from '../components/CatLab.astro';
 import { t, localePath, type Lang } from '../data/i18n';
 import { getGuides, getStream, getLeads, fmtDate, STREAM, CAT_SLUG } from '../lib/insight';
 
@@ -178,6 +179,7 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
 </section>
 )}
 
+{lang === 'ja' && <CatLab />}
 <ClosingCta lang={lang} />
 
 <script>

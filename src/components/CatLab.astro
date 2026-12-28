@@ -1,0 +1,88 @@
+---
+/** 분류명 표기 시안 비교용(ins-cat 브랜치 전용, main 병합 금지). 마크업은 스크립트로 바꾼다.
+    big = 얇은 큰 글자+원 화살표 / tail = 분류명은 제목, 목록 끝에 전체 보기 / tabs = 위에 한 줄로 모은 탭 */
+---
+<div class="catbar" role="group" aria-label="분류명 시안">
+  <button type="button" data-k="big">큰 글자와 화살표</button>
+  <button type="button" data-k="tail">목록 끝에 전체 보기</button>
+  <button type="button" data-k="tabs">위에 모은 탭</button>
+</div>
+
+<script>
+  const ring = '<svg class="cring" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="19" vector-effect="non-scaling-stroke"/><polyline points="17.5,13.5 24,20 17.5,26.5" vector-effect="non-scaling-stroke"/></svg>';
+  const box = document.querySelector<HTMLElement>('.srows')!;
+  const rows = [...box.querySelectorAll<HTMLElement>('.srow')];
+  const tabs = document.createElement('div');
+  tabs.className = 'ctabs';
+  rows.forEach((r, i) => {
+    const a = r.querySelector<HTMLAnchorElement>('.srow__link')!;
+    const name = a.textContent!.trim();
+    a.insertAdjacentHTML('beforeend', ring);
+    const more = document.createElement('a');
+    more.className = 'cmore';
+    more.href = a.href;
+    more.innerHTML = `<span>${name}をすべて見る</span>${ring}`;
+    (r.querySelector('.slist') ?? r).append(more);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'leads__tab';
+    b.textContent = name;
+    b.addEventListener('click', () => pick(i));
+    tabs.append(b);
+  });
+  box.before(tabs);
+  const pick = (n: number) => {
+    rows.forEach((r, i) => r.classList.toggle('is-on', i === n));
+    [...tabs.children].forEach((b, i) => (i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+  };
+  pick(0);
+
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.catbar button')];
+  const set = (v: string) => {
+    document.documentElement.dataset.cat = v;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === v)));
+  };
+  const want = new URLSearchParams(location.search).get('v') ?? '';
+  set(btns.some((b) => b.dataset.k === want) ? want : 'big');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    set(b.dataset.k!);
+    (box.closest('section') ?? box).scrollIntoView({ block: 'start' });
+  }));
+</script>
+
+<style is:global>
+  .cring { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; transition: color .16s ease-out, background-color .16s ease-out; }
+  .cmore, .ctabs { display: none; }
+
+  /* 큰 글자와 화살표 */
+  [data-cat='big'] .srow .srow__link { min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--ink); justify-content: flex-start; gap: .75rem; font-size: 1.5rem; font-weight: 300; line-height: 1.4; }
+  [data-cat='big'] .srow .srow__link:hover .cring, [data-cat='big'] .srow .srow__link:active .cring { background: var(--ink); color: #fff; }
+  [data-cat='big'] .srow .srow__head { padding-top: 0; }
+
+  /* 목록 끝에 전체 보기 */
+  [data-cat='tail'] .srow .srow__link { min-height: 0; padding: 0; border-radius: 0; background: none; color: var(--ink); font-size: 1.125rem; font-weight: 500; line-height: 1.6; pointer-events: none; }
+  [data-cat='tail'] .srow__link .cring { display: none; }
+  [data-cat='tail'] .cmore { display: inline-flex; align-self: flex-start; align-items: center; gap: .625rem; min-height: 2.75rem; margin-top: .5rem; color: var(--ink); font-family: var(--cjk); font-size: .875rem; font-weight: 500; }
+  [data-cat='tail'] .cmore:hover .cring, [data-cat='tail'] .cmore:active .cring { background: var(--ink); color: #fff; }
+
+  /* 위에 모은 탭 */
+  [data-cat='tabs'] .ctabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: clamp(2rem, 4.5vh, 2.75rem); margin-bottom: 1.25rem; }
+  [data-cat='tabs'] .srows.hins { margin-top: 0 !important; }
+  [data-cat='tabs'] .srow { display: none; }
+  [data-cat='tabs'] .srow.is-on { display: block; border-bottom: 0; }
+  [data-cat='tabs'] .srow__head { display: none; }
+  [data-cat='tabs'] .cmore { display: inline-flex; align-self: flex-start; align-items: center; gap: .625rem; min-height: 2.75rem; margin-top: .75rem; color: var(--ink); font-family: var(--cjk); font-size: .875rem; font-weight: 500; }
+  [data-cat='tabs'] .cmore:hover .cring { background: var(--ink); color: #fff; }
+
+  @media (min-width: 52rem) {
+    [data-cat='big'] .srows .srow { grid-template-columns: 15rem minmax(0, 1fr); }
+  }
+  @media (max-width: 51.99rem) {
+    [data-cat='big'] .srow, [data-cat='tail'] .srow { row-gap: .5rem; }
+  }
+
+  .catbar { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 99; display: flex; gap: 4px; padding: 6px; border-radius: 1.75rem; background: #fff; box-shadow: 0 6px 30px rgba(0, 0, 0, .28); }
+  .catbar button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 1.375rem; background: none; color: #000; font: 500 14px/1.2 system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; white-space: nowrap; cursor: pointer; }
+  .catbar button[aria-pressed='true'] { background: #0b0b0a; color: #fff; }
+  @media (max-width: 26rem) { .catbar { width: calc(100vw - 16px); } .catbar button { flex: 1; padding: 0 6px; font-size: 12px; } }
+</style>
