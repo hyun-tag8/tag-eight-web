@@ -35,24 +35,32 @@ import { labPosts } from '../data/lab';
 </section>
 
 <style>
-  .lab { border-top: 1px solid var(--rule); }
+  .lab { border-top: 1px solid var(--rule); overflow-x: clip; }
   .lab__in { margin-top: clamp(1.75rem, 4vh, 2.5rem); display: grid; gap: clamp(2rem, 5vh, 3rem); }
   .lab__head { margin-top: 0; font-size: var(--step-2); font-weight: 400; line-height: 1.55; }
   .lab__body { margin-top: 1.1rem; max-width: 24em; }
   .lab__links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.6rem; }
   .lab__note { margin-top: 1.6rem; font-size: .75rem; color: var(--ink-55); }
-  .lab__list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.5rem); }
-  .lab__list a { display: block; border: 1px solid var(--rule); transition: border-color .2s; }
-  .lab__list a:hover, .lab__list a:focus-visible { border-color: var(--ink); }
+  /* 표지는 겹쳐 놓은 종이. 테두리 없이 그림자로만 구분하고, 가리킨 한 장이 바로 서며 앞으로 나온다 */
+  .lab__list { list-style: none; padding: 1.5rem 0 2rem; display: flex; justify-content: center; }
+  .lab__list li { flex: 0 0 44%; position: relative; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+  .lab__list li + li { margin-left: -15%; }
+  .lab__list li:nth-child(1) { transform: rotate(-6deg) translateY(1rem); z-index: 1; }
+  .lab__list li:nth-child(2) { transform: rotate(1.5deg); z-index: 3; }
+  .lab__list li:nth-child(3) { transform: rotate(7deg) translateY(1.75rem); z-index: 2; }
+  .lab__list li:hover, .lab__list li:focus-within { transform: rotate(0) translateY(-.5rem); z-index: 4; }
+  .lab__list a { display: block; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .14), 0 14px 34px -10px rgba(0, 0, 0, .28); }
+  .lab__list a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   .lab__list img { display: block; width: 100%; height: auto; transition: filter .3s; }
   /* 사이트 규칙대로 평소엔 흑백, 가리키면 원래 색 */
   .lab__list a:hover img, .lab__list a:focus-visible img { filter: none; }
   @media (min-width: 60rem) {
     .lab__in { grid-template-columns: 21rem minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
   }
-  /* 좁은 화면 — 3장을 줄이면 표지 글자가 안 읽힌다. 옆으로 민다 */
   @media (max-width: 40rem) {
-    .lab__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--gutter) * -1); padding-right: var(--gutter); }
-    .lab__list li { scroll-snap-align: start; }
+    .lab__list { margin-inline: -.25rem; }
+    .lab__list li { flex-basis: 56%; }
+    .lab__list li + li { margin-left: -32%; }
   }
+  @media (prefers-reduced-motion: reduce) { .lab__list li, .lab__list img { transition: none; } }
 </style>
