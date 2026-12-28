@@ -1,0 +1,169 @@
+---
+/**
+ * 홈 WORKS 비교용 — 3안을 아래 버튼으로 바꿔 본다. ⚠ 미리보기 전용, 병합 금지. (2026-12-28)
+ * q = 問い(질문이 뒤집힌다) / k = 一文字(한 글자 표지) / n = 数字(성과 하나)
+ */
+import T from './T.astro';
+import Arrow from './Arrow.astro';
+import type { Case } from '../data/cases';
+import { t, localePath, type Lang } from '../data/i18n';
+interface Props { lang: Lang; cases: Case[] }
+const { lang, cases } = Astro.props;
+const d = t[lang];
+/* 앞 질문 → 다시 세운 질문. 각 사례 본문(課題・設計)에서만 뽑았다 */
+const Q: Record<string, { from: string; to: string; ch: string }> = {
+  'without-words': { from: '効能を、どう伝えるか。', to: '使われる場面を、どう見せるか。', ch: '見' },
+  'search-first-content': { from: '良いコンテンツを、どうつくるか。', to: '見つかる場所を、どうつくるか。', ch: '探' },
+  'from-interest-to-action': { from: '広告を、どう届けるか。', to: '使う人の姿を、どう見せるか。', ch: '動' },
+  'region-as-story': { from: '観光地を、どう紹介するか。', to: '選びたくなる理由を、どうつくるか。', ch: '選' },
+};
+const lead = cases[0];
+---
+<section class="sec hw" id="works" data-v="q">
+  <div class="wrap">
+    <p class="seclabel">{d.works.eyebrow}</p>
+    <h2 class="h-lg hw__head"><T text={d.works.head} lang={lang} /></h2>
+
+    <div class="hw__v hw__v--q">
+      {cases.map((c) => (
+        <a class="hq" href={localePath(lang, `/works/${c.slug}`)}>
+          <span class="hq__meta"><span>{c.category}</span><span>{c.route}</span></span>
+          <span class="hq__q">
+            <span class="hq__from"><T text={Q[c.slug].from} lang={lang} /></span>
+            <span class="hq__to"><T text={Q[c.slug].to} lang={lang} /></span>
+          </span>
+          <Arrow variant="chev" cls="hq__arw" />
+        </a>
+      ))}
+    </div>
+
+    <div class="hw__v hw__v--k">
+      {cases.map((c) => (
+        <a class="hk" href={localePath(lang, `/works/${c.slug}`)}>
+          <span class="hk__ch" aria-hidden="true">{Q[c.slug].ch}</span>
+          <span class="hk__title"><T text={c.title} lang={lang} /></span>
+          <span class="hk__meta">{c.route}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="hw__v hw__v--n">
+      <a class="hn" href={localePath(lang, `/works/${lead.slug}`)}>
+        <span class="hn__title"><T text={lead.title} lang={lang} /></span>
+        <span class="hn__fig"><span class="hn__a">1,800</span><Arrow variant="chev" cls="hn__arw" /><span class="hn__b" data-count="4371" data-start="1800">4,371</span><span class="hn__u">件</span></span>
+        <span class="hn__note">関連月間検索数　2025年4〜11月の月平均と2026年1月の比較（自社実施報告）</span>
+      </a>
+      <div class="hn__more">
+        {cases.slice(1).map((c) => (
+          <a href={localePath(lang, `/works/${c.slug}`)}><span>{c.route}</span><b><T text={c.title} lang={lang} /></b></a>
+        ))}
+      </div>
+    </div>
+
+    <div class="hw__foot">
+      <a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
+      <p class="hw__proof">「語れない商品」の事例では、関連月間検索数が1,800件から4,371件に。<br /><small>2025年4〜11月の月平均と2026年1月の比較（自社実施報告）</small></p>
+    </div>
+  </div>
+</section>
+
+<div class="hwsw" role="group" aria-label="WORKS 비교" lang="ko">
+  <button data-to="q" aria-pressed="true">가 질문</button>
+  <button data-to="k" aria-pressed="false">나 한 글자</button>
+  <button data-to="n" aria-pressed="false">다 숫자</button>
+</div>
+
+<script>
+  const sec = document.querySelector<HTMLElement>('.hw')!;
+  const btns = document.querySelectorAll<HTMLButtonElement>('.hwsw button');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rows = sec.querySelectorAll('.hq');
+  const num = sec.querySelector<HTMLElement>('.hn__b')!;
+  let raf = 0;
+  const count = () => {
+    cancelAnimationFrame(raf);
+    const a = Number(num.dataset.start), b = Number(num.dataset.count), t0 = performance.now();
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 4);
+      num.textContent = Math.round(a + (b - a) * e).toLocaleString('en-US');
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  if (!calm) {
+    sec.classList.add('is-ready');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-turned'); io.unobserve(e.target);
+      if (e.target === num) count();
+    }), { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
+    rows.forEach((r) => io.observe(r)); io.observe(num);
+  }
+  const show = (v: string) => {
+    sec.dataset.v = v;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.to === v)));
+  };
+  btns.forEach((b) => b.addEventListener('click', () => { show(b.dataset.to!); sec.scrollIntoView({ block: 'start' }); }));
+  const v = new URLSearchParams(location.search).get('w');
+  if (v && 'qkn'.includes(v)) show(v);
+</script>
+
+<style>
+  .hw__head { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+  .hw__v { display: none; margin-top: var(--head-gap); }
+  .hw[data-v='q'] .hw__v--q, .hw[data-v='n'] .hw__v--n { display: block; }
+  .hw[data-v='k'] .hw__v--k { display: grid; }
+  .hw a { color: var(--ink); }
+
+  /* 가. 질문 */
+  .hw__v--q { border-top: 1px solid var(--ink); }
+  .hq { display: grid; grid-template-columns: minmax(0, 1fr) 1rem; gap: .9rem 1.5rem; align-items: center; padding-block: clamp(1.5rem, 3.6vh, 2.1rem); border-bottom: 1px solid var(--rule); }
+  .hq__meta { display: flex; gap: .2rem 1.25rem; font-size: var(--step-note); line-height: 1.7; color: var(--ink-55); }
+  .hq__q { grid-column: 1; display: block; perspective: 60rem; }
+  .hq :global(.hq__arw) { grid-column: 2; width: 1rem; height: 1rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  .hq:hover :global(.hq__arw) { transform: translateX(4px); }
+  .hq__from { display: block; font-size: var(--step-0); font-weight: 300; line-height: 1.7; color: var(--ink-55); transform-origin: left top; }
+  .hq__to { display: block; margin-top: .25rem; font-size: clamp(1.45rem, 3.3vw, 2.9rem); font-weight: 200; line-height: 1.4; transform-origin: left top; }
+  @media (min-width: 62rem) {
+    .hq { grid-template-columns: 12rem minmax(0, 1fr) 1rem; }
+    .hq__meta { flex-direction: column; }
+    .hq__q { grid-column: 2; }
+    .hq :global(.hq__arw) { grid-column: 3; }
+  }
+  .is-ready .hq__from { transform: translateY(1.6rem) scale(1.45); color: var(--ink); transition: transform .8s cubic-bezier(.16, 1, .3, 1) .25s, color .8s ease .25s; }
+  .is-ready .hq__to { opacity: 0; transform: rotateX(-85deg); transition: transform .9s cubic-bezier(.16, 1, .3, 1) .4s, opacity .3s ease .4s; }
+  .is-ready .is-turned .hq__from { transform: none; color: var(--ink-55); }
+  .is-ready .is-turned .hq__to { opacity: 1; transform: none; }
+
+  /* 나. 한 글자 */
+  .hw__v--k { grid-template-columns: 1fr 1fr; gap: 2rem clamp(1rem, 2vw, 1.75rem); }
+  @media (min-width: 62rem) { .hw__v--k { grid-template-columns: repeat(4, 1fr); } }
+  .hk { display: flex; flex-direction: column; }
+  .hk__ch { display: grid; place-items: center; aspect-ratio: 3 / 4; background: #f2f2f0; font-size: clamp(6.5rem, 15vw, 13rem); font-weight: 100; line-height: 1; transition: background .3s ease, color .3s ease; }
+  .hk:hover .hk__ch { background: #e6e6e3; }
+  .hk__title { margin-top: 1rem; font-size: clamp(1rem, 1.4vw, 1.2rem); font-weight: 400; line-height: 1.6; }
+  .hk__meta { margin-top: .4rem; font-size: var(--step-note); color: var(--ink-55); }
+
+  /* 다. 숫자 */
+  .hn { display: block; border-top: 1px solid var(--ink); padding-top: clamp(1.5rem, 3.6vh, 2.1rem); }
+  .hn__title { display: block; font-size: var(--step-2); font-weight: 200; line-height: 1.5; }
+  .hn__fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 clamp(.5rem, 1.6vw, 1.5rem); margin-top: 1rem; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  .hn__a { font-size: clamp(1.6rem, 5vw, 4.5rem); font-weight: 200; color: var(--ink-55); }
+  .hn__fig :global(.hn__arw) { width: 1.2rem; height: 1.2rem; color: var(--ink-55); align-self: flex-end; margin-bottom: clamp(.6rem, 2.2vw, 2.2rem); }
+  .hn__b { font-size: clamp(5.2rem, 21vw, 19rem); font-weight: 200; letter-spacing: -.05em; line-height: 1; }
+  .hn__u { font-size: var(--step-1); font-weight: 300; }
+  .hn__note { display: block; margin-top: 1rem; font-size: var(--step-note); line-height: 1.8; color: var(--ink-55); }
+  .hn__more { display: grid; gap: 1.5rem 2rem; margin-top: var(--head-gap); border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  @media (min-width: 48rem) { .hn__more { grid-template-columns: repeat(3, 1fr); } }
+  .hn__more span { display: block; font-size: var(--step-note); color: var(--ink-55); }
+  .hn__more b { display: block; margin-top: .4rem; font-weight: 300; font-size: var(--step-0); line-height: 1.7; }
+
+  .hw__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: var(--head-gap); }
+  .hw__proof { font-size: var(--step-0); line-height: 1.8; }
+  .hw__proof small { font-size: var(--step-note); color: var(--ink-55); }
+  .hw[data-v='n'] .hw__proof { display: none; }
+
+  .hwsw { position: fixed; z-index: 90; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; background: var(--ink); padding: .25rem; white-space: nowrap; }
+  .hwsw button { padding: .65rem 1rem; font-size: .875rem; color: #fff; background: none; border: 0; cursor: pointer; }
+  .hwsw button[aria-pressed='true'] { background: #fff; color: var(--ink); }
+</style>
