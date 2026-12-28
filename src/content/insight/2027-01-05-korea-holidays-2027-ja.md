@@ -8,7 +8,7 @@ excerpt: 2027年の韓国の3連休以上は10回。日本の祝日と並べる�
 date: 2027-01-05
 tags:
   - 訪日韓国人
-  - 連休カレンダー
+  - 連休と旅行
 promo: false
 featured: false
 draft: false
