@@ -21,10 +21,11 @@ draft: false
 .nb{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* 메인 사진: 모바일 3:2, 700px 이상 2:1 (01-05 한국 연휴 편과 같은 규격). 사진은 Adobe Stock #378088084 */
-.prose .t07-hero{margin:0 0 2rem}
+.prose .t07-hero{position:relative;margin:0 0 2rem}
 .prose .t07-hero img{border:0;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%}
 @media(min-width:700px){.prose .t07-hero img{aspect-ratio:2/1}}
-.prose .t07-hero figcaption{margin-top:.5rem;text-align:right}
+/* 출처는 사진 안 오른쪽 아래. 밝은 하늘 위에서도 읽히게 어두운 바탕을 깐다 */
+.prose .t07-hero figcaption{position:absolute;right:.6rem;bottom:.6rem;margin:0;padding:.2rem .5rem;font-size:.68rem;line-height:1.4;color:#fff;background:rgba(11,11,10,.55)}
 .t07-lead{font-size:1.08em;line-height:2;color:var(--ink)}
 .prose .t07-cal{margin:2.4rem 0;padding:1.4rem 0 1.2rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);color:var(--ink)}
 .prose .t07-cal figcaption{margin:0;text-align:left;font-size:.92rem;font-weight:500;color:var(--ink)}
