@@ -61,7 +61,7 @@ draft: false
 
 <figure class="t28-hero"><img src="/img/insight/2026-12-28-taiwan-spring-festival-suitcase.webp" alt="朝の光が差す空港に置かれたスーツケース" width="1032" height="774" decoding="async" /><figcaption>イメージ</figcaption></figure>
 
-<p class="t28-lead">春節の東京旅行。早朝に日本に着いても、午後3時まで部屋に入れない。<span class="nb">台湾の旅行者が</span>ホテルを選ぶ段階で知りたいのは、「スーツケースを預けて<span class="nb">浅草を歩けるか」</span>かもしれません。</p>
+<p class="t28-lead">春節の東京旅行。早朝に日本に着いても、午後3時まで部屋に入れない。<span class="nb">台湾の旅行者が</span>ホテルを選ぶ段階で<span class="nb">知りたいのは、</span>「スーツケースを預けて<span class="nb">浅草を歩けるか」</span>かもしれません。</p>
 
 ## 航空便と宿の時間を重ねてみる
 
