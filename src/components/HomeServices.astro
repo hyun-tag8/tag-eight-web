@@ -1,0 +1,76 @@
+---
+/**
+ * 홈 — 맡는 일 목록. 調べる・つくる・届ける・測る 네 줄을 누르면 업무가 펼쳐진다. (2026-12-28)
+ * 문구는 CAPABILITIES 와 같은 data/services.ts 를 쓴다. ja 전용.
+ */
+import T from './T.astro';
+import Arrow from './Arrow.astro';
+import { serviceGroups } from '../data/services';
+import { t, localePath, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t[lang];
+---
+<section class="sec sec--flush sec--tint">
+  <div class="wrap hsvc">
+    <div class="hsvc__head">
+      <p class="seclabel">WHAT WE DO</p>
+      <h2 class="h-md hsvc__title"><T text="私たちが担う仕事です。" lang={lang} /></h2>
+      <p class="hsvc__cta"><a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
+    </div>
+    <div class="hsvc__list">
+      {serviceGroups.map((grp) => (
+        <details class="hsvc__item" name="home-services">
+          <summary class="hsvc__row">
+            <span class="hsvc__verb">{grp.g}</span>
+            <span class="hsvc__sub"><T text={grp.sub} lang={lang} /></span>
+            <span class="hsvc__plus" aria-hidden="true"></span>
+          </summary>
+          <ul class="hsvc__body">
+            {grp.items.map(([name, desc]) => (
+              <li>
+                <p class="hsvc__name"><T text={name} lang={lang} /></p>
+                <p class="hsvc__desc"><T text={desc} lang={lang} /></p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hsvc { display: grid; grid-template-columns: 1fr; gap: var(--head-gap); }
+  .hsvc__title { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+  .hsvc__cta { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+  @media (min-width: 62rem) {
+    .hsvc { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  }
+  .hsvc__list { border-top: 1px solid var(--ink); }
+  .hsvc__item { border-bottom: 1px solid rgba(11, 11, 10, .16); }
+  .hsvc__row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; gap: .35rem 1.5rem; align-items: center;
+    padding-block: clamp(1.4rem, 3.4vh, 2rem); cursor: pointer; list-style: none;
+  }
+  .hsvc__row::-webkit-details-marker { display: none; }
+  .hsvc__verb { grid-column: 1; grid-row: 1; font-size: clamp(1.8rem, 3.3vw, 2.9rem); font-weight: 200; line-height: 1.3; letter-spacing: .005em; }
+  .hsvc__sub { grid-column: 1; grid-row: 2; font-size: var(--step-note); line-height: 1.7; color: var(--ink-55); }
+  .hsvc__plus { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 1.25rem; height: 1.25rem; }
+  @media (min-width: 48rem) {
+    .hsvc__row { grid-template-columns: 11rem minmax(0, 1fr) 1.25rem; }
+    .hsvc__sub { grid-column: 2; grid-row: 1; font-size: var(--step-0); }
+    .hsvc__plus { grid-column: 3; grid-row: 1; }
+  }
+  .hsvc__plus::before, .hsvc__plus::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink);
+    transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+  }
+  .hsvc__plus::after { transform: rotate(90deg); }
+  .hsvc__item[open] .hsvc__plus::after { transform: rotate(0); }
+  .hsvc__body { display: grid; gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); padding: .25rem 0 clamp(1.75rem, 4vh, 2.5rem); margin: 0; list-style: none; }
+  @media (min-width: 48rem) { .hsvc__body { grid-template-columns: 1fr 1fr; } }
+  .hsvc__name { font-size: var(--step-0); font-weight: 400; line-height: 1.6; }
+  .hsvc__desc { margin-top: .35rem; font-size: var(--step-note); line-height: 1.85; color: var(--ink-55); }
+  @media (prefers-reduced-motion: reduce) { .hsvc__plus::after { transition: none; } }
+</style>

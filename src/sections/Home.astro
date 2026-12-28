@@ -9,6 +9,8 @@ import { t, localePath, type Lang } from '../data/i18n';
 import { getHomeStream, fmtDate, CAT_SLUG } from '../lib/insight';
 import NewBadge from '../components/NewBadge.astro';
 import PromoBadge from '../components/PromoBadge.astro';
+import HomeServices from '../components/HomeServices.astro';
+import HomeMarkets from '../components/HomeMarkets.astro';
 import LabStrip from '../components/LabStrip.astro';
 
 interface Props { lang: Lang }
@@ -19,7 +21,10 @@ const d = t[lang];
    전부 「→韓国」 이면 대만이 도착 시장으로 한 번도 나오지 않는다. */
 /* 1차 지시서(2026-12-02): 첫 카드는 일본 제품 사례(without-words). 
    방향 커버: 日→韓(without-words·search-first) / 台→韓(from-interest) / 日→台(region-as-story) */
-const FEATURED = ['without-words', 'search-first-content', 'from-interest-to-action', 'region-as-story'];
+/* ja 홈은 시장별 대표 1건씩만 세운다(韓国 / 台湾). 나머지는 WORKS 가 맡는다. (2026-12-28) */
+const FEATURED = lang === 'ja'
+  ? ['without-words', 'region-as-story']
+  : ['without-words', 'search-first-content', 'from-interest-to-action', 'region-as-story'];
 const all = getCases(lang);
 const cases = FEATURED.map((sl) => all.find((c) => c.slug === sl)).filter(Boolean) as typeof all;
 
@@ -164,6 +169,12 @@ const picks = await getHomeStream(lang, 3);
 
 
 <!-- 4. SERVICE — 앞뒤(WORKS 흰색 / CLIENTS 검정)와 바탕을 달리해 어디서 바뀌는지 보이게 한다 -->
+{lang === 'ja' ? (
+  <>
+    <HomeServices lang={lang} />
+    <HomeMarkets lang={lang} />
+  </>
+) : (
 <section class="sec sec--flush sec--tint">
   <div class="wrap">
     <p class="seclabel">{d.whatWeDo.eyebrow}</p>
@@ -216,6 +227,7 @@ const picks = await getHomeStream(lang, 3);
     </p>
   </div>
 </section>
+)}
 
 <!-- 3. CLIENTS — 실명 대신 영역으로 -->
 <section class="sec invert">
