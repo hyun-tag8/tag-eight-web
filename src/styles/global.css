@@ -1470,15 +1470,21 @@ a { color: inherit; text-decoration: none; }
 .site-footer__mark { display: block; opacity: 0.9; transition: opacity 0.25s; }
 .site-footer__mark:hover { opacity: 1; }
 .site-footer__sns { display: flex; gap: .5rem; margin-left: auto; }
-/* 「둥근 버튼」과 같은 모양. 검은 바탕이라 회색을 흰색의 농도로 만든다 */
-.site-footer__sns a {
-  display: inline-flex; align-items: center; gap: .5rem;
-  min-height: 2.75rem; padding-inline: 1rem; border-radius: 1.5rem;
-  background: rgba(255, 255, 255, .16); font-family: var(--sans); font-size: .875rem; font-weight: 500; letter-spacing: 0;
+/* SNS 버튼 — 검은 원에 로고. 분류명·기사 링크의 「둥근 버튼」과 구별해 외부 채널에만 쓴다.
+   푸터는 검은 바탕이라 원을 뒤집고 로고만 둔다 (2026-12-28) */
+.snsbtn {
+  display: inline-flex; align-items: center; gap: .75rem;
+  color: var(--ink); font-family: var(--cjk); font-size: 1rem; font-weight: 500; line-height: 1.2;
+}
+.snsbtn__ic {
+  flex: none; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+  background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px var(--ink); font-size: 1.25rem;
   transition: color .16s ease-out, background-color .16s ease-out;
 }
-.site-footer.invert .site-footer__sns a:hover { background: #fff; color: var(--ink); }
-.site-footer__sns a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.snsbtn:hover .snsbtn__ic, .snsbtn:active .snsbtn__ic { background: #fff; color: var(--ink); }
+.snsbtn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.site-footer .snsbtn__ic { width: 2.75rem; height: 2.75rem; font-size: 1rem; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #fff; }
+.site-footer .snsbtn:hover .snsbtn__ic, .site-footer .snsbtn:active .snsbtn__ic { background: var(--ink); color: #fff; }
 @media (max-width: 52rem) { .site-footer__sns { margin-left: 0; } }
 .lang-switch { display: flex; gap: 1.4rem; flex-wrap: wrap; }
 .lang-switch a {

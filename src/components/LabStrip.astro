@@ -16,8 +16,8 @@ import { labPosts } from '../data/lab';
       </h2>
       <p class="lab__body"><T text="旅行者の目線で描いた短い物語を、InstagramとThreadsで公開しています。" lang="ja" /></p>
       <p class="lab__links">
-        <a class="ulink" href={company.social.instagram} target="_blank" rel="noopener"><SnsIcon name="instagram" /><span>Instagram</span></a>
-        <a class="ulink" href={company.social.threads} target="_blank" rel="noopener"><SnsIcon name="threads" /><span>Threads</span></a>
+        <a class="snsbtn" href={company.social.instagram} target="_blank" rel="noopener"><span class="snsbtn__ic"><SnsIcon name="instagram" /></span>Instagram</a>
+        <a class="snsbtn" href={company.social.threads} target="_blank" rel="noopener"><span class="snsbtn__ic"><SnsIcon name="threads" /></span>Threads</a>
       </p>
       <p class="lab__note">イラストの物語は創作です。</p>
     </div>
@@ -39,7 +39,7 @@ import { labPosts } from '../data/lab';
   .lab__in { margin-top: clamp(1.75rem, 4vh, 2.5rem); display: grid; gap: clamp(2rem, 5vh, 3rem); }
   .lab__head { margin-top: 0; font-size: var(--step-2); font-weight: 400; line-height: 1.55; }
   .lab__body { margin-top: 1.1rem; max-width: 24em; }
-  .lab__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+  .lab__links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.6rem; }
   .lab__note { margin-top: 1.6rem; font-size: .75rem; color: var(--ink-55); }
   .lab__list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.5rem); }
   .lab__list a { display: block; border: 1px solid var(--rule); transition: border-color .2s; }

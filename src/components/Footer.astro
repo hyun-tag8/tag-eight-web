@@ -30,8 +30,8 @@ const available = (langs ?? langsFor(path)).filter((l) => PUBLIC_LANGS.includes(
       <a class="site-footer__legal" href={localePath(lang, '/privacy')}>{t[lang].privacy.head}</a>
     </p>
     <nav class="site-footer__sns" aria-label="SNS">
-      <a href={company.social.instagram} target="_blank" rel="noopener"><SnsIcon name="instagram" />Instagram</a>
-      <a href={company.social.threads} target="_blank" rel="noopener"><SnsIcon name="threads" />Threads</a>
+      <a class="snsbtn" href={company.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><span class="snsbtn__ic"><SnsIcon name="instagram" /></span></a>
+      <a class="snsbtn" href={company.social.threads} target="_blank" rel="noopener" aria-label="Threads"><span class="snsbtn__ic"><SnsIcon name="threads" /></span></a>
     </nav>
     {available.length > 1 && (
     <nav class="lang-switch" aria-label="Language">
