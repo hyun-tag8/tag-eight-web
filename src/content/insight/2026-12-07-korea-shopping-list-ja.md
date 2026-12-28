@@ -64,7 +64,6 @@ draft: false
 .k01-fig img{display:block;width:100%;height:auto;filter:grayscale(1)}
 .k01-fig figcaption{margin-top:.5rem;font-size:.7rem;color:rgba(11,11,10,.55)}
 .prose .k01-tbl{font-size:.86rem}
-@media(max-width:640px){.prose .k01-tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.prose .k01-tbl thead,.prose .k01-tbl tbody{min-width:28rem;display:table;width:100%}}
 </style>
 
 <p class="k01-sub">買い物の<wbr>実態から、<wbr>自社商品が<wbr>選ばれる<wbr>理由と<wbr>売り場を<wbr>考える</p>

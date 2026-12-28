@@ -48,7 +48,7 @@ Instagramでは写真や動画の完成度が問われ、企業が時間をか�
 
 一方のThreadsでは会話のほうが先に立ち、「今日こんなことがあった」「このお店どうだった？」「日本旅行でここに行きたい」といった、友人との立ち話に近い投稿が並びます。
 
-![](/img/insight/insight-threads-in-taiwan-01.webp)
+![雨の日のカフェで、1台のスマートフォンを一緒に見る2人](/img/insight/insight-threads-in-taiwan-01.webp)
 
 _台北市内のカフェ。Threadsで起きているのは「見せる」より「話す」に近い。_
 
