@@ -1588,8 +1588,6 @@ a { color: inherit; text-decoration: none; }
   border-top: 1px solid var(--rule);
   transition: background .3s ease, color .3s ease;
 }
-/* 1열에서는 옆 카드와 높이를 맞출 일이 없다. 내용만큼만 차지한다 */
-@media (max-width: 47.99rem) { .wcard { min-height: 0; } }
 /* 2열일 때만 세로 괘선. 1열에서는 가로 괘선만 남는다 */
 @media (min-width: 48rem) { .wcard:nth-child(odd) { border-right: 1px solid var(--rule); } }
 /* 호버해도 배경은 흰색 그대로 — 검정 반전은 화면을 뒤집어 무겁다.
