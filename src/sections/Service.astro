@@ -10,7 +10,7 @@ import T from '../components/T.astro';
 import { getCases } from '../data/cases';
 import { t, localePath, type Lang } from '../data/i18n';
 import ClosingCta from '../components/ClosingCta.astro';
-import { serviceGroups } from '../data/services';
+import { serviceGroups, svcAlt } from '../data/services';
 import MarketLinks from '../components/MarketLinks.astro';
 
 interface Props { lang: Lang }
@@ -80,6 +80,11 @@ const all = getCases(lang);
           </summary>
 
           <div class="cap__body">
+            {/* 홈에 있던 영역 사진 3장(2026-12-28 대표: 홈은 동사 목록으로, 사진은 이 페이지로).
+                펼친 영역의 오른쪽 빈 자리에 세운다. 케이스 사진이 아니라 「이 영역의 일하는 장면」이다 */}
+            <figure class="cap__fig tone">
+              <img src={`/img/work-${key}-sm.webp`} width="700" height="467" alt={svcAlt[lang][i]} loading="lazy" decoding="async" />
+            </figure>
             <p class="cap__lead"><Sentences text={b.lead} lang={lang} /></p>
 
             {related.length > 0 && (

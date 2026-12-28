@@ -2174,7 +2174,8 @@ body {
 /* 위계를 뒤집는다 — 읽는 사람이 알아야 하는 건 「WE THINK」가 아니라 무엇을 하는가다.
    영문 3영역명은 실물 덱의 WHAT WE DO 와 락된 명칭이라 문구는 그대로 두고 크기만 라벨로 낮춘다. */
 .cap__en {
-  display: block;
+  /* 전폭 블록을 1.18배로 키우면 좁은 화면에서 오른쪽으로 넘쳐 가로 스크롤이 생긴다. 글자 폭만 차지하게 한다 */
+  display: block; width: fit-content;
   font-family: var(--sans); font-weight: 400;
   font-size: var(--step--1); letter-spacing: 0.24em;
   line-height: 1.4; color: var(--ink-55);
@@ -2199,6 +2200,14 @@ body {
 .cap__item[open] .cap__chev { transform: rotate(-135deg) translate(-0.2rem, -0.2rem); }
 
 .cap__body { padding-bottom: clamp(2.5rem, 6vh, 4rem); }
+/* 영역 사진 — 좁은 화면은 문장 위, 넓은 화면은 오른쪽 빈 자리. 원본이 700px 라 28rem 넘게 키우지 않는다 */
+.cap__fig { margin: 0 0 clamp(1.5rem, 4vh, 2rem); max-width: 28rem; aspect-ratio: 3 / 2; overflow: hidden; background: var(--ink); }
+.cap__fig img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 75rem) {
+  .cap__body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(20rem, 30vw, 26rem); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+  .cap__body > * { grid-column: 1; }
+  .cap__fig { grid-column: 2; grid-row: 1 / span 2; margin: 0; max-width: none; }
+}
 /* 한 줄로 세운다. 34ch 는 CJK 에서 절반밖에 못 담아 두 줄로 꺾였다 */
 .cap__lead {
   font-weight: 200; font-size: clamp(1.05rem, 1.55vw, 1.3rem);
