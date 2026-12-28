@@ -32,6 +32,7 @@ const available = (langs ?? langsFor(path)).filter((l) => PUBLIC_LANGS.includes(
     <nav class="site-footer__sns" aria-label="SNS">
       <a class="snsbtn" href={company.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><span class="snsbtn__ic"><SnsIcon name="instagram" /></span></a>
       <a class="snsbtn" href={company.social.threads} target="_blank" rel="noopener" aria-label="Threads"><span class="snsbtn__ic"><SnsIcon name="threads" /></span></a>
+      <a class="snsbtn" href={company.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><span class="snsbtn__ic"><SnsIcon name="facebook" /></span></a>
     </nav>
     {available.length > 1 && (
     <nav class="lang-switch" aria-label="Language">
