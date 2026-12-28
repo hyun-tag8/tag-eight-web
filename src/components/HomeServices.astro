@@ -15,16 +15,22 @@ const d = t[lang];
 <section class="sec sec--flush sec--tint">
   <div class="wrap">
     <p class="seclabel">{d.whatWeDo.eyebrow}</p>
-    <h2 class="h-lg hsvc__head"><T text="私たちが担う仕事です。" lang={lang} /></h2>
+    {/* 큰 일본어는 아래 네 동사가 맡는다. 여기에 제목을 또 세우면 제목이 둘로 읽힌다.
+        문장은 CAPABILITIES 페이지와 같은 것 */}
+    <p class="secsub hsvc__lead">
+      <span class="jp-line"><T text="私たちが担う仕事です。" lang={lang} /></span>
+      <span class="jp-line"><T text="単体でも、組み合わせでも。実施内容に合わせて、費用と期間をご提案します。" lang={lang} /></span>
+    </p>
 
     <div class="hsvc__list">
       {serviceGroups.map((grp) => (
         <details class="hsvc__item" name="home-services">
           <summary class="hsvc__row">
-            <span class="hsvc__verb">{grp.g}</span>
+            <h3 class="hsvc__verb">{grp.g}</h3>
             <span class="hsvc__sub"><T text={grp.sub} lang={lang} /></span>
             <span class="hsvc__plus" aria-hidden="true"></span>
           </summary>
+          {/* 펼친 안은 한 줄에 한 업무. 왼쪽 이름, 오른쪽 설명 */}
           <ul class="hsvc__body">
             {grp.items.map(([name, desc]) => (
               <li>
@@ -37,16 +43,14 @@ const d = t[lang];
       ))}
     </div>
 
-    {/* CAPABILITIES 페이지와 같은 문장. 네 동사는 위 목록이 이미 말하므로 첫 문장은 싣지 않는다 */}
-    <p class="hsvc__note"><T text="単体でも、組み合わせでも。実施内容に合わせて、費用と期間をご提案します。" lang={lang} /></p>
     <p class="hsvc__cta"><a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
   </div>
 </section>
 
 <style>
-  .hsvc__head { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+  /* 축은 둘뿐이다. 왼쪽 = 동사, 12rem 부터 = 내용(닫힘: 한 줄 요약 / 열림: 업무 목록). WORKS 줄과 같은 축 */
+  .hsvc__lead { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
   .hsvc__list { margin-top: var(--head-gap); border-top: 1px solid var(--ink); }
-  .hsvc__note { margin-top: clamp(1.1rem, 2.5vh, 1.6rem); font-size: var(--hm-b); line-height: 1.9; color: var(--ink-55); }
   .hsvc__cta { margin-top: var(--head-gap); }
   .hsvc__item { border-bottom: 1px solid rgba(11, 11, 10, .16); }
   .hsvc__row {
@@ -54,24 +58,31 @@ const d = t[lang];
     padding-block: clamp(1.5rem, 3.6vh, 2.1rem); cursor: pointer; list-style: none;
   }
   .hsvc__row::-webkit-details-marker { display: none; }
-  .hsvc__verb { grid-column: 1; grid-row: 1; font-size: clamp(1.45rem, 3.3vw, 2.9rem); font-weight: 200; line-height: 1.4; }
-  .hsvc__sub { grid-column: 1; grid-row: 2; font-size: var(--hm-b); line-height: 1.7; color: var(--ink-55); }
+  .hsvc__verb { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(1.45rem, 3.3vw, 2.9rem); font-weight: 200; line-height: 1.4; }
+  .hsvc__sub { grid-column: 1; grid-row: 2; font-size: var(--hm-b); line-height: 1.7; color: var(--ink-55); transition: opacity .2s ease; }
+  /* 열리면 요약은 물러난다. 같은 말이 바로 아래 목록에 있다 */
+  .hsvc__item[open] .hsvc__sub { display: none; }
   .hsvc__plus { grid-column: 2; grid-row: 1 / span 2; position: relative; width: 1.25rem; height: 1.25rem; }
-  @media (min-width: 62rem) {
-    .hsvc__row { grid-template-columns: 12rem minmax(0, 1fr) 1.25rem; }
-    .hsvc__sub { grid-column: 2; grid-row: 1; }
-    .hsvc__plus { grid-column: 3; grid-row: 1; }
-  }
   .hsvc__plus::before, .hsvc__plus::after {
     content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ink);
     transition: transform .3s cubic-bezier(.16, 1, .3, 1);
   }
   .hsvc__plus::after { transform: rotate(90deg); }
   .hsvc__item[open] .hsvc__plus::after { transform: rotate(0); }
-  .hsvc__body { display: grid; gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); padding: 0 0 clamp(1.75rem, 4vh, 2.5rem); margin: 0; list-style: none; }
-  @media (min-width: 48rem) { .hsvc__body { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 62rem) { .hsvc__body { padding-left: 13.5rem; padding-right: 2.75rem; } }
+
+  .hsvc__body { margin: 0; padding: 0 0 clamp(1.5rem, 3.6vh, 2.1rem); list-style: none; }
+  .hsvc__body li { display: grid; gap: .2rem; padding-block: .8rem; border-top: 1px solid var(--rule); }
   .hsvc__name { font-size: var(--hm-b); font-weight: 500; line-height: 1.7; }
-  .hsvc__desc { margin-top: .3rem; font-size: var(--hm-b); line-height: 1.85; color: var(--ink-55); }
-  @media (prefers-reduced-motion: reduce) { .hsvc__plus::after { transition: none; } }
+  .hsvc__desc { font-size: var(--hm-b); line-height: 1.85; color: var(--ink-55); }
+
+  @media (min-width: 62rem) {
+    .hsvc__row { grid-template-columns: 12rem minmax(0, 1fr) 1.25rem; }
+    .hsvc__sub { grid-column: 2; grid-row: 1; }
+    .hsvc__item[open] .hsvc__sub { display: block; opacity: 0; }
+    .hsvc__plus { grid-column: 3; grid-row: 1; }
+    .hsvc__body { margin-top: -1.1rem; padding-left: 13.5rem; padding-right: 2.75rem; }
+    .hsvc__body li { grid-template-columns: 21rem minmax(0, 1fr); gap: 0 2rem; align-items: baseline; }
+    .hsvc__body li:first-child { border-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hsvc__plus::after, .hsvc__sub { transition: none; } }
 </style>
