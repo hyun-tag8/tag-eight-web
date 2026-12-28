@@ -18,6 +18,29 @@ const kotei = [
   { no: '05', en: 'GROW',   body: '「見られたか」に加え、「行動が進んだか」を測る', out: 'Learning Report' },
 ];
 
+/* FIG.1 의 좁은 화면판. SVG 는 390px 에서 글자가 5~8px 로 줄어 읽을 수 없다.
+   ⚠ 문구는 아래 SVG 와 같은 내용이다. 한쪽을 고치면 다른 쪽도 고친다 */
+type Node = { step: string } | { gap: string } | { place: string } | { t: string; for: string; d: string[] };
+const flow: Node[] = [
+  { place: '韓国 / 渡航前' },
+  { gap: '①知らない' }, { step: '知る' }, { gap: '②自分ごとにならない' },
+  { t: 'A 出会いの施工', for: '担当:①②', d: ['クリエイター / Reels / Shorts', '広告ではない文脈で設置'] },
+  { step: '調べる' }, { gap: '③信頼情報がない' }, { step: '確かめる' }, { gap: '④種類を選べない' },
+  { t: 'B 受け皿の施工', for: '担当:③④', d: ['比較・検証コンテンツ / NAVER', 'SEO・FAQ・AI回答向け整備'] },
+  { step: '選ぶ' },
+  { place: '日本 / 店頭・購入後' },
+  { gap: '⑤候補に残らない' },
+  { t: 'C 保存カード', for: '担当:⑤', d: ['商品名・パッケージ・購入先を1枚に'] },
+  { step: '保存する' }, { gap: '⑥売場で見つからない' }, { step: '売場で探す' }, { gap: '⑦直前で迷う' },
+  { t: 'D 店頭への接続', for: '担当:⑥⑦', d: ['売場ガイド / POP / 価格・容量の説明', '保存カードと実物を照合させる'] },
+  { step: '買う' }, { step: '共有する' },
+];
+const jissoku = [
+  '受け皿の施工後、NAVER月間検索量 1,800 → 4,371(+143%・2026年1月・自社実施報告)',
+  '受け皿55件(NAVER Blog・Instagram)が「あれは何?」を受け止めた',
+  '検索関心度 最大2.9倍(放送翌日・通常時比)',
+];
+
 const rules = [
   { t: '施工の順序', b: '受け皿(B)と保存カード(C)は、露出(A)より先に完了させます。「あれは何?」は、放送の夜に検索されるからです。' },
   { t: '複製自由', b: 'この設計図は、持ち帰って構いません。ただし施工には毎回、現場判断が要ります。番組の文脈選定、検索語の読み、ブロガーへの指示 — そこが私たちの仕事です。' },
@@ -43,8 +66,8 @@ const rules = [
     <p class="k-lead"><Sentences text={'知ってから買うまで、行動は八つ。その間の七つの断絶が、購買を止めます。施工物は、断絶の真下に置きます。'} lang={lang} /></p>
     <figure class="k-fig">
       <figcaption class="k-figcap">FIG.1 — 動線・断絶・施工物</figcaption>
-      <svg viewBox="0 0 1000 545" width="100%" role="img" aria-label="消費者の動線と7つの断絶、その真下に置く施工物A〜Dの配置図">
-        <g font-size="11.5" fill="rgba(11,11,10,.38)">
+      <svg class="k-svg" viewBox="0 0 1000 545" width="100%" role="img" aria-label="消費者の動線と7つの断絶、その真下に置く施工物A〜Dの配置図">
+        <g font-size="11.5" fill="rgba(11,11,10,.72)">
           <path d="M60 34 V26 H520 V34" stroke="rgba(11,11,10,.3)" fill="none"/>
           <text x="290" y="18" text-anchor="middle">韓国 / 渡航前</text>
           <path d="M560 34 V26 H940 V34" stroke="rgba(11,11,10,.3)" fill="none"/>
@@ -80,25 +103,25 @@ const rules = [
         <g>
           <rect x="55" y="205" width="185" height="98" fill="none" stroke="#0b0b0a" stroke-width="1.4"/>
           <text x="147" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b0b0a">A 出会いの施工</text>
-          <text x="147" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">クリエイター / Reels / Shorts</text>
-          <text x="147" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">広告ではない文脈で設置</text>
+          <text x="147" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">クリエイター / Reels / Shorts</text>
+          <text x="147" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">広告ではない文脈で設置</text>
           <rect x="270" y="205" width="200" height="98" fill="none" stroke="#0b0b0a" stroke-width="1.4"/>
           <text x="370" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b0b0a">B 受け皿の施工</text>
-          <text x="370" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">比較・検証コンテンツ / NAVER</text>
-          <text x="370" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">SEO・FAQ・AI回答向け整備</text>
+          <text x="370" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">比較・検証コンテンツ / NAVER</text>
+          <text x="370" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">SEO・FAQ・AI回答向け整備</text>
           <rect x="500" y="205" width="170" height="98" fill="none" stroke="#0b0b0a" stroke-width="1.4"/>
           <text x="585" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b0b0a">C 保存カード</text>
-          <text x="585" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">商品名・パッケージ・</text>
-          <text x="585" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">購入先を1枚に</text>
+          <text x="585" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">商品名・パッケージ・</text>
+          <text x="585" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">購入先を1枚に</text>
           <rect x="700" y="205" width="245" height="98" fill="none" stroke="#0b0b0a" stroke-width="1.4"/>
           <text x="822" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b0b0a">D 店頭への接続</text>
-          <text x="822" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">売場ガイド / POP / 価格・容量の説明</text>
-          <text x="822" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.55)">保存カードと実物を照合させる</text>
+          <text x="822" y="258" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">売場ガイド / POP / 価格・容量の説明</text>
+          <text x="822" y="277" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">保存カードと実物を照合させる</text>
         </g>
         <g stroke="rgba(11,11,10,.35)" stroke-width="1" stroke-dasharray="3 4">
-          <path d="M147 205 V96"/><path d="M370 205 V96"/><path d="M585 205 V96"/><path d="M822 205 V96"/>
+          <path d="M147 182 V148"/><path d="M370 182 V96"/><path d="M585 182 V96"/><path d="M822 182 V96"/>
         </g>
-        <g font-size="10.5" fill="rgba(11,11,10,.38)">
+        <g font-size="10.5" fill="rgba(11,11,10,.72)">
           <text x="147" y="196" text-anchor="middle">担当:①②</text>
           <text x="370" y="196" text-anchor="middle">担当:③④</text>
           <text x="585" y="196" text-anchor="middle">担当:⑤</text>
@@ -114,6 +137,24 @@ const rules = [
           <text x="470" y="479" text-anchor="middle"><tspan fill="#F37021" font-weight="700">実測 </tspan>検索関心度 最大2.9倍(放送翌日・通常時比)</text>
         </g>
       </svg>
+      <div class="k-sp">
+        <ol class="kflow">
+          {flow.map((n) => (
+            'place' in n ? <li class="kflow__place">{n.place}</li>
+            : 'gap' in n ? <li class="kflow__gap">{n.gap}</li>
+            : 'step' in n ? <li class="kflow__step">{n.step}</li>
+            : <li class="kflow__box">
+                <p class="kflow__for">{n.for}</p>
+                <p class="kflow__t">{n.t}</p>
+                {n.d.map((d) => <p class="kflow__d"><T text={d} lang={lang} /></p>)}
+              </li>
+          ))}
+        </ol>
+        <p class="kflow__pre">先行施工区間(B・C) — <wbr>露出(A)より先に完了</p>
+        <ul class="kflow__real">
+          {jissoku.map((r) => <li><b>実測</b><span><T text={r} lang={lang} /></span></li>)}
+        </ul>
+      </div>
     </figure>
     <p class="k-after"><Sentences text={'BとCの工法を、「置き場所設計」と呼んでいます。露出(A)は番組・クリエイターなど、対象に合わせて差し替えます。変わるのは手段だけで、構造は変わりません。'} lang={lang} /></p>
   </div>
@@ -125,19 +166,33 @@ const rules = [
     <h2 class="k-h"><span class="jp-line"><T text="日本の店頭で選ばせない。" lang={lang} /></span><span class="jp-line"><T text="韓国で選択を終わらせる。" lang={lang} /></span></h2>
     <figure class="k-fig">
       <figcaption class="k-figcap">FIG.2 — 施工例:訪日購買</figcaption>
-      <svg viewBox="0 0 1000 185" width="100%" role="img" aria-label="渡航前の韓国で比較・保存し、日本の店頭では保存カードで見つける流れ">
+      <svg class="k-svg" viewBox="0 0 1000 185" width="100%" role="img" aria-label="渡航前の韓国で比較・保存し、日本の店頭では保存カードで見つける流れ">
         <rect x="40" y="25" width="400" height="118" fill="none" stroke="#0b0b0a" stroke-width="1.4"/>
-        <text x="60" y="53" font-size="11" fill="rgba(11,11,10,.38)">韓国 / 渡航前</text>
+        <text x="60" y="53" font-size="11" fill="rgba(11,11,10,.72)">韓国 / 渡航前</text>
         <text x="60" y="86" font-size="16" font-weight="700" fill="#0b0b0a">比較して選び、保存する</text>
-        <text x="60" y="114" font-size="11.5" fill="rgba(11,11,10,.55)">用途・種類の違いを理解し、商品名・パッケージ・購入先を1枚に</text>
+        <text x="60" y="114" font-size="11.5" fill="rgba(11,11,10,.72)">用途・種類の違いを理解し、商品名・パッケージ・購入先を1枚に</text>
         <g stroke="#F37021" stroke-width="1.5" fill="none"><path d="M460 84 H540 M530 76 L540 84 L530 92"/></g>
         <text x="500" y="66" text-anchor="middle" font-size="10.5" fill="#F37021" font-weight="500">保存カード</text>
         <rect x="560" y="25" width="400" height="118" fill="none" stroke="#0b0b0a" stroke-width="1.4"/>
-        <text x="580" y="53" font-size="11" fill="rgba(11,11,10,.38)">日本 / 店頭</text>
+        <text x="580" y="53" font-size="11" fill="rgba(11,11,10,.72)">日本 / 店頭</text>
         <text x="580" y="86" font-size="16" font-weight="700" fill="#0b0b0a">保存した情報で見つける</text>
-        <text x="580" y="114" font-size="11.5" fill="rgba(11,11,10,.55)">カードと実物を照合し、価格・容量を確認して購入へ</text>
-        <text x="500" y="172" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.38)">対象:複数の商品タイプがあるブランド。選択を支える情報と店頭情報を一致させる</text>
+        <text x="580" y="114" font-size="11.5" fill="rgba(11,11,10,.72)">カードと実物を照合し、価格・容量を確認して購入へ</text>
+        <text x="500" y="172" text-anchor="middle" font-size="11" fill="rgba(11,11,10,.72)">対象:複数の商品タイプがあるブランド。選択を支える情報と店頭情報を一致させる</text>
       </svg>
+      <div class="k-sp">
+        <div class="kflow__box">
+          <p class="kflow__for">韓国 / 渡航前</p>
+          <p class="kflow__t">比較して選び、保存する</p>
+          <p class="kflow__d"><T text="用途・種類の違いを理解し、商品名・パッケージ・購入先を1枚に" lang={lang} /></p>
+        </div>
+        <p class="kflow__via">保存カード</p>
+        <div class="kflow__box">
+          <p class="kflow__for">日本 / 店頭</p>
+          <p class="kflow__t">保存した情報で見つける</p>
+          <p class="kflow__d"><T text="カードと実物を照合し、価格・容量を確認して購入へ" lang={lang} /></p>
+        </div>
+        <p class="kflow__note"><T text="対象:複数の商品タイプがあるブランド。選択を支える情報と店頭情報を一致させる" lang={lang} /></p>
+      </div>
     </figure>
   </div>
 </section>
@@ -194,25 +249,52 @@ const rules = [
 
 <style>
   .k-label { font-family: var(--cjk); letter-spacing: 0.08em; }
-  .k-open { margin-top: 1.25rem; font-size: var(--step--1); color: var(--ink-25); }
+  .k-open { margin-top: 1.25rem; font-size: var(--step-note); color: var(--ink-55); }
   /* 문장 헤딩 — /korea 랜딩과 같은 문법. 한 줄 원칙, 줄바꿈은 콤마 뒤 <wbr> 만 */
   .k-h { margin-top: .9rem; font-family: var(--cjk); font-weight: 300;
          font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.4; letter-spacing: 0.02em; max-width: none; }
   .k-lead { margin-top: clamp(1.5rem, 3.5vh, 2rem); font-size: var(--step-0); line-height: 1.95; color: var(--ink-55); max-width: var(--measure-cjk); }
   .k-fig { margin-top: clamp(2.5rem, 6vh, 4rem); }
-  .k-figcap { font-family: var(--sans); font-size: .66rem; letter-spacing: .22em; color: var(--ink-25); margin-bottom: 1.6rem; }
+  .k-figcap { font-family: var(--sans); font-size: .75rem; letter-spacing: .12em; color: var(--ink-55); margin-bottom: 1.6rem; }
+  /* 도식 — 넓은 화면은 SVG, 좁은 화면은 세로 동선 */
+  .k-sp { display: none; }
+  @media (max-width: 60rem) { .k-svg { display: none; } .k-sp { display: block; max-width: 34rem; } }
+  .kflow { list-style: none; padding: 0; position: relative; }
+  .kflow::before { content: ''; position: absolute; left: .5rem; top: 3rem; bottom: .8rem; border-left: 1px dashed var(--ink); }
+  .kflow > li { position: relative; padding-left: 2rem; }
+  .kflow > li + li { margin-top: .9rem; }
+  .kflow__place { font-size: .8125rem; color: var(--ink-55); background: var(--white); border-bottom: 1px solid var(--rule); padding-bottom: .5rem; }
+  .kflow > .kflow__place { padding-left: 0; }
+  .kflow > li + .kflow__place { margin-top: 1.75rem; padding-top: .5rem; }
+  .kflow__step { font-size: 1.0625rem; font-weight: 500; }
+  .kflow__step::before { content: ''; position: absolute; left: .25rem; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ink); }
+  .kflow__gap { font-size: .875rem; font-weight: 500; color: #B5502E; }
+  .kflow__gap::before { content: '//'; position: absolute; left: .1rem; padding-block: .05rem; width: .85rem; text-align: center; background: var(--white); color: #F37021; font-family: var(--sans); font-weight: 700; letter-spacing: -.05em; }
+  .kflow__box { border: 1px solid var(--ink); padding: 1rem 1.1rem; }
+  .kflow > .kflow__box { margin-left: 2rem; padding-left: 1.1rem; }
+  .kflow__for { font-size: .75rem; color: var(--ink-55); }
+  .kflow__t { margin-top: .15rem; font-size: 1rem; font-weight: 600; }
+  .kflow__d { margin-top: .25rem; font-size: .8125rem; line-height: 1.75; color: var(--ink-55); }
+  .kflow__pre { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--ink); font-size: .875rem; font-weight: 500; }
+  .kflow__real { list-style: none; padding: 0; margin-top: 1rem; font-size: .8125rem; line-height: 1.8; }
+  .kflow__real li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); }
+  .kflow__real li + li { margin-top: .6rem; }
+  .kflow__real b { font-weight: 600; color: #B5502E; }
+  .kflow__via { padding-block: .7rem; text-align: center; font-size: .8125rem; font-weight: 500; color: #B5502E; }
+  .kflow__via::after { content: '↓'; display: block; line-height: 1.2; }
+  .kflow__note { margin-top: 1rem; font-size: .8125rem; line-height: 1.8; color: var(--ink-55); }
   .k-after { margin-top: clamp(1.75rem, 4vh, 2.5rem); font-size: var(--step-0); line-height: 1.95; color: var(--ink-55); max-width: var(--measure-cjk); }
   .krows { margin-top: clamp(2.25rem, 5.5vh, 3.5rem); border-top: 1px solid var(--ink); }
   .krow { display: grid; grid-template-columns: 1fr; gap: .4rem; padding-block: 1.3rem; border-bottom: 1px solid var(--rule); }
   @media (min-width: 52rem) { .krow { grid-template-columns: 3rem 7.5rem minmax(0, 1fr) 11rem; gap: 0 1.5rem; align-items: baseline; } }
-  .krow__no { font-family: var(--sans); font-weight: 200; color: var(--ink-25); }
+  .krow__no { font-family: var(--sans); font-weight: 300; color: var(--ink-55); }
   .krow__en { font-family: var(--sans); font-weight: 600; letter-spacing: .06em; }
   .krow__body { color: var(--ink-55); font-size: var(--step-0); }
-  .krow__out { font-family: var(--sans); font-size: var(--step--1); color: var(--ink-25); }
-  .k-note { margin-top: 1.25rem; font-size: var(--step--1); color: var(--ink-55); }
+  .krow__out { font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
+  .k-note { margin-top: 1.25rem; font-size: var(--step-note); color: var(--ink-55); }
   .k-rules { margin-top: clamp(2.25rem, 5.5vh, 3.5rem); }
   .k-stage { font-size: var(--step-0); font-weight: 500; letter-spacing: 0.04em; }
   .k-jb { font-size: var(--step-0); line-height: 1.95; color: var(--ink-55); max-width: 40em; }
-  .k-src { margin-top: clamp(1.75rem, 4vh, 2.5rem); font-size: max(.75rem, var(--step--1)); line-height: 1.9; color: var(--ink-55); max-width: 46em; }
+  .k-src { margin-top: clamp(1.75rem, 4vh, 2.5rem); font-size: var(--step-note); line-height: 1.9; color: var(--ink-55); max-width: 46em; }
   .k-back { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
 </style>

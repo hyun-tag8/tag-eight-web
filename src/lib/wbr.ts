@@ -53,6 +53,11 @@ function mergeChunks(chunks: string[]): string[] {
       out[out.length - 1] = prev + c;
       continue;
     }
+    // BudouX 가 「方向」을 「方」/「向」으로 가른다
+    if (prev?.endsWith('方') && c.startsWith('向')) {
+      out[out.length - 1] = prev + c;
+      continue;
+    }
     out.push(c);
   }
   return out;

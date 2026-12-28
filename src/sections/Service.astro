@@ -165,13 +165,13 @@ const all = getCases(lang);
 
 <style>
   /* ご依頼いただける業務 (2026-12-03) */
-  .menu__note { margin-top: 1rem; font-size: var(--step--1); color: var(--ink-55); }
+  .menu__note { margin-top: 1rem; font-size: var(--step-note); color: var(--ink-55); }
   .menu__g { margin-top: clamp(2.25rem, 5vh, 3.25rem); font-size: var(--step-0); font-weight: 600; letter-spacing: .08em; }
   .menu__rows { margin-top: .9rem; border-top: 1px solid var(--ink); }
   .menu__row { display: grid; grid-template-columns: 1fr; gap: .3rem 1.5rem; padding-block: 1.05rem; border-bottom: 1px solid var(--rule); }
   @media (min-width: 52rem) { .menu__row { grid-template-columns: 19rem minmax(0, 1fr); align-items: baseline; } }
   .menu__t { font-size: var(--step-0); font-weight: 500; letter-spacing: .02em; }
-  .menu__d { font-size: var(--step--1); line-height: 1.9; color: var(--ink-55); max-width: 40em; }
+  .menu__d { font-size: var(--step-note); line-height: 1.9; color: var(--ink-55); max-width: 40em; }
   /* 지시서 수정4: 届ける 8항목은 넓은 화면에서 2열 — 세로 길이 절반 */
   @media (min-width: 60rem) {
     .menu__rows--grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.75rem; }

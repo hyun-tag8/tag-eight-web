@@ -40,7 +40,7 @@ _（Kantar「台灣網路平台使用行為調查」N=1,000／調査期間2025�
 | 公式サイト | 情報の中心 | 9つある確認先のひとつ |
 | 繁体字ページ | 翻訳ボタンで足りるはずだった | 確かめる段階で読まれる本文 |
 
-![](/img/insight/insight-taiwan-touchpoints-01.webp)
+![商品棚の前でスマートフォンを操作する手元](/img/insight/insight-taiwan-touchpoints-01.webp)
 
 _確かめる作業は、店の中でも起きている。_
 
