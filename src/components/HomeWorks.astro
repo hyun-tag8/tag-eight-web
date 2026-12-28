@@ -57,6 +57,8 @@ const Q: Record<string, { from: string; to: string }> = {
 <style>
   .hw__head { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
   .hw__v { margin-top: var(--head-gap); }
+  /* 줄이 넘어오기 전의 큰 앞 질문이 좁은 화면 밖으로 나가 가로 스크롤을 만들지 않게 한다 */
+  .hw { overflow-x: clip; }
   .hw a { color: var(--ink); }
 
   .hw__v--q { border-top: 1px solid var(--ink); }
