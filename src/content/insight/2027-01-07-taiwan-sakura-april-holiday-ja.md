@@ -20,6 +20,11 @@ draft: false
 .prose p,.prose li{line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
 .nb{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* 메인 사진: 모바일 3:2, 700px 이상 2:1 (01-05 한국 연휴 편과 같은 규격). 사진은 Adobe Stock #378088084 */
+.prose .t07-hero{margin:0 0 2rem}
+.prose .t07-hero img{border:0;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%}
+@media(min-width:700px){.prose .t07-hero img{aspect-ratio:2/1}}
+.prose .t07-hero figcaption{margin-top:.5rem;text-align:right}
 .t07-lead{font-size:1.08em;line-height:2;color:var(--ink)}
 .prose .t07-cal{margin:2.4rem 0;padding:1.4rem 0 1.2rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);color:var(--ink)}
 .prose .t07-cal figcaption{margin:0;text-align:left;font-size:.92rem;font-weight:500;color:var(--ink)}
@@ -46,6 +51,8 @@ draft: false
 .prose .t07-ref li{margin:0;padding:.35rem 0;line-height:1.7}
 .t07-ref .n{margin-bottom:1.1rem}
 </style>
+
+<figure class="t07-hero"><img src="/img/insight/2027-01-07-taiwan-sakura-branch.webp" alt="薄青い空に伸びる満開の桜の枝" width="1600" height="1067" decoding="async" /><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>
 
 <p class="t07-lead">2027年の桜の開花予想が出た2日後、台湾の旅行サイトは、4月の連休に桜が見られる街を記事で取り上げました。日本の宿や観光地は、1月に地元の桜をどう案内すればよいのでしょうか。</p>
 
