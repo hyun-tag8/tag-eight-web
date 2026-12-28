@@ -5,7 +5,6 @@
  * 문구는 CAPABILITIES 와 같은 data/services.ts 를 쓴다. ja 전용.
  */
 import T from './T.astro';
-import Sentences from './Sentences.astro';
 import Arrow from './Arrow.astro';
 import { serviceGroups } from '../data/services';
 import { t, localePath, type Lang } from '../data/i18n';
@@ -17,7 +16,6 @@ const d = t[lang];
   <div class="wrap">
     <p class="seclabel">{d.whatWeDo.eyebrow}</p>
     <h2 class="h-lg hsvc__head"><T text="私たちが担う仕事です。" lang={lang} /></h2>
-    <p class="secsub">{d.whatWeDo.sub.split('\n').map((ln) => <Sentences text={ln} lang={lang} />)}</p>
 
     <div class="hsvc__list">
       {serviceGroups.map((grp) => (
@@ -39,6 +37,8 @@ const d = t[lang];
       ))}
     </div>
 
+    {/* CAPABILITIES 페이지와 같은 문장. 네 동사는 위 목록이 이미 말하므로 첫 문장은 싣지 않는다 */}
+    <p class="hsvc__note"><T text="単体でも、組み合わせでも。実施内容に合わせて、費用と期間をご提案します。" lang={lang} /></p>
     <p class="hsvc__cta"><a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
   </div>
 </section>
@@ -46,6 +46,7 @@ const d = t[lang];
 <style>
   .hsvc__head { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
   .hsvc__list { margin-top: var(--head-gap); border-top: 1px solid var(--ink); }
+  .hsvc__note { margin-top: clamp(1.1rem, 2.5vh, 1.6rem); font-size: var(--hm-b); line-height: 1.9; color: var(--ink-55); }
   .hsvc__cta { margin-top: var(--head-gap); }
   .hsvc__item { border-bottom: 1px solid rgba(11, 11, 10, .16); }
   .hsvc__row {
