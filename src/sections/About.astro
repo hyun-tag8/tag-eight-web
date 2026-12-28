@@ -2,6 +2,7 @@
 import Sentences from '../components/Sentences.astro';
 import Arrow from '../components/Arrow.astro';
 import T from '../components/T.astro';
+import AboutWhy from '../components/AboutWhy.astro';
 import { t, localePath, type Lang } from '../data/i18n';
 
 interface Props { lang: Lang }
@@ -9,7 +10,23 @@ const { lang } = Astro.props;
 const d = t[lang];
 const faces = ['kr', 'jp', 'tw'];
 const creeds = [d.philosophy.vision, d.philosophy.mission, d.philosophy.values];
+/* ── 비교 시안용 (미리보기 전용) ── */
+const cities = {
+  seoul: { label: 'SEOUL', tz: 'Asia/Seoul' },
+  tokyo: { label: 'TOKYO', tz: 'Asia/Tokyo' },
+  taipei: { label: 'TAIPEI', tz: 'Asia/Taipei' },
+} as const;
+type City = keyof typeof cities;
+/* 선언 하나가 두 도시 사이에 선다: 서울–도쿄, 도쿄–타이베이, 타이베이–서울 */
+const pairs: [City, City][] = [['seoul', 'tokyo'], ['tokyo', 'taipei'], ['taipei', 'seoul']];
+/* 긴 제목은 읽점에서 줄을 나눈다 */
+const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 ---
+<div class="abx" data-ab="b">
+
+{/* ═══ 지금(라이브) ═══ */}
+<div class="abv abv--o">
+
 {/* VISION 비주얼 — 전체 폭 밴드. CAPABILITIES 와 같은 문법으로 페이지를 연다.
     ------------------------------------------------------------
     구 버전은 본문 안에 끼운 3열 인물 사진(AI 모델 컷)이었다.
@@ -75,36 +92,200 @@ const creeds = [d.philosophy.vision, d.philosophy.mission, d.philosophy.values];
     </div>
   </section>
 ))}
+<AboutWhy lang={lang} />
+</div>
 
-{/* WHY — 사명의 유래. 유일한 반전 화면으로 ABOUT 을 닫는다.
-    기호는 글자가 아니라 마크라, 본문과 같은 수치면 작아 보인다. 제목의 약 2배로 세운다. */}
-<section class="why" id="why">
-  <div class="wrap">
-    <div class="why__inner">
-      <p class="label">{d.why.eyebrow}</p>
-      <div class="whyglyph">
-        <svg class="whyglyph__svg" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M34 4 L26 96 M70 4 L62 96 M6 32 L96 32 M4 66 L94 66" stroke="currentColor" stroke-width="12" fill="none" />
-        </svg>
-        <span class="whyglyph__x" aria-hidden="true">&times;</span>
-        <svg class="whyglyph__svg" viewBox="0 0 160 92" aria-hidden="true">
-          <path d="M80 46 C64 16, 24 16, 20 46 C24 76, 64 76, 80 46 C96 16, 136 16, 140 46 C136 76, 96 76, 80 46 Z"
-                stroke="currentColor" stroke-width="11" fill="none" stroke-linejoin="round" />
-        </svg>
+{/* ═══ 가. 이름에서 시작 — # 과 ∞ 를 첫 화면에 크게, 선언 셋은 줄로 ═══ */}
+<div class="abv abv--a">
+  <section class="sec sec--flush aa">
+    <div class="wrap">
+      <p class="seclabel">ABOUT</p>
+      <div class="aa__glyph" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path pathLength="1" d="M36 6 L28 94 M70 6 L62 94 M8 33 L94 33 M6 67 L92 67" /></svg>
+        <span>&times;</span>
+        <svg viewBox="0 0 160 92"><path pathLength="1" d="M80 46 C64 16, 24 16, 20 46 C24 76, 64 76, 80 46 C96 16, 136 16, 140 46 C136 76, 96 76, 80 46 Z" /></svg>
       </div>
-      {d.why.lines.map((block) => (
-        <p class="why__lead">{block.map((l) => <span><Sentences text={l} lang={lang} /></span>)}</p>
-      ))}
-
-      {/* ABOUT(사상) 다음은 COMPANY(그 사상을 가진 사람들). 읽는 순서지 영업이 아니다.
-          CONTACT 로 닫지 않는 유일한 페이지 — WHY 가 이미 검정이라 CTA 섹션을 또 겹칠 수 없다. */}
-      <p class="why__cta">
-        {/* 바로 위가 「その意志を、名前に込めています。」로 끝나므로 그 이름을 그대로 버튼으로 쓴다.
-            목적지가 문구에 없으므로 aria-label 로 보완한다. */}
-        <a class="btn btn--on-dark" href={localePath(lang, '/company')} aria-label={d.nav.company}>
-          <span>TAG EIGHT</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span>
-        </a>
-      </p>
+      <div class="aa__why">
+        {d.why.lines.map((block) => (
+          <p>{block.map((l) => <span><Sentences text={l} lang={lang} /></span>)}</p>
+        ))}
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+  <section class="sec sec--flush">
+    <div class="wrap">
+      <div class="arows">
+        {creeds.map((c) => (
+          <div class="arow">
+            <p class="arow__label"><span>{c.label}</span></p>
+            <div>
+              <h2 class="arow__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>
+              <p class="arow__en">{c.en}</p>
+              <p class="arow__body"><Sentences text={c.body} lang={lang} /></p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="ab__cta"><a class="btn" href={localePath(lang, '/company')}><span>{d.nav.company}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
+    </div>
+  </section>
+</div>
+
+{/* ═══ 나. 세 도시 사이 — 선언 하나가 두 도시 사이에 선다 ═══ */}
+<div class="abv abv--b">
+  <section class="sec sec--flush bb">
+    <div class="wrap">
+      <p class="seclabel">ABOUT</p>
+      {creeds.map((c, i) => (
+        <div class="brow">
+          {pairs[i].map((k, j) => (
+            <figure class={`bstrip tone bstrip--${j === 0 ? 'l' : 'r'}`} data-tz={cities[k].tz}>
+              <video muted loop playsinline preload="none" poster={`/video/${k}-poster.webp`}>
+                <source src={`/video/${k}.mp4`} type="video/mp4" />
+              </video>
+              <figcaption><span>{cities[k].label}</span><span data-clock>--:--</span></figcaption>
+            </figure>
+          ))}
+          <div class="btext">
+            <p class="label">{c.label}</p>
+            <h2 class="btext__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>
+            <p class="btext__en">{c.en}</p>
+            <p class="btext__body"><Sentences text={c.body} lang={lang} /></p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <AboutWhy lang={lang} />
+</div>
+
+{/* ═══ 다. 선언문 — 큰 문장이 차례로, 읽고 있는 문장만 진하다 ═══ */}
+<div class="abv abv--c">
+  <figure class="capband capband--top">
+    <img src="/img/vision-band-v133.webp" srcset="/img/vision-band-sm-v133.webp 1100w, /img/vision-band-v133.webp 2200w" sizes="100vw" width="2200" height="931" alt="" loading="lazy" decoding="async" />
+  </figure>
+  <section class="sec sec--flush">
+    <div class="wrap">
+      <p class="seclabel">ABOUT</p>
+      <div class="mfs">
+        {creeds.map((c) => (
+          <div class="mf">
+            <p class="label">{c.label}</p>
+            <h2 class="mf__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>
+            <p class="mf__en">{c.en}</p>
+            <p class="mf__body"><Sentences text={c.body} lang={lang} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <AboutWhy lang={lang} />
+</div>
+
+<div class="absw" role="group" aria-label="ABOUT 비교" lang="ko">
+  <button data-to="a" aria-pressed="false">가 이름에서 시작</button>
+  <button data-to="b" aria-pressed="true">나 세 도시 사이</button>
+  <button data-to="c" aria-pressed="false">다 선언문</button>
+  <button data-to="o" aria-pressed="false">지금</button>
+</div>
+</div>
+
+<script>
+  {
+    const box = document.querySelector<HTMLElement>('.abx')!;
+    const btns = box.querySelectorAll<HTMLButtonElement>('.absw button');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 나: 화면에 들어온 도시 영상만 재생, 현지 시각 */
+    const strips = [...box.querySelectorAll<HTMLElement>('.bstrip')];
+    const vio = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target.querySelector('video')!;
+      if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
+    }), { threshold: 0.2 });
+    strips.forEach((s) => vio.observe(s));
+    const fmt = (tz: string) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false });
+    const tick = () => strips.forEach((s) => { s.querySelector('[data-clock]')!.textContent = fmt(s.dataset.tz!).format(new Date()); });
+    tick(); setInterval(tick, 15000);
+
+    /* 다: 화면 가운데에 온 문장만 진하게 */
+    const mfs = [...box.querySelectorAll<HTMLElement>('.mf')];
+    if (!reduce) {
+      box.classList.add('is-focus');
+      const fio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+      mfs.forEach((m) => fio.observe(m));
+    }
+
+    const show = (v: string) => {
+      box.dataset.ab = v; btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.to === v)));
+      /* 가: 기호를 다시 긋는다 */
+      const g = box.querySelector<HTMLElement>('.aa__glyph'); if (g) { g.classList.remove('is-drawn'); void g.offsetWidth; g.classList.add('is-drawn'); }
+    };
+    btns.forEach((b) => b.addEventListener('click', () => { show(b.dataset.to!); scrollTo({ top: 0 }); }));
+    const q = new URLSearchParams(location.search).get('ab');
+    show(q && 'abco'.includes(q) ? q : box.dataset.ab!);
+  }
+</script>
+
+<style>
+  .abv { display: none; }
+  .abx[data-ab='o'] .abv--o, .abx[data-ab='a'] .abv--a, .abx[data-ab='b'] .abv--b, .abx[data-ab='c'] .abv--c { display: block; }
+  .ab__cta { margin-top: var(--head-gap); }
+
+  /* ── 가. 이름에서 시작 ── */
+  .aa__glyph { display: flex; align-items: center; gap: clamp(1.25rem, 4vw, 4rem); margin-top: var(--head-gap); color: var(--ink); }
+  .aa__glyph svg { height: clamp(4.75rem, 21vw, 17rem); width: auto; display: block; overflow: visible; }
+  .aa__glyph path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .aa__glyph span { font-family: var(--sans); font-weight: 200; font-size: clamp(1.6rem, 4vw, 3.4rem); color: var(--ink-55); }
+  .aa__glyph.is-drawn path { animation: aa-draw 2.2s cubic-bezier(.65, 0, .35, 1) both; }
+  .aa__glyph.is-drawn svg + span + svg path { animation-delay: .5s; }
+  @keyframes aa-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .aa__glyph.is-drawn path { animation: none; } }
+  .aa__why { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: var(--head-gap); }
+  .aa__why p { font-size: var(--hm-t); font-weight: 300; line-height: 1.8; }
+  .aa__why span { display: block; }
+  @media (min-width: 62rem) { .aa__why { grid-template-columns: auto auto; justify-content: start; } }
+  .arows { border-top: 1px solid var(--ink); }
+  .arow { display: grid; gap: .9rem 1.5rem; padding-block: clamp(2rem, 5vh, 3rem); border-bottom: 1px solid var(--rule); }
+  .arow__label { font-family: var(--sans); font-size: var(--step-note); font-weight: 500; letter-spacing: .12em; }
+  .arow__head { margin: 0; font-size: clamp(1.7rem, 4.4vw, 3.9rem); font-weight: 200; line-height: 1.35; }
+  .arow__head span { display: block; }
+  .arow__en { margin-top: .9rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
+  .arow__body { margin-top: 1.1rem; font-size: var(--hm-b); line-height: 1.9; color: var(--ink-55); }
+  @media (min-width: 62rem) { .arow { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; } }
+
+  /* ── 나. 세 도시 사이 ── */
+  .brow { display: grid; gap: 1.5rem; margin-top: var(--head-gap); }
+  .brow + .brow { margin-top: clamp(3rem, 9vh, 6rem); }
+  .bstrip { margin: 0; }
+  .bstrip video { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; background: var(--ink); }
+  .bstrip figcaption { display: flex; justify-content: space-between; margin-top: .6rem; font-family: var(--sans); font-size: var(--step-note); letter-spacing: .12em; color: var(--ink-55); }
+  .bstrip--r { display: none; }
+  .btext__head { margin: .9rem 0 0; font-size: clamp(1.6rem, 3.05vw, 2.75rem); font-weight: 200; line-height: 1.4; }
+  .btext__head span { display: block; }
+  .btext__en { margin-top: .9rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
+  .btext__body { margin-top: 1.1rem; font-size: var(--hm-b); line-height: 1.9; color: var(--ink-55); }
+  @media (min-width: 62rem) {
+    .brow { grid-template-columns: clamp(9rem, 16vw, 14rem) minmax(0, 1fr) clamp(9rem, 16vw, 14rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .bstrip video { aspect-ratio: 9 / 14; }
+    .bstrip--l { grid-column: 1; grid-row: 1; }
+    .bstrip--r { display: block; grid-column: 3; grid-row: 1; }
+    .btext { grid-column: 2; grid-row: 1; text-align: center; }
+    .btext__head span { white-space: nowrap; }
+  }
+
+  /* ── 다. 선언문 ── */
+  .mfs { margin-top: var(--head-gap); }
+  .mf { padding-block: clamp(2.5rem, 9vh, 6rem); border-top: 1px solid var(--rule); transition: opacity .5s ease; }
+  .mf:first-child { border-top-color: var(--ink); }
+  .mf__head { margin: 1.1rem 0 0; font-size: clamp(1.6rem, 6.4vw, 5.8rem); font-weight: 200; line-height: 1.28; }
+  .mf__head span { display: block; }
+  .mf__en { margin-top: 1.2rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
+  .mf__body { margin-top: 1.4rem; font-size: var(--hm-t); font-weight: 300; line-height: 1.8; }
+  .is-focus .mf { opacity: .2; }
+  .is-focus .mf.is-on { opacity: 1; }
+
+  .absw { position: fixed; z-index: 90; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; background: var(--ink); padding: .25rem; white-space: nowrap; }
+  .absw button { padding: .65rem .9rem; font-size: .875rem; color: #fff; background: none; border: 0; cursor: pointer; }
+  .absw button[aria-pressed='true'] { background: #fff; color: var(--ink); }
+  @media (max-width: 40rem) { .absw button { padding-inline: .5rem; font-size: .75rem; } }
+</style>
