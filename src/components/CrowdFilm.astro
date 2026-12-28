@@ -1,0 +1,78 @@
+---
+/**
+ * ABOUT 맨 위 영상 + 모션 그래픽 (2026-12-29 대표: "힉스필드로, 영상에 모션 그래픽을 넣어서").
+ *
+ * 영상: 위에서 내려다본 흰 바닥. 떨어져 있던 두 무리가 가운데 선 한 사람을 향해 걸어와 섞인다.
+ *       (Higgsfield Seedance 2.6 생성. 바닥을 흰색으로 날려 페이지 바탕과 이어 붙였다.)
+ * 모션 그래픽: 가운데 사람에게서 두 무리까지 이어진 가는 자 — 영상 시간에 맞춰 줄어든다.
+ *       선을 긋는 동작이 아니라 줄어드는 거리다(맨 아래 # × ∞ 와 겹치지 않게).
+ * 한 번 재생하고 마지막 장면(하나로 섞인 상태)에서 멈춘다.
+ */
+import type { Lang } from '../data/i18n';
+import { t } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const en = t[lang].philosophy.mission.en;
+---
+<div class="film">
+  <video muted playsinline preload="auto" poster="/video/about-between-poster.webp" aria-label="離れていた二つの人の群れが、中央に立つ一人に向かって歩き、ひとつに混ざり合う俯瞰映像。">
+    <source src="/video/about-between.mp4" type="video/mp4" />
+  </video>
+  <div class="film__mg" aria-hidden="true">
+    <i class="film__rule film__rule--l"></i>
+    <i class="film__rule film__rule--r"></i>
+    <p class="film__cap" lang="en">{en}</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.film').forEach((box) => {
+    const v = box.querySelector('video')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* [초, 왼쪽 무리의 안쪽 끝 %, 오른쪽 무리의 안쪽 끝 %] — 영상에서 잰 값. 영상을 바꾸면 다시 잰다.
+       가운데 사람은 내내 (49.15%, 48%) 에 서 있다. */
+    const KEYS = [[0, 34.2, 62.3], [1, 36.0, 60.0], [2, 38.1, 57.8], [3, 40.4, 55.6], [4, 42.5, 53.7], [5, 44.0, 52.0], [6, 45.2, 50.8], [7, 45.9, 50.3], [8, 46.4, 50.3]];
+    const CX = 49.15; const VIDEO_AR = 1920 / 824;
+    const at = (time: number) => {
+      let i = 0; while (i < KEYS.length - 2 && time > KEYS[i + 1][0]) i++;
+      const a = KEYS[i]; const b = KEYS[i + 1];
+      const k = Math.min(Math.max((time - a[0]) / (b[0] - a[0]), 0), 1);
+      return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+    };
+    /* 좁은 화면은 영상 좌우가 잘린다(object-fit: cover). 잘린 만큼 가로 좌표를 옮긴다 */
+    const fit = (x: number) => { const f = Math.min(1, (box.clientWidth / box.clientHeight) / VIDEO_AR); return (x - 50) / f + 50; };
+    const paint = () => {
+      const [l, r] = at(v.currentTime);
+      box.style.setProperty('--l', fit(l) + '%'); box.style.setProperty('--r', fit(r) + '%'); box.style.setProperty('--cx', fit(CX) + '%');
+      box.classList.toggle('is-near', r - l < 13);
+    };
+    let raf = 0;
+    const loop = () => { paint(); if (!v.paused && !v.ended) raf = requestAnimationFrame(loop); };
+    v.addEventListener('play', () => { box.classList.add('is-run'); cancelAnimationFrame(raf); loop(); });
+    v.addEventListener('ended', paint);
+    v.addEventListener('loadedmetadata', paint);
+    addEventListener('resize', paint);
+    paint();
+    if (reduce) return;                                   // 움직임 줄이기: 첫 장면 그대로
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { v.play().catch(() => {}); io.disconnect(); } }, { threshold: 0.35 }).observe(box);
+  });
+</script>
+
+<style>
+  .film { position: relative; overflow: hidden; background: #fff; --l: 34.2%; --r: 62.3%; --cx: 49.15%; --cy: 48%; }
+  .film video { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .film__mg { position: absolute; inset: 0; pointer-events: none; color: var(--ink); opacity: 0; transition: opacity .8s ease .3s; }
+  .film.is-run .film__mg { opacity: 1; }
+  .film__rule { position: absolute; top: var(--cy); height: 1px; background: currentColor; }
+  .film__rule::before { content: ''; position: absolute; top: -5px; width: 1px; height: 11px; background: currentColor; }
+  .film__rule--l { left: var(--l); right: calc(100% - var(--cx) + var(--pad)); }
+  .film__rule--l::before { left: 0; }
+  .film__rule--r { left: calc(var(--cx) + var(--pad)); right: calc(100% - var(--r)); }
+  .film__rule--r::before { right: 0; }
+  .film { --pad: clamp(.9rem, 2.2vw, 2.2rem); }
+  .film__cap { position: absolute; left: var(--cx); top: calc(var(--cy) + clamp(1.6rem, 4.4vw, 4rem)); transform: translateX(-50%); margin: 0; white-space: nowrap; font-family: var(--sans); font-size: var(--step-note); letter-spacing: .04em; color: var(--ink); transition: opacity .8s ease; }
+  .film.is-near .film__cap { opacity: 0; }
+  .film.is-near .film__rule { opacity: 0; transition: opacity .8s ease; }
+  /* 좁은 화면: 사람이 너무 작아지지 않게 좌우를 잘라 키운다. 두 무리는 화면 밖에서 걸어 들어온다. 글은 사람과 겹쳐 뺀다 */
+  @media (max-width: 40rem) { .film video { aspect-ratio: 3 / 2; } .film__cap { display: none; } }
+</style>
