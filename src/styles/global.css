@@ -26,6 +26,8 @@
   --cjk: 'Noto Sans JP', 'Inter', system-ui, sans-serif; /* Head에서 언어별로 덮어씀 */
 
   --step--1: clamp(0.66rem, 0.63rem + 0.12vw, 0.72rem);
+  /* 설명문·주석용(13~14px). --step--1 은 짧은 라벨 전용이라 문장에 쓰면 모바일에서 10px 대로 떨어진다 */
+  --step-note: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-0: clamp(0.9rem, 0.87rem + 0.16vw, 0.98rem);
   --step-1: clamp(1.02rem, 0.95rem + 0.3vw, 1.2rem);
   --step-2: clamp(1.28rem, 1.1rem + 0.8vw, 1.9rem);
@@ -431,7 +433,7 @@ a { color: inherit; text-decoration: none; }
 }
 .creed__en {
   font-family: var(--sans); font-size: var(--step--1);
-  letter-spacing: .12em; color: var(--ink-25); margin-top: .85rem;
+  letter-spacing: .12em; color: var(--ink-55); margin-top: .85rem;
 }
 .creed__body {
   margin-top: clamp(1.4rem, 3vh, 2rem); font-weight: 300; font-size: var(--step-0);
@@ -803,7 +805,7 @@ a { color: inherit; text-decoration: none; }
   display: grid !important; grid-template-columns: 1.1rem minmax(0, 1fr); gap: .75rem;
   letter-spacing: 0; margin-bottom: 0;
   align-items: start; margin-top: 1.75rem;
-  font-size: var(--step--1); line-height: 1.7; color: var(--ink-55);
+  font-size: var(--step-note); line-height: 1.7; color: var(--ink-55);
 }
 .cform__consent input {
   width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; accent-color: #F37021;
@@ -811,7 +813,7 @@ a { color: inherit; text-decoration: none; }
 .cform__consent .link { color: var(--ink); }
 /* 동의문 아래 안내는 동의문에 붙여 한 덩어리로 읽히게 한다.
    이전에는 사이가 벌어져 세 문장이 따로 떠 있었다 */
-.cform__note { margin-top: .55rem; padding-left: 1.85rem; font-size: var(--step--1); line-height: 1.7; }
+.cform__note { margin-top: .55rem; padding-left: 1.85rem; font-size: var(--step-note); line-height: 1.7; }
 
 /* ============================================================
    INSIGHT — 목록과 기사
@@ -859,14 +861,14 @@ a { color: inherit; text-decoration: none; }
 
 .guide__no {
   font-family: var(--sans); font-size: var(--step-0); font-weight: 500;
-  letter-spacing: .08em; color: var(--ink-25); transition: color .35s;
+  letter-spacing: .08em; color: var(--ink-55); transition: color .35s;
 }
 .guide:hover .guide__no { color: rgba(255, 255, 255, .5); }
 .guide__body { display: block; }
 .guide__title { display: block; font-size: var(--step-1); font-weight: 400; line-height: 1.55; }
 .guide:hover .guide__title { font-weight: 500; }
 .guide__ex {
-  display: block; margin-top: .4rem; font-size: var(--step--1); line-height: 1.75;
+  display: block; margin-top: .4rem; font-size: var(--step-note); line-height: 1.75;
   color: var(--ink-55); max-width: 44em; transition: color .35s;
 }
 .guide:hover .guide__ex { color: rgba(255, 255, 255, .62); }
@@ -970,7 +972,7 @@ a { color: inherit; text-decoration: none; }
   .srow { grid-template-columns: 11rem minmax(0, 1fr); gap: 0 clamp(1.5rem, 3.5vw, 3rem); align-items: start; }
 }
 .srow__head { padding-top: .1rem; }
-.srow__empty { font-size: var(--step--1); color: var(--ink-25); padding-top: .2rem; }
+.srow__empty { font-size: var(--step-note); color: var(--ink-55); padding-top: .2rem; }
 
 /* 분류명(.srow__link) = 그 분류의 전체 목록으로 가는 문. 모양은 「둥근 버튼」 블록에서 정한다 */
 /* 분류 페이지 머리의 INSIGHT 는 상위로 돌아가는 길이다 */
@@ -995,10 +997,10 @@ a { color: inherit; text-decoration: none; }
 .sitem { transform-origin: left center; }
 .sitem:hover { transform: scale(1.015); }
 .sitem__date {
-  font-family: var(--sans); font-size: var(--step--1); letter-spacing: .06em;
-  color: var(--ink-25); white-space: nowrap; transition: color .3s;
+  font-family: var(--sans); font-size: max(.75rem, var(--step--1)); letter-spacing: .06em;
+  color: var(--ink-55); white-space: nowrap; transition: color .3s;
 }
-.sitem:hover .sitem__date { color: var(--ink-25); }
+.sitem:hover .sitem__date { color: var(--ink-55); }
 .sitem__title {
   font-size: var(--step-0); line-height: 1.6;
   /* 제목이 길면 한 줄로 자른다 — 목록의 리듬을 지킨다 */
@@ -1080,7 +1082,7 @@ a { color: inherit; text-decoration: none; }
 .post:hover { color: var(--white); padding-left: 1.5rem; }
 .post__date {
   font-family: var(--sans); font-size: var(--step-0); font-weight: 400;
-  letter-spacing: .06em; color: var(--ink-25); transition: color .35s;
+  letter-spacing: .06em; color: var(--ink-55); transition: color .35s;
 }
 .post:hover .post__date { color: rgba(255, 255, 255, .55); }
 .post__tags { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .5rem; }
@@ -1200,10 +1202,10 @@ a { color: inherit; text-decoration: none; }
 .ptoc li + li { margin-top: .7rem; }
 .ptoc a {
   display: grid; grid-template-columns: 1.6em minmax(0, 1fr); gap: .3rem;
-  font-size: var(--step--1); line-height: 1.6; color: var(--ink-55);
+  font-size: var(--step-note); line-height: 1.6; color: var(--ink-55);
   transition: color .25s;
 }
-.ptoc a::before { content: counter(toc, decimal-leading-zero); color: var(--ink-25); }
+.ptoc a::before { content: counter(toc, decimal-leading-zero); color: var(--ink-55); }
 .ptoc a:hover { color: var(--ink); }
 .ptoc a[aria-current="true"] { color: var(--ink); font-weight: 500; }
 .ptoc a[aria-current="true"]::before { color: #F37021; }
@@ -1213,11 +1215,11 @@ a { color: inherit; text-decoration: none; }
 .prec li + li { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .prec a { display: block; color: var(--ink); }
 .prec__d {
-  display: block; font-family: var(--sans); font-size: .68rem;
-  letter-spacing: .06em; color: var(--ink-25);
+  display: block; font-family: var(--sans); font-size: .75rem;
+  letter-spacing: .06em; color: var(--ink-55);
 }
 .prec__t {
-  display: block; margin-top: .3rem; font-size: var(--step--1); line-height: 1.6;
+  display: block; margin-top: .3rem; font-size: var(--step-note); line-height: 1.6;
   transition: opacity .25s;
 }
 .prec a:hover .prec__t { opacity: .55; }
@@ -1234,14 +1236,14 @@ a { color: inherit; text-decoration: none; }
    가로 스크롤 래퍼는 마크다운으로 못 만드니, 표 자체가 스크롤되게 한다 */
 .prose table {
   width: 100%; border-collapse: collapse;
-  font-size: var(--step--1); line-height: 1.7; color: var(--ink);
+  font-size: var(--step-note); line-height: 1.7; color: var(--ink);
   margin-top: clamp(1.75rem, 4vh, 2.5rem);
   table-layout: auto;
 }
 /* ⚠ display:block + overflow-x 로 스크롤을 만들면 폭이 내용에 맞춰 줄어든다.
    좁은 화면 대응은 셀 여백을 줄이는 쪽으로 한다 */
 @media (max-width: 40rem) {
-  .prose table { font-size: .78rem; }
+  .prose table { font-size: .8125rem; line-height: 1.65; }
   .prose thead th, .prose tbody td { padding-right: .5rem; }
 }
 .prose thead th {
@@ -1261,6 +1263,14 @@ a { color: inherit; text-decoration: none; }
 .prose th[align="right"], .prose td[align="right"] { text-align: right; }
 .prose th[align="center"], .prose td[align="center"] { text-align: center; }
 .prose table strong { font-weight: 600; }
+/* 좁은 화면 — 본문의 keep-all 과 nowrap 때문에 열이 줄지 않아 오른쪽이 잘렸다.
+   ⚠ 위의 :first-child nowrap / :not(:first-child) 여백보다 뒤에 있어야 이긴다 */
+@media (max-width: 40rem) {
+  .prose table { word-break: normal; line-break: strict; overflow-wrap: break-word; }
+  @supports (word-break: auto-phrase) { .prose table { word-break: auto-phrase; } }
+  .prose thead th, .prose thead th:first-child, .prose tbody td:first-child { white-space: normal; }
+  .prose th:not(:first-child), .prose td:not(:first-child) { padding-left: .75rem; }
+}
 
 /* ── 図版(이미지·그래프) ─────────────────────────────
    캡션은 이미지 바로 다음 줄에 *기울임*으로 쓰면 캡션이 된다 */
@@ -1300,7 +1310,7 @@ a { color: inherit; text-decoration: none; }
   margin-top: clamp(2rem, 5vh, 2.75rem);
   padding: clamp(1.25rem, 3vh, 1.75rem) clamp(1.25rem, 3vw, 1.75rem);
   border-left: 2px solid var(--ink); background: rgba(11, 11, 10, .035);
-  font-weight: 400; font-size: var(--step--1); line-height: 1.9; color: var(--ink-55);
+  font-weight: 400; font-size: var(--step-note); line-height: 1.9; color: var(--ink-55);
 }
 .prose blockquote > * + * { margin-top: .9rem; }
 .prose blockquote strong { color: var(--ink); }
@@ -1350,7 +1360,7 @@ a { color: inherit; text-decoration: none; }
   align-items: baseline; padding-block: clamp(1.25rem, 3.5vh, 2.25rem); border-bottom: 1px solid var(--rule);
 }
 @media (min-width: 48rem) { .member { grid-template-columns: 3.5rem minmax(0,1fr) minmax(0,1fr); } }
-.member__base { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .18em; color: var(--ink-25); }
+.member__base { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .18em; color: var(--ink-55); }
 .member__name { font-weight: 200; font-size: var(--step-2); line-height: 1.4; }
 .member__role { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .1em; color: var(--ink-55); }
 
@@ -1377,7 +1387,7 @@ a { color: inherit; text-decoration: none; }
   margin-top: clamp(2rem, 5vh, 3rem); padding-top: clamp(2rem, 5vh, 3rem);
   border-top: 1px solid var(--rule);
 }
-.legal__no { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .12em; color: var(--ink-25); }
+.legal__no { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .12em; color: var(--ink-55); }
 .legal__h { font-size: var(--step-1); font-weight: 300; letter-spacing: 0.01em; line-height: 1.5; }
 .legal__p {
   margin-top: 1rem; font-weight: 300; font-size: var(--step-0);
@@ -1472,7 +1482,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 52rem) { .site-footer__sns { margin-left: 0; } }
 .lang-switch { display: flex; gap: 1.4rem; flex-wrap: wrap; }
 .lang-switch a {
-  font-family: var(--sans); letter-spacing: .06em; color: var(--ink-25);
+  font-family: var(--sans); letter-spacing: .06em; color: var(--ink-55);
   border-bottom: 1px solid transparent; padding-bottom: .15rem; transition: color .2s;
 }
 .lang-switch a:hover { color: var(--ink); }
@@ -1614,7 +1624,7 @@ a { color: inherit; text-decoration: none; }
 }
 .wcard:hover .wcard__cat { font-weight: 500; transform: scale(1.12); }
 .wcard__route {
-  font-size: .8125rem; letter-spacing: .04em; color: var(--ink-25);
+  font-size: .8125rem; letter-spacing: .04em; color: var(--ink-55);
   display: inline-block; transform-origin: left center;
   transition: transform .3s cubic-bezier(.22, 1, .36, 1);
 }
@@ -1658,7 +1668,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .14em; color: rgba(255,255,255,.9);
 }
 .sector__body {
-  font-size: var(--step--1); line-height: 1.9; color: var(--on-dark-55);
+  font-size: var(--step-note); line-height: 1.9; color: var(--on-dark-55);
   padding-top: 1.25rem; border-top: 1px solid var(--on-dark-rule);
   margin-top: auto; text-wrap: pretty;
 }
@@ -1919,7 +1929,7 @@ body {
 .svc-brief__ja + .svc-brief__lead { margin-top: .9rem; }
 .svc-brief__lead {
   font-weight: 300;
-  font-size: var(--step--1);
+  font-size: var(--step-note);
   line-height: 1.9;
   text-wrap: pretty;
 }
@@ -1933,7 +1943,7 @@ body {
   margin-top: clamp(1.75rem, 4vh, 2.5rem);
   max-width: none;
   font-family: var(--cjk);
-  font-size: var(--step--1);
+  font-size: var(--step-note);
   font-weight: 300;
   letter-spacing: 0.01em;
   line-height: 1.95;
@@ -1957,7 +1967,7 @@ body {
   border-top: 1px solid var(--rule);
   list-style: none;
   font-family: var(--sans);
-  font-size: var(--step--1);
+  font-size: var(--step-note);
   letter-spacing: 0.04em;
   color: var(--ink-55);
 }
@@ -2125,7 +2135,7 @@ body {
   display: block;
   font-family: var(--sans); font-weight: 400;
   font-size: var(--step--1); letter-spacing: 0.24em;
-  line-height: 1.4; color: var(--ink-25);
+  line-height: 1.4; color: var(--ink-55);
   transform-origin: left center;
   transition: transform .28s cubic-bezier(.22, 1, .36, 1);
 }
@@ -2161,7 +2171,7 @@ body {
   transition: transform .28s cubic-bezier(.22, 1, .36, 1);
 }
 .cap__items > span {
-  font-family: var(--sans); font-size: var(--step--1);
+  font-family: var(--sans); font-size: var(--step-note);
   letter-spacing: 0.06em; color: var(--ink-55); font-weight: 300;
   transition: color .22s cubic-bezier(.22, 1, .36, 1);
 }
@@ -2203,7 +2213,7 @@ body {
 }
 .capcase__essence {
   margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--rule);
-  font-size: var(--step--1); line-height: 1.9; color: var(--ink-55); text-wrap: pretty;
+  font-size: var(--step-note); line-height: 1.9; color: var(--ink-55); text-wrap: pretty;
   max-width: 45rem; /* 수정1과 동일 폭 */
 }
 /* 괘선이 화면 끝까지 뻗으면 본문 폭과 어긋난다 */
@@ -2309,8 +2319,8 @@ body {
            clamp(3rem, 9vh, 6.5rem) clamp(1.5rem, 6.5vw, 6.5rem);
 }
 .ceo__label {
-  display: block; font-family: var(--sans); font-size: 11px; font-weight: 400;
-  letter-spacing: .26em; color: var(--ink-25);
+  display: block; font-family: var(--sans); font-size: .75rem; font-weight: 400;
+  letter-spacing: .26em; color: var(--ink-55);
 }
 /* 대표 개인 색(Hermès Orange). PEOPLE 의 개인 색 체계와 같은 것이므로
    새 브랜드 색을 들이는 게 아니다 — 이 섹션이 대표 본인의 지면이라 성립한다.
@@ -2374,7 +2384,7 @@ body {
 }
 @media (min-width: 56rem) { .tm__hash { left: -58%; width: 118%; opacity: .46; } }
 
-.tm__base { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .24em; color: var(--ink-25); }
+.tm__base { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .24em; color: var(--ink-55); }
 .tm__name { font-size: var(--step-2); font-weight: 300; letter-spacing: .02em; margin-top: .6rem; }
 /* 직함만 개인 색. 원색은 대비 미달이라 ink 변형을 쓴다 */
 .tm__role { font-family: var(--sans); font-size: var(--step--1); letter-spacing: .14em; font-weight: 500; margin-top: .5rem; }
@@ -2401,6 +2411,6 @@ body {
 .tm__thumb[aria-selected='true'] img, .tm__thumb:hover img { opacity: 1; }
 .tm__bar { height: 3px; margin-top: .55rem; background: currentColor; opacity: 0; transition: opacity .3s ease; }
 .tm__thumb[aria-selected='true'] .tm__bar { opacity: 1; }
-.tm__tname { font-family: var(--sans); font-size: 10px; letter-spacing: .14em; color: var(--ink-25); margin-top: .5rem; }
+.tm__tname { font-family: var(--sans); font-size: .75rem; letter-spacing: .14em; color: var(--ink-55); margin-top: .5rem; }
 .tm__thumb[aria-selected='true'] .tm__tname { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .tm__thumb img, .tm__bar { transition: none; } }
