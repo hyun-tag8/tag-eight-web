@@ -4,6 +4,7 @@ import T from '../components/T.astro';
 import AboutWhy from '../components/AboutWhy.astro';
 import CrowdField from '../components/CrowdField.astro';
 import CrowdFilm from '../components/CrowdFilm.astro';
+import LinePeople from '../components/LinePeople.astro';
 import { t, type Lang } from '../data/i18n';
 
 interface Props { lang: Lang }
@@ -17,9 +18,11 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
     → 이름의 유래(검정 화면, # × ∞ 가 굵은 획으로 그어진다).
     2026-12-29 대표: 유래는 맨 아래, 세 도시 영상은 홈과 겹쳐 제외, 비전·미션을 상징하는 비주얼 검토,
     서브 텍스트는 왼쪽에서 오른쪽으로 생성되게.
-    ⚠ 비교용: 맨 위 비주얼을 아래 버튼으로 바꿔 본다 (f 영상+모션 그래픽 / d 점 / k 문장 / c 지금 그림). */}
-<div class="abx" data-top="f">
+    ⚠ 비교용: 맨 위 비주얼을 아래 버튼으로 바꿔 본다 (l 선으로 그린 사람들+문장 / f 영상+모션 그래픽 / d 점 / k 문장 / c 지금 그림).
+    2026-12-29 01:48 대표: 선화 군중 레퍼런스, 실제로 움직이게, 가운데에 VISION 문장. */}
+<div class="abx" data-top="l">
 
+  <div class="abx__l"><LinePeople lines={lines(d.philosophy.vision.head)} /></div>
   <div class="abx__f"><CrowdFilm lang={lang} /></div>
   <div class="abx__d"><CrowdField /></div>
   {/* 군상 밴드. 파일명 버전(-v133) 규칙은 그대로 — 이미지를 바꾸면 숫자를 올린다 */}
@@ -51,7 +54,8 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 
   <div class="absw" role="group" aria-label="맨 위 비주얼 비교" lang="ko">
     <span>맨 위</span>
-    <button data-to="f" aria-pressed="true">영상</button>
+    <button data-to="l" aria-pressed="true">선 그림</button>
+    <button data-to="f" aria-pressed="false">영상</button>
     <button data-to="d" aria-pressed="false">점</button>
     <button data-to="k" aria-pressed="false">문장</button>
     <button data-to="c" aria-pressed="false">지금 그림</button>
@@ -66,7 +70,7 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 
     /* 비교 버튼 */
     const top = new URLSearchParams(location.search).get('top');
-    box.dataset.top = top === 'd' || top === 'k' || top === 'c' ? top : 'f';
+    box.dataset.top = top === 'f' || top === 'd' || top === 'k' || top === 'c' ? top : 'l';
     btns.forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.to === box.dataset.top));
       b.addEventListener('click', () => { location.search = `?top=${b.dataset.to}`; });
@@ -105,7 +109,10 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 
 <style>
   .abx { overflow-x: clip; }
-  .abx:not([data-top='f']) .abx__f, .abx:not([data-top='d']) .abx__d, .abx:not([data-top='c']) .abx__c { display: none; }
+  .abx:not([data-top='l']) .abx__l, .abx:not([data-top='f']) .abx__f, .abx:not([data-top='d']) .abx__d, .abx:not([data-top='c']) .abx__c { display: none; }
+
+  /* 선 그림 안: VISION 문장이 맨 위 그림 한가운데에 서 있으므로 아래 선언문의 같은 문장은 화면에서만 감춘다(h1 은 그대로 읽힌다) */
+  .abx[data-top='l'] .mf:first-child .mf__head { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* 선언문 */
   .mfs { margin-top: var(--head-gap); }
