@@ -8,6 +8,7 @@ import { company } from '../data/company';
 import { t, langMeta, localePath, PUBLIC_LANGS, type Lang } from '../data/i18n';
 import { langsFor } from '../data/cases';
 import Logo from './Logo.astro';
+import SnsIcon from './SnsIcon.astro';
 
 interface Props { lang: Lang; path: string; /** 이 페이지가 존재하는 언어. 기사 경로에서 넘긴다 */ langs?: Lang[] }
 const { lang, path, langs } = Astro.props;
@@ -28,6 +29,11 @@ const available = (langs ?? langsFor(path)).filter((l) => PUBLIC_LANGS.includes(
       <span>© {year} {company.legalNameEn}</span>
       <a class="site-footer__legal" href={localePath(lang, '/privacy')}>{t[lang].privacy.head}</a>
     </p>
+    <nav class="site-footer__sns" aria-label="SNS">
+      <a class="snsbtn" href={company.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><span class="snsbtn__ic"><SnsIcon name="instagram" /></span></a>
+      <a class="snsbtn" href={company.social.threads} target="_blank" rel="noopener" aria-label="Threads"><span class="snsbtn__ic"><SnsIcon name="threads" /></span></a>
+      <a class="snsbtn" href={company.social.facebook} target="_blank" rel="noopener" aria-label="Facebook"><span class="snsbtn__ic"><SnsIcon name="facebook" /></span></a>
+    </nav>
     {available.length > 1 && (
     <nav class="lang-switch" aria-label="Language">
       {available.map((l) => (
