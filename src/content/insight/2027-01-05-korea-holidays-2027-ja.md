@@ -59,7 +59,7 @@ draft: false
 韓国政府が発表した2027年の暦では、土日を含む3日以上の連休が<strong class="k05-num">10回</strong>あります。そのうち、日本でも3日以上の連休に当たるのは<strong class="k05-num">4回</strong>です。8月の1回はお盆の時期に入ります。残る5回は、日本では平日を含みます。
 
 <table class="k05-tbl">
-<thead><tr><th scope="col">韓国の連休</th><th scope="col">韓国の祝日</th><th scope="col">日本の同じ日</th></tr></thead>
+<thead><tr><th scope="col">韓国の連休</th><th scope="col">祝日</th><th scope="col">日本の同じ日</th></tr></thead>
 <tbody>
 <tr class="on"><th scope="row"><span class="nb">1/1（金）</span><wbr><span class="nb">〜3（日）</span></th><td>新正月</td><td><b>重なる</b>元日の3連休</td></tr>
 <tr><th scope="row"><span class="nb">2/6（土）</span><wbr><span class="nb">〜9（火）</span></th><td>旧正月<small>ソルラル</small></td><td>月・火は平日</td></tr>
@@ -70,7 +70,7 @@ draft: false
 <tr><th scope="row"><span class="nb">9/14（火）</span><wbr><span class="nb">〜16（木）</span></th><td>秋夕<small>チュソク</small></td><td>3日とも平日</td></tr>
 <tr><th scope="row"><span class="nb">10/2（土）</span><wbr><span class="nb">〜4（月）</span></th><td>開天節</td><td>月曜は平日</td></tr>
 <tr class="on"><th scope="row"><span class="nb">10/9（土）</span><wbr><span class="nb">〜11（月）</span></th><td>ハングル<wbr>の日</td><td><b>重なる</b><span class="nb">スポーツの日の</span><wbr>3連休</td></tr>
-<tr><th scope="row"><span class="nb">12/25（土）</span><wbr><span class="nb">〜27（月）</span></th><td>クリスマス</td><td>月曜は平日</td></tr>
+<tr><th scope="row"><span class="nb">12/25（土）</span><wbr><span class="nb">〜27（月）</span></th><td><span class="nb">クリスマス</span></td><td>月曜は平日</td></tr>
 </tbody>
 </table>
 
