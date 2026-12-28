@@ -11,14 +11,31 @@ interface Props { lang: Lang; cases: Case[] }
 const { lang, cases } = Astro.props;
 const d = t[lang];
 /* 앞 질문 → 다시 세운 질문. 각 사례 본문(課題・設計)에서만 뽑았다 */
-const Q: Record<string, { from: string; to: string }> = {
-  'without-words': { from: '効能を、どう伝えるか。', to: '使われる場面を、どう見せるか。' },
-  'search-first-content': { from: '良いコンテンツを、どうつくるか。', to: '見つかる場所を、どうつくるか。' },
-  'from-interest-to-action': { from: '広告を、どう届けるか。', to: '使う人の姿を、どう見せるか。' },
-  'region-as-story': { from: '観光地を、どう紹介するか。', to: '選びたくなる理由を、どうつくるか。' },
+/* ⚠ 문안 비교용(미리보기 전용, 병합 금지). 세 벌 모두 각 사례 본문(課題・設計・本質)에 있는 사실만 쓴다 */
+const Q: Record<string, { from?: string; to: string }[]> = {
+  'without-words': [
+    { from: '医薬品は、広告で効能を語れない。', to: '恋愛番組の会話に、湿布を置いた。' },
+    { to: '恋愛番組の会話に、湿布。' },
+    { to: '語れないものは、見せるしかない。' },
+  ],
+  'search-first-content': [
+    { from: '発信する場所と、探される場所がずれていた。', to: 'NAVERに、旅の答えを置いた。' },
+    { to: 'NAVERに、現地を歩いた体験記。' },
+    { to: '見つけられる場所に、読みたくなる答えを。' },
+  ],
+  'from-interest-to-action': [
+    { from: '知っていても、使う理由がなかった。', to: '使った人の投稿を、次の人の入口にした。' },
+    { to: '旅先からの投稿までが、ひとつの企画。' },
+    { to: '広告は、入口にすぎない。' },
+  ],
+  'region-as-story': [
+    { from: '観光資源は多い。一つの旅には見えていなかった。', to: '点在する名所を、「美容旅行」に束ねた。' },
+    { to: '点在する名所に、「美容旅行」という名前。' },
+    { to: '足りないのは、選びたくなる理由だ。' },
+  ],
 };
 ---
-<section class="sec hw" id="works">
+<section class="sec hw" id="works" data-c="1">
   <div class="wrap">
     <p class="seclabel">{d.works.eyebrow}</p>
     <h2 class="h-lg hw__head"><T text={d.works.head} lang={lang} /></h2>
@@ -27,10 +44,12 @@ const Q: Record<string, { from: string; to: string }> = {
       {cases.map((c) => (
         <a class="hq" href={localePath(lang, `/works/${c.slug}`)}>
           <span class="hq__meta"><span>{c.category}</span><span>{c.route}</span></span>
-          <span class="hq__q">
-            <span class="hq__from"><T text={Q[c.slug].from} lang={lang} /></span>
-            <span class="hq__to"><T text={Q[c.slug].to} lang={lang} /></span>
-          </span>
+          {Q[c.slug].map((q, i) => (
+            <span class={`hq__q hq__q--${i + 1}`}>
+              {q.from && <span class="hq__from"><T text={q.from} lang={lang} /></span>}
+              <span class="hq__to"><T text={q.to} lang={lang} /></span>
+            </span>
+          ))}
           <Arrow variant="chev" cls="hq__arw" />
         </a>
       ))}
@@ -39,6 +58,23 @@ const Q: Record<string, { from: string; to: string }> = {
     <p class="hw__foot"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
   </div>
 </section>
+
+<div class="hwsw" role="group" aria-label="문안 비교" lang="ko">
+  <button data-to="1" aria-pressed="true">1 문제와 한 수</button>
+  <button data-to="2" aria-pressed="false">2 한 수만</button>
+  <button data-to="3" aria-pressed="false">3 본질 한 줄</button>
+</div>
+
+<script>
+  {
+    const sec = document.querySelector<HTMLElement>('.hw')!;
+    const btns = document.querySelectorAll<HTMLButtonElement>('.hwsw button');
+    const show = (v: string) => { sec.dataset.c = v; btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.to === v))); };
+    btns.forEach((b) => b.addEventListener('click', () => { show(b.dataset.to!); sec.scrollIntoView({ block: 'start' }); }));
+    const v = new URLSearchParams(location.search).get('c');
+    if (v && '123'.includes(v)) show(v);
+  }
+</script>
 
 <script>
   /* 앞 질문이 물러나고 다시 세운 질문이 넘어온다. 화면에 들어온 줄만, 한 번. */
@@ -62,7 +98,7 @@ const Q: Record<string, { from: string; to: string }> = {
   .hw__v--q { border-top: 1px solid var(--ink); }
   .hq { display: grid; grid-template-columns: minmax(0, 1fr) 1rem; gap: .9rem 1.5rem; align-items: center; padding-block: clamp(1.5rem, 3.6vh, 2.1rem); border-bottom: 1px solid var(--rule); }
   .hq__meta { display: flex; gap: .2rem 1.25rem; font-size: var(--step-note); line-height: 1.8; color: var(--ink-55); }
-  .hq__q { grid-column: 1; display: block; perspective: 60rem; }
+  .hq__q { grid-column: 1; perspective: 60rem; }
   .hq :global(.hq__arw) { grid-column: 2; width: 1rem; height: 1rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
   .hq:hover :global(.hq__arw) { transform: translateX(4px); }
   .hq__from { display: block; font-size: var(--hm-b); font-weight: 300; line-height: 1.7; color: var(--ink-55); transform-origin: left top; }
@@ -79,4 +115,9 @@ const Q: Record<string, { from: string; to: string }> = {
   .is-ready .is-turned .hq__to { opacity: 1; transform: none; }
 
   .hw__foot { margin-top: var(--head-gap); }
+  .hq__q { display: none; }
+  .hw[data-c='1'] .hq__q--1, .hw[data-c='2'] .hq__q--2, .hw[data-c='3'] .hq__q--3 { display: block; }
+  .hwsw { position: fixed; z-index: 90; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; background: var(--ink); padding: .25rem; white-space: nowrap; }
+  .hwsw button { padding: .65rem .9rem; font-size: .875rem; color: #fff; background: none; border: 0; cursor: pointer; }
+  .hwsw button[aria-pressed='true'] { background: #fff; color: var(--ink); }
 </style>
