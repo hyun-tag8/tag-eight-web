@@ -20,10 +20,10 @@ draft: false
 .prose p,.prose li,.prose td{line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
 .case-head__title{text-wrap:balance}
 .nb{white-space:nowrap}
-.prose .k05-hero{margin:0 0 2rem}
+.prose .k05-hero{position:relative;margin:0 0 2rem}
 .prose .k05-hero img{display:block;width:100%;height:auto;border:0;aspect-ratio:3/2;object-fit:cover;object-position:50% 75%}
 @media(min-width:700px){.prose .k05-hero img{aspect-ratio:2/1}}
-.prose .k05-hero figcaption{margin-top:.5rem;text-align:right}
+.prose .k05-hero figcaption{position:absolute;right:.6rem;bottom:.6rem;margin:0;padding:.2rem .5rem;font-size:.68rem;line-height:1.4;color:#fff;background:rgba(11,11,10,.55)}
 .k05-lead{font-size:1.08em;line-height:2;color:var(--ink)}
 .prose strong.k05-num{color:#F37021;font-weight:500}
 .prose .k05-tbl{width:100%;margin:2rem 0 .8rem;border-collapse:collapse;font-size:.88rem;line-height:1.6}
