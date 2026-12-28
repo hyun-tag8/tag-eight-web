@@ -3,7 +3,7 @@ lang: ja
 category: korea
 postId: korea-ai-vacancy-alert
 title: 「空きが出たら教えて」をAIに頼むとき。
-excerpt: 旅行の相談をしたAIから「空きが出ました」と連絡が届く。もうホテルを押さえたつもりで、次の予定を決めてもよいのでしょうか。
+excerpt: 旅行の相談をしていたAIから「空きが出ました」と連絡が届く。もうホテルを押さえたつもりで、次の予定を決めてもよいのでしょうか。
 date: 2026-12-28
 tags:
   - AIと予約
@@ -15,7 +15,9 @@ draft: false
 <style>
 /* ── KR01 전용(k28-) 모티프 = 스마트폰 알림. 첫 알림(한 줄) → 도식 → 고친 알림(세 줄)으로 이어진다.
    색: INK / 흰색, #B5502E 는 TAG EIGHT 의 견해에만 */
-.prose p,.prose li{line-break:strict;overflow-wrap:anywhere}
+.prose p,.prose li{line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+.case-head__title{text-wrap:wrap}
+.nb{white-space:nowrap}
 .k28-lead{font-size:1.08em;line-height:2;color:var(--ink)}
 .prose .k28-lock{margin:0 0 2rem;padding:clamp(3rem,11vw,5.5rem) clamp(1rem,6vw,4rem);background:var(--ink)}
 .k28-note{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.2rem .9rem;align-items:center;max-width:31rem;margin:0 auto;padding:1rem 1.1rem;border-radius:1.1rem;background:#fff;color:var(--ink)}
@@ -49,8 +51,8 @@ draft: false
 .prose .k28-msg figcaption{margin:0 auto 1rem;max-width:31rem;text-align:left;color:rgba(255,255,255,.78)}
 .k28-msg .k28-note{align-items:start}
 .k28-msg [lang=ko]{font-family:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;word-break:keep-all}
-.k28-msg [lang=ko] span{display:block;font-size:1rem;line-height:1.7}
-.k28-msg [lang=ko] span:first-child{font-size:1.2rem;font-weight:500;line-height:1.5}
+.k28-msg [lang=ko]>span{display:block;font-size:1rem;line-height:1.7}
+.k28-msg [lang=ko]>span:first-child{font-size:1.2rem;font-weight:500;line-height:1.5}
 .prose .k28-msg .ja{max-width:31rem;margin:1.1rem auto 0;font-size:.86rem;line-height:1.9;color:rgba(255,255,255,.86)}
 .prose .k28-take{margin:clamp(3rem,8vh,4.5rem) 0 0;padding-top:1.4rem;border-top:3px solid #B5502E;color:var(--ink)}
 .k28-take>*+*{margin-top:1.3rem}
@@ -69,20 +71,20 @@ draft: false
 
 <div class="k28-lock" aria-hidden="true"><div class="k28-note"><span class="k28-ico">AI</span><b>空きが出ました</b></div></div>
 
-<p class="k28-lead">旅行の相談をしたAIから「空きが出ました」と連絡が届く。もうホテルを押さえたつもりで、次の予定を決めてもよいのでしょうか。</p>
+<p class="k28-lead">旅行の相談をしていたAIから<span class="nb">「空きが出ました」と</span>連絡が届く。もうホテルを押さえたつもりで、次の予定を決めてもよいのでしょうか。</p>
 
 ## ソウルの展示と、名古屋への旅
 
 <div class="k28-two">
-<div><p class="pl" aria-hidden="true">Seoul</p><p>韓国のある編集者が、AIエージェント「Pickle」を試した体験を記しています。ソウルで予約が埋まった展示に行きたいと頼むと、AIが1時間ごとに空きを確認。キャンセルが出ると<strong>予約を済ませ、カレンダーに予定まで入れました。</strong></p></div>
-<div><p class="pl" aria-hidden="true">Nagoya</p><p>一方、名古屋への旅行で旅館に向かうバスを予約したとき、AIは日本語の画面を読み解き、何をどこに入力するかを説明しました。<strong>手続きを終えたのは旅行者本人です。</strong></p></div>
+<div><p class="pl" aria-hidden="true">Seoul</p><p>韓国のある編集者が、AIエージェント「Pickle」を試した体験を記しています。予約が埋まっていたソウルの展示に行きたいと頼むと、AIは1時間ごとに空きを確認しました。キャンセルが出ると<strong>予約を済ませ、カレンダーに予定まで入れました。</strong></p></div>
+<div><p class="pl" aria-hidden="true">Nagoya</p><p>一方、名古屋旅行で旅館へ向かうバスを<span class="nb">予約する際、</span>AIは日本語の画面を読み解き、どの欄に<span class="nb">何を入力するかを</span>説明しました。<strong>手続きを終えたのは旅行者本人です。</strong></p></div>
 </div>
 
-AIごとに、本人の操作が必要な場面も異なります。韓国のNAVERが発表した「Bird」は、予約の確定や決済に必ず本人の最終承認を求める設計です。
+本人の操作が必要になる場面は、AIによっても異なります。<span class="nb">韓国のNAVER</span>が発表した<span class="nb">「Bird」は、</span>予約の確定や決済の前に、本人の最終承認を求める設計です。
 
 ## 何が「完了」したのかを伝える
 
-日本の宿や店でも、知らせを受け取ったあとに必要な行動は分かれます。星野リゾートの空室通知は、同じ条件で登録した人に一斉に届き、予約は先着順です。ビックカメラでは取り置きの申込後に店舗が在庫を確認します。商品を確保できない場合もあります。
+日本の宿や店でも、通知を受け取ったあとに必要な行動はそれぞれ違います。星野リゾートの空室通知は、同じ条件で登録した全員に届き、予約は先着順です。ビックカメラでは取り置きを申し込んだあとに、店舗が在庫を確認します。商品を確保できない場合もあります。
 
 <figure class="k28-flow">
 <figcaption>公式案内から読み解く、次の一手</figcaption>
@@ -91,12 +93,12 @@ AIごとに、本人の操作が必要な場面も異なります。韓国のNAV
 <div class="k28-lane"><p class="nm">店舗</p><ol><li>取り置きの申込受付</li><li>確保の可否をメールで確認</li><li>確保後に来店・支払い・受け取り</li></ol></div>
 </figure>
 
-通知の一文だけが同行者に転送されたときも、次に何をすればよいか伝わるでしょうか。ホテルなら、例えばこう書けます。
+通知の一文だけが同行者に転送されても、<span class="nb">次に何をすればよいか</span>が伝わるでしょうか。ホテルなら、例えばこう書けます。
 
 <figure class="k28-msg">
 <figcaption>韓国語の通知文案</figcaption>
-<div class="k28-note"><span class="k28-ico" aria-hidden="true">宿</span><div lang="ko"><span>빈방이 생겼습니다.</span> <span>아직 예약이 확정되지 않았습니다.</span> <span>아래 링크에서 선착순으로 예약해 주세요.</span></div></div>
-<p class="ja">空室が出ました。まだ予約は確定していません。下のリンクから先着順でご予約ください。</p>
+<div class="k28-note"><span class="k28-ico" aria-hidden="true">宿</span><div lang="ko"><span>빈방이 생겼습니다.</span> <span>아직 예약이 <span class="nb">확정되지 않았습니다.</span></span> <span>아래 링크에서 선착순으로 <span class="nb">예약해 주세요.</span></span></div></div>
+<p class="ja">空室が出ました。まだ予約は確定していません。ご予約は先着順です。下のリンクから<span class="nb">お手続きください。</span></p>
 </figure>
 
 <div class="k28-take">
@@ -105,16 +107,16 @@ AIごとに、本人の操作が必要な場面も異なります。韓国のNAV
 
 ## 見つけてもらう言葉の次は、迷わせない言葉。
 
-AI対応というと、検索結果やAIの回答に自社を載せる話になりがちです。私たちは、その先で届く一文にも、同じだけ手をかけるべきだと考えます。
+AI対応というと、検索結果やAIの回答に自社の情報を載せる話になりがちです。私たちは、その先で届く一文にも、同じだけ手をかける<span class="nb">価値があると</span>考えます。
 
-ソウルではAIが予約を済ませ、名古屋では本人が手続きを終えました。お客様がAIにどこまで任せるかを、宿や店は選べません。選べるのは、自社が送る言葉です。だから通知には、次の三つをこの順番で入れます。
+ソウルではAIが予約を済ませ、名古屋では本人が手続きを終えました。お客様がAIにどこまで任せるかを、宿や店は決められません。決められるのは、自社が送る言葉です。ですから通知には、次の三つをこの順番で入れます。
 
 <ol><li>何が起きたか</li><li>何がまだ決まっていないか</li><li>次に誰が何をするか</li></ol>
 
-先ほどの韓国語文案も、この順番です。韓国語に訳す前に、まず日本語の通知を並べ替える。韓国のお客様に向けた改善は、そこから始められます。
+先ほどの韓国語文案も、この順番で書いています。韓国のお客様に向けた改善は、翻訳の前に、日本語の通知を<span class="nb">並べ替えるところから</span>始められます。
 
-<p class="b">自社の通知を、件名と冒頭の一文だけにして読んでみてください。「今、何を確保できたか」「次に誰が動くか」。この二つに答えられるでしょうか。</p>
+<p class="b">自社の通知を、件名と冒頭の一文だけにして<span class="nb">読んでみてください。</span>それだけで、<span class="nb">「今、何が確保できているか」</span><span class="nb">「次に誰が動くか」に</span>答えられるでしょうか。</p>
 
 </div>
 
-<div class="k28-ref"><p class="n">※ 韓国の利用例は一人の体験です。日本の2社は案内方法の参考例で、両社とAIの連携や予約の実行は検証していません。文案はTAG EIGHTの作例です。</p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://heypop.kr/n/146550/" target="_blank" rel="noopener">HEYPOP｜Pickleの利用記 2026.11.18</a></li><li><a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035002" target="_blank" rel="noopener">NAVER｜Birdの設計 2026.12.16</a></li><li><a href="https://hoshinoresorts.com/ja/sp/faq/bookingFAQs/onlinereservations/" target="_blank" rel="noopener">星野リゾート｜公式サイト予約</a></li><li><a href="https://www.biccamera.com/bc/c/info/order/shop.jsp" target="_blank" rel="noopener">ビックカメラ｜ネット取り置き</a></li></ul></div>
+<div class="k28-ref"><p class="n">※ 韓国の利用例は一人の体験です。日本の2社は案内方法の参考例で、両社のサービスとAIの連携や、実際の予約は検証していません。文案は<span class="nb">TAG EIGHT</span>の作例です。</p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://heypop.kr/n/146550/" target="_blank" rel="noopener">HEYPOP｜Pickleの体験記 2026.11.18</a></li><li><a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10035002" target="_blank" rel="noopener">NAVER｜「Bird」の発表 2026.12.16</a></li><li><a href="https://hoshinoresorts.com/ja/sp/faq/bookingFAQs/onlinereservations/" target="_blank" rel="noopener">星野リゾート｜公式サイト予約</a></li><li><a href="https://www.biccamera.com/bc/c/info/order/shop.jsp" target="_blank" rel="noopener">ビックカメラ｜ネット取り置き</a></li></ul></div>

@@ -3,7 +3,7 @@ lang: ja
 category: taiwan
 postId: taiwan-spring-festival-luggage
 title: 朝6時25分、成田着。スーツケースはどこへ？
-excerpt: 春節の東京旅行。早朝に日本に着いて、午後3時まで部屋に入れない。
+excerpt: 春節の東京旅行。早朝に日本に着いても、午後3時まで部屋に入れない。
 date: 2026-12-28
 tags:
   - 春節とホテル
@@ -15,7 +15,10 @@ draft: false
 <style>
 /* ── TW01 전용(t28-) 모티프 = 시간. 06:25 와 15:00 사이의 빈 시간을 어둠→밝음으로 보여준다(눈금 있는 그래프가 아님).
    색: INK / 흰색, #B5502E 는 TAG EIGHT 의 견해에만 */
-.prose p,.prose li{line-break:strict;overflow-wrap:anywhere}
+.prose p,.prose li{line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
+.nb{white-space:nowrap}
+/* 좁은 화면에서 제목을 「…成田着。」 뒤에서 끊는다 */
+@media(max-width:600px){.case-head__title{max-width:12.5em}}
 .prose .t28-hero{position:relative;margin:0 0 2rem}
 .prose .t28-hero img{border:0;aspect-ratio:4/3;object-fit:cover;object-position:100% 60%}
 @media(min-width:700px){.prose .t28-hero img{aspect-ratio:16/8}}
@@ -57,13 +60,13 @@ draft: false
 
 <figure class="t28-hero"><img src="/img/insight/2026-12-28-taiwan-spring-festival-suitcase.webp" alt="朝の光が差す空港に置かれたスーツケース" width="1032" height="774" decoding="async" /><figcaption>イメージ</figcaption></figure>
 
-<p class="t28-lead">春節の東京旅行。早朝に日本に着いて、午後3時まで部屋に入れない。ホテルを選ぶ段階で知りたいのは、スーツケースを預けてから浅草を歩けるかどうかかもしれません。</p>
+<p class="t28-lead">春節の東京旅行。早朝に日本に着いても、午後3時まで部屋に入れない。ホテルを選ぶ段階で知りたいのは、「スーツケースを預けて<span class="nb">浅草を歩けるか」</span>かもしれません。</p>
 
 ## 航空便と宿の時間を重ねてみる
 
-台湾の行政機関のカレンダーでは、2027年の春節休暇は2月4日から10日までの7日間です。台湾の旅行サイトに掲載された、2月4日発、8日に成田を発って帰る東京旅行商品を見ると、桃園を午前2時20分に発ち、成田に午前6時25分に到着する予定です。
+台湾の行政機関が公表したカレンダーでは、2027年の春節休暇は2月4日から10日までの7日間です。台湾の旅行サイトには、2月4日に出発し、<span class="nb">8日に成田を発って帰る</span>東京旅行の商品が<wbr><span class="nb">載っています。</span>往路は桃園を午前2時20分に発ち、成田に<span class="nb">午前6時25分に着く予定です。</span>
 
-選べる宿の一つ、ホテルタビノス浅草の繁体字ページを開くと、チェックインは15時から。もう少し読み進めると、到着日の過ごし方を決める手がかりがあります。
+この商品で選べる宿の一つが、ホテルタビノス浅草です。繁体字ページでは、チェックインは15時からと案内されています。もう少し読み進めると、<span class="nb">到着日の過ごし方を</span>決める手がかりがあります。
 
 <figure class="t28-day">
 <figcaption>2月4日の旅程例・日本時間</figcaption>
@@ -76,9 +79,9 @@ draft: false
 
 ## 予約前に知りたい荷物の預け方
 
-同ホテルではチェックイン日とチェックアウト日に、セルフ式の荷物預かりを無料で利用できます。施錠には交通系ICカードを使い、持っていない場合はフロントに相談できます。
+同ホテルではチェックイン日とチェックアウト日に、セルフ式の荷物預かりを無料で利用できます。施錠には交通系ICカードを使い、<span class="nb">持っていない場合は</span>フロントに相談できます。
 
-このひと言まで分かれば、初めて日本に来る同行者にも「カードがなくても、まずフロントで聞こう」と伝えられます。繁体字の客室紹介に、こんな案内を添えてはいかがでしょう。
+ここまで分かれば、初めて日本に来る同行者にも「カードがなくても、<span class="nb">まずフロントで聞こう」と</span>伝えられます。繁体字の客室紹介に、こんな案内を添えてはいかがでしょう。
 
 <figure class="t28-card">
 <figcaption>プラン選択画面の文案例</figcaption>
@@ -91,16 +94,16 @@ draft: false
 
 ## 部屋に入れない時間まで、宿の魅力として見せる。
 
-この便で着く人の一日目は、15時ではなく6時25分に始まります。「チェックインは15時から」だけなら、それまでは待つ時間に見えます。隣に荷物の預け方があれば、浅草を歩く時間として考えられます。
+この便で着く人の一日目は、15時ではなく6時25分に始まります。「チェックインは15時から」としか書かれていなければ、それまでは待つ時間に見えます。隣に荷物の預け方も書かれていれば、浅草を歩く時間として考えられます。
 
-春節の発信に足したいのは、観光地の魅力をもう一つ、ではなく、到着日の時刻と条件だと私たちは考えます。新しい設備の話ではありません。すでにあるサービスを、客室を選ぶ画面まで前に出します。
+春節の発信に足したいのは、観光地の魅力ではなく、<span class="nb">到着日の時刻と条件だと</span>私たちは考えます。新しい設備の話ではありません。すでにあるサービスを、客室を選ぶ画面で先に伝えます。
 
-<ol><li>荷物を預けられる時刻</li><li>預け方と、困ったときの相談先</li><li>15時までに歩いて行ける場所</li></ol>
+<ol><li>荷物を預けられる時刻</li><li>預け方と、困ったときの相談先</li><li>15時までに歩いて回れる場所</li></ol>
 
-一つ目がすぐに書けないなら、それが春節までに館内で決めておきたいことです。
+一つ目をすぐに書けない場合は、そこが、春節までに館内で<span class="nb">決めておきたい点です。</span>
 
-<p class="b">自社の宿が載っている台湾の旅行商品を一つ開き、到着便の時刻を見てください。客室を選ぶ画面で、その日の最初の行き先まで決められますか。</p>
+<p class="b">自社の宿が載っている台湾の旅行商品を一つ開き、到着便の時刻を見てください。客室を選ぶ画面で、<span class="nb">その日の最初の</span>行き先まで<span class="nb">決められるでしょうか。</span></p>
 
 </div>
 
-<div class="t28-ref"><p class="n">※ 航空便は認可等により変更の可能性があり、空港送迎は含まれません。客室・航空便は申込後に確認が必要です。ロッカーの空きや早朝の利用を保証するものではありません。</p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://www.dgpa.gov.tw/FileConversion?filename=dgpa%2Ffiles%2F202605%2Fb3f2c62b-8de9-4e29-b8ea-64069be0cc2b.pdf&amp;name=%E9%99%84%E8%A1%A81.pdf&amp;nfix=" target="_blank" rel="noopener">台湾行政院人事行政総処｜2027年の連休一覧</a></li><li><a href="https://ea.ezfly.com/prodwp/prod/WPKG000005606/TYOP05ZG20427A" target="_blank" rel="noopener">ezfly｜東京5日間・2月4日発</a></li><li><a href="https://hoteltavinos.com/tw/asakusa/service/" target="_blank" rel="noopener">HOTEL TAVINOS 浅草｜設備とサービス（繁体字）</a></li></ul></div>
+<div class="t28-ref"><p class="n">※ 航空便は認可等により変更の可能性があり、空港送迎は含まれません。客室・航空便は申込後に<span class="nb">確認が必要です。</span><span class="nb">ロッカーの空きや</span>早朝の利用を<span class="nb">保証するものではありません。</span></p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://www.dgpa.gov.tw/FileConversion?filename=dgpa%2Ffiles%2F202605%2Fb3f2c62b-8de9-4e29-b8ea-64069be0cc2b.pdf&amp;name=%E9%99%84%E8%A1%A81.pdf&amp;nfix=" target="_blank" rel="noopener">台湾行政院人事行政総処｜2027年の連休一覧</a></li><li><a href="https://ea.ezfly.com/prodwp/prod/WPKG000005606/TYOP05ZG20427A" target="_blank" rel="noopener">ezfly｜東京5日間・2月4日発</a></li><li><a href="https://hoteltavinos.com/tw/asakusa/service/" target="_blank" rel="noopener">HOTEL TAVINOS 浅草｜設備とサービス（繁体字）</a></li></ul></div>
