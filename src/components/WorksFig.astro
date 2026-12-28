@@ -1,0 +1,130 @@
+---
+/** 홈 WORKS — 사례마다 그림 하나. 대표 사례는 검색량을 실제 비율로, 나머지는 설계의 구조를 선으로 보여준다 */
+import T from './T.astro';
+import { localePath, type Lang } from '../data/i18n';
+import type { Case } from '../data/cases';
+interface Props { cases: Case[]; lang: Lang; stat: { label: string; unit: string; note: string } }
+const { cases, lang, stat } = Astro.props;
+const [lead, ...rest] = cases;
+const W = {
+  ja: { per: '1本=100件', q: '検索', a: '答え', steps: ['広告', '購入', '利用', '投稿'], spots: ['癒し', '美容', 'グルメ', 'パワースポット'], one: '一つの旅' },
+  ko: { per: '막대 1개=100건', q: '검색', a: '답', steps: ['광고', '구매', '이용', '게시'], spots: ['힐링', '뷰티', '미식', '파워스폿'], one: '하나의 여행' },
+  'zh-tw': { per: '1條=100次', q: '搜尋', a: '答案', steps: ['廣告', '購買', '使用', '投稿'], spots: ['療癒', '美容', '美食', '能量景點'], one: '一趟旅行' },
+}[lang];
+/* 막대 1개 = 100건. 마지막 막대는 남은 71건만큼만 높다 */
+const bars = (n: number) => Array.from({ length: Math.ceil(n / 100) }, (_, i) => Math.min(1, (n - i * 100) / 100));
+const rows = [{ v: '1,800', n: 1800 }, { v: '4,371', n: 4371 }];
+---
+<div class="wf">
+  <a class="wf__lead" href={localePath(lang, `/works/${lead.slug}`)}>
+    <div class="wf__head">
+      <p class="wf__meta"><span>{lead.category}</span><span>{lead.route}</span></p>
+      <div>
+        <h3 class="wf__title"><T text={lead.title} lang={lang} /></h3>
+        <p class="wf__ap"><T text={lead.approach} lang={lang} /></p>
+      </div>
+    </div>
+    <div class="wf__chart">
+      {rows.map((r, k) => (
+        <div class:list={['wf__bar', { 'wf__bar--now': k === 1 }]}>
+          <p class="wf__v">{r.v}<small>{stat.unit}</small></p>
+          <div class="wf__ticks" aria-hidden="true">
+            {bars(r.n).map((h, i) => <i style={`--h:${h};--i:${i}`} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="wf__note"><b>{stat.label}</b><span>{W.per}</span><span><T text={stat.note} lang={lang} /></span></p>
+  </a>
+
+  <div class="wf__rest">
+    {rest.map((c) => (
+      <a class="wf__item" href={localePath(lang, `/works/${c.slug}`)}>
+        <svg class="wf__svg" viewBox="0 0 340 200" aria-hidden="true">
+          {c.slug === 'search-first-content' && (
+            <>
+              {[14, 42, 70, 98, 126, 154, 182].map((y) => <path class="ln" d={`M4 ${y} C110 ${y} 150 98 246 98`} />)}
+              <circle class="dot" cx="262" cy="98" r="16" />
+              <text x="4" y="198">{W.q}</text><text x="262" y="140" text-anchor="middle">{W.a}</text>
+            </>
+          )}
+          {c.slug === 'from-interest-to-action' && (
+            <>
+              <path class="ln ln--b" d="M20 160 C70 160 70 118 120 118 S170 76 220 76 S270 34 318 34" />
+              {[[20, 160], [120, 118], [220, 76], [318, 34]].map(([x, y], i) => (
+                <>
+                  <circle class={i === 3 ? 'dot' : 'ring'} cx={x} cy={y} r={i === 3 ? 16 : 9} />
+                  <text x={x} y={y + 38} text-anchor={i === 0 ? 'start' : i === 3 ? 'end' : 'middle'} dx={i === 0 ? -16 : i === 3 ? 18 : 0}>{W.steps[i]}</text>
+                </>
+              ))}
+            </>
+          )}
+          {c.slug === 'region-as-story' && (
+            <>
+              {[[88, 26], [60, 74], [60, 122], [112, 170]].map(([x, y], i) => (
+                <>
+                  <path class="ln" d={`M${x} ${y} L262 98`} />
+                  <circle class="ring" cx={x} cy={y} r="9" />
+                  <text x={x - 16} y={y + 5} text-anchor="end">{W.spots[i]}</text>
+                </>
+              ))}
+              <circle class="big" cx="262" cy="98" r="44" />
+              <text class="inv" x="262" y="103" text-anchor="middle">{W.one}</text>
+            </>
+          )}
+        </svg>
+        <p class="wf__meta"><span>{c.category}</span><span>{c.route}</span></p>
+        <h3 class="wf__t2"><T text={c.title} lang={lang} /></h3>
+        <p class="wf__ap"><T text={c.approach} lang={lang} /></p>
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .wf { margin-top: var(--head-gap); }
+  .wf__lead { display: block; padding-block: clamp(2rem, 5vh, 3rem); border-block: 1px solid var(--ink); }
+  .wf__head { display: grid; gap: .6rem; }
+  .wf__meta { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-size: .875rem; line-height: 1.7; color: var(--ink-55); }
+  .wf__title { font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.4; text-wrap: balance; }
+  .wf__ap { margin-top: .5rem; font-size: var(--step-0); line-height: 1.8; color: var(--ink-55); text-wrap: pretty; }
+  .wf__chart { margin-top: clamp(1.75rem, 4vh, 2.5rem); display: grid; gap: 1rem; }
+  .wf__bar { display: grid; gap: .5rem; }
+  .wf__v { font-family: var(--sans); font-weight: 300; font-size: 1.6rem; line-height: 1; letter-spacing: -.02em; color: var(--ink-55); white-space: nowrap; }
+  .wf__v small { margin-left: .25em; font-family: var(--cjk); font-size: .875rem; font-weight: 400; letter-spacing: 0; }
+  .wf__bar--now .wf__v { font-size: clamp(3.2rem, 5vw, 4.5rem); letter-spacing: -.045em; color: var(--ink); }
+  /* 두 줄의 칸 폭과 높이가 같아야 비율이 맞는다 — 44칸 고정 */
+  .wf__ticks { display: grid; grid-template-columns: repeat(44, 1fr); align-items: end; height: clamp(2.75rem, 4.4vw, 4rem); }
+  .wf__ticks i { display: block; width: 62%; height: calc(var(--h) * 100%); background: rgba(11, 11, 10, .3); transform-origin: bottom; }
+  .wf__bar--now .wf__ticks i { background: var(--ink); }
+  .wf__note { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; font-size: .8125rem; line-height: 1.65; color: var(--ink-55); }
+  .wf__note b { font-weight: 500; color: var(--ink); }
+  .wf__rest { display: grid; }
+  .wf__item { display: block; padding-block: 2rem; border-bottom: 1px solid var(--rule); }
+  .wf__t2 { margin-top: .4rem; font-weight: 400; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; text-wrap: balance; }
+  .wf__svg { display: block; width: 100%; max-width: 17rem; height: auto; margin-bottom: 1.5rem; overflow: visible; }
+  .wf__svg text { font-family: var(--cjk); font-size: 13px; fill: var(--ink-55); }
+  .wf__svg .inv { fill: #fff; font-weight: 500; }
+  .wf__svg .ln { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .wf__svg .ln--b { stroke-width: 2; }
+  .wf__svg .ring { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  .wf__svg .dot, .wf__svg .big { fill: var(--ink); }
+  .wf__svg .dot, .wf__svg .big { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+  @media (hover: hover) { .wf__item:hover .dot { transform: scale(1.5); } .wf__item:hover .big { transform: scale(1.12); } }
+  @media (min-width: 60rem) {
+    .wf__head { grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; align-items: baseline; }
+    .wf__meta { align-content: start; }
+    .wf__bar { grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; align-items: end; }
+    .wf__note { margin-left: 14.5rem; }
+    .wf__rest { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--rule); }
+    .wf__svg { max-width: 22rem; }
+    .wf__item { border-bottom: 0; padding-block: 2.5rem; }
+  }
+  /* 화면에 들어올 때 막대가 한 번 차오른다 */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .wf__ticks i { animation: wf-up linear both; animation-timeline: view(); animation-range: entry calc(20% + var(--i) * 1%) entry calc(70% + var(--i) * 1%); }
+    }
+  }
+  @keyframes wf-up { from { transform: scaleY(0); } }
+</style>
