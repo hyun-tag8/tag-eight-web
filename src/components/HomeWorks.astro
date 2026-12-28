@@ -36,10 +36,7 @@ const Q: Record<string, { from: string; to: string }> = {
       ))}
     </div>
 
-    <div class="hw__foot">
-      <a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
-      <p class="hw__proof">「語れない商品」の事例では、関連月間検索数が1,800件から4,371件に。<br /><small>2025年4〜11月の月平均と2026年1月の比較（自社実施報告）</small></p>
-    </div>
+    <p class="hw__foot"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
   </div>
 </section>
 
@@ -81,7 +78,5 @@ const Q: Record<string, { from: string; to: string }> = {
   .is-ready .is-turned .hq__from { transform: none; color: var(--ink-55); }
   .is-ready .is-turned .hq__to { opacity: 1; transform: none; }
 
-  .hw__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: var(--head-gap); }
-  .hw__proof { font-size: var(--hm-b); line-height: 1.8; }
-  .hw__proof small { font-size: var(--step-note); color: var(--ink-55); }
+  .hw__foot { margin-top: var(--head-gap); }
 </style>
