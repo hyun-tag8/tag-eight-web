@@ -40,7 +40,11 @@
      44ch 는 일본어 22자밖에 안 된다(덱 가독성 기준은 32~42자).
      CJK 본문은 em 기준의 --measure-cjk 를 쓴다. 1em ≈ 1글자. */
   --measure-cjk: 40em;
-  --section-y: clamp(4.5rem, 12vh, 9rem);
+  /* 섹션 위아래 여백. 같은 바탕의 섹션이 이어지면 두 배로 쌓이므로(72+72=144px)
+     한 화면의 16% 안팎에서 멈춘다. 12vh 때는 216px, 화면의 4분의 1이 비었다. (2026-12-28) */
+  --section-y: clamp(3.5rem, 8vh, 6rem);
+  /* 섹션 머리 → 본문(카드·목록) */
+  --head-gap: clamp(2rem, 5vh, 3rem);
 }
 
 *,
@@ -364,7 +368,7 @@ a { color: inherit; text-decoration: none; }
 /* INSIGHT 계열은 머리를 라벨 하나로 끝낸다.
    바로 아래에 검정 대형 카드나 목록이 서므로, 큰 덩어리가 연달아 두 개면 무겁다.
    위아래 여백도 절반으로 줄여 본문이 빨리 시작되게 한다 */
-.page-head--slim { padding-block: calc(var(--section-y) * .45); }
+.page-head--slim { padding-block: calc(var(--section-y) * .6); }
 /* 분류 페이지 — INSIGHT / 韓国インサイト 를 한 줄로 */
 .catnav__row { display: flex; align-items: baseline; gap: .6em; flex-wrap: wrap; }
 .catnav__sep { color: var(--ink-25); font-weight: 300; }
@@ -439,21 +443,21 @@ a { color: inherit; text-decoration: none; }
   margin-top: clamp(1.4rem, 3vh, 2rem); font-weight: 300; font-size: var(--step-0);
   line-height: 1.95; letter-spacing: 0.02em; color: var(--ink-55); max-width: 40em; margin-inline: auto;
 }
-/* .sec 기본 패딩이 위아래 108px 씩이라 선언이 연달아 오면 216px 이 쌓인다 */
+/* 선언이 연달아 오므로 .sec 기본 패딩보다 더 좁힌다 */
 .sec--creed { padding-block: clamp(2.5rem, 6vh, 4rem); border-top: 0; }
 /* 사진 밴드로 끝나는 VISION 은 아래를 더 줄인다 — 이미지가 여백 역할을 한다 */
 .sec--vision { padding-bottom: clamp(1.75rem, 4vh, 2.75rem); }
 
 /* ── 인물 3장 ── */
 /* ── WHY — 유일한 반전 화면. ABOUT 을 닫는다 ── */
-.why { background: var(--ink); color: #fff; padding-block: clamp(4.5rem, 13vh, 11rem); }
+.why { background: var(--ink); color: #fff; padding-block: clamp(4rem, 9vh, 7rem); }
 /* 이 섹션의 유일한 텍스트 제목이므로 일반 라벨(11.52px)보다 크게.
    다만 자간은 VISION/MISSION/VALUES 와 같은 .24em — .3em 은 글자가 흩어져 집중이 안 된다. */
 .why .label { color: rgba(255, 255, 255, .68); font-size: 1.05rem; letter-spacing: .24em; }
 .why__inner { text-align: center; max-width: 44rem; margin-inline: auto; }
 .whyglyph {
   display: flex; align-items: center; justify-content: center;
-  gap: clamp(1.25rem, 4vw, 2.75rem); margin-top: clamp(2.75rem, 6.5vh, 4.25rem); color: #fff;
+  gap: clamp(1.25rem, 4vw, 2.75rem); margin-top: clamp(2.25rem, 5vh, 3.25rem); color: #fff;
 }
 /* 기호는 글자가 아니라 마크라, 본문과 같은 수치면 작아 보인다. 제목의 약 2배 */
 .whyglyph__svg { height: clamp(2.6rem, 9vw, 5.6rem); width: auto; display: block; }
@@ -464,13 +468,13 @@ a { color: inherit; text-decoration: none; }
 }
 /* 크기는 본문과 같게, 밝기만 올려 검은 배경에서 또렷하게 */
 .why__lead {
-  margin-top: clamp(3rem, 7vh, 4.5rem); font-weight: 300; font-size: var(--step-0);
+  margin-top: clamp(2.25rem, 5vh, 3.25rem); font-weight: 300; font-size: var(--step-0);
   line-height: 2.25; color: rgba(255, 255, 255, .88);
 }
 .why__lead span { display: block; }
 .why__lead + .why__lead { margin-top: 1.9em; }
 /* 본문이 「名前に込めています。」로 닫힌 뒤 한 박자 쉬고 이름이 나오게 한다 */
-.why__cta { margin-top: clamp(3.75rem, 9vh, 5.5rem); }
+.why__cta { margin-top: clamp(2.5rem, 6vh, 3.75rem); }
 
 /* ============================================================
    works — 목록은 타이포만
@@ -932,7 +936,7 @@ a { color: inherit; text-decoration: none; }
 /* ⚠ 대형 카드는 페이지 머리(INSIGHT)에 붙어야 한다.
    머리(--slim)와 3행 섹션(.sec) 의 위아래 여백이 겹쳐 최대 11rem 이 벌어졌고,
    그 탓에 라벨과 카드가 따로 떠 보였다. 카드가 든 섹션의 상단 여백만 걷는다. */
-.sec--lead { padding-top: 0; border-top: 0; padding-bottom: clamp(3rem, 7vh, 4.5rem); }
+.sec--lead { padding-top: 0; border-top: 0; padding-bottom: clamp(2.25rem, 5vh, 3.25rem); }
 .sec--lead .ilead { margin-bottom: 0; }
 .sec--lead .leads__track { margin-bottom: 0; }
 .ilead:hover { transform: translateY(-4px); }
@@ -1563,7 +1567,7 @@ a { color: inherit; text-decoration: none; }
   display: grid; grid-template-columns: 1fr;
   gap: 1px; background: var(--rule);
   border-block: 1px solid var(--rule);
-  margin-top: clamp(2.5rem, 7vh, 4rem);
+  margin-top: var(--head-gap);
 }
 /* 2열 고정. 3열은 카드 폭이 좁아져 제목 22자가 접힌다.
    2열이 성립하려면 카드가 약 440px 이상이어야 하므로 62rem 부터 적용한다. */
@@ -1584,6 +1588,8 @@ a { color: inherit; text-decoration: none; }
   border-top: 1px solid var(--rule);
   transition: background .3s ease, color .3s ease;
 }
+/* 1열에서는 옆 카드와 높이를 맞출 일이 없다. 내용만큼만 차지한다 */
+@media (max-width: 47.99rem) { .wcard { min-height: 0; } }
 /* 2열일 때만 세로 괘선. 1열에서는 가로 괘선만 남는다 */
 @media (min-width: 48rem) { .wcard:nth-child(odd) { border-right: 1px solid var(--rule); } }
 /* 호버해도 배경은 흰색 그대로 — 검정 반전은 화면을 뒤집어 무겁다.
@@ -1661,7 +1667,7 @@ a { color: inherit; text-decoration: none; }
   display: grid; grid-template-columns: 1fr;
   gap: 1px; background: var(--on-dark-rule);
   border-block: 1px solid var(--on-dark-rule);
-  margin-top: clamp(2.5rem, 7vh, 4rem);
+  margin-top: var(--head-gap);
 }
 @media (min-width: 62rem) { .sectors { grid-template-columns: repeat(2, 1fr); } }
 
@@ -1671,6 +1677,7 @@ a { color: inherit; text-decoration: none; }
   display: flex; flex-direction: column; gap: .5rem;
   min-height: 13rem;
 }
+@media (max-width: 61.99rem) { .sector { min-height: 0; } }
 /* 검정 배경 위 숫자 — 기본 --ink-25 는 여기서 보이지 않는다 */
 .sector .num { color: rgba(255,255,255,.45); font-size: var(--step-1); }
 .sector__ja {
@@ -1863,7 +1870,7 @@ body {
 .vhero__band {
   background: var(--ink);
   color: #fff;
-  padding-block: clamp(3.75rem, 9.5vh, 6.5rem);
+  padding-block: var(--section-y);
 }
 
 /* 설명문 안의 회사명 — 여기만 흰색으로 띄운다 */
@@ -1881,7 +1888,7 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: clamp(2.25rem, 4vw, 3rem);
-  margin-top: clamp(2.5rem, 7vh, 4rem);
+  margin-top: var(--head-gap);
 }
 @media (min-width: 48rem) { .svc-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -1994,7 +2001,7 @@ body {
    ============================================================ */
 
 /* 하위 페이지에서는 이 블록이 전체의 25% 를 차지했다(홈 15%). 문이 본문보다 커진다. */
-.closing { padding-block: clamp(4rem, 9vh, 6rem); }
+.closing { padding-block: clamp(3.5rem, 7vh, 5rem); }
 
 .closing__problem {
   font-weight: 200;
@@ -2309,7 +2316,7 @@ body {
 }
 @media (max-width: 46rem) { .capband { aspect-ratio: 16 / 9; } }
 /* 위가 이미지이므로 도입부 상단 여백을 줄인다.
-   아래도 다음 섹션의 상단 패딩(108)과 겹쳐 216px 이 되므로 절반으로 줄인다. */
+   아래도 다음 섹션의 상단 패딩과 겹치므로 절반으로 줄인다. */
 .page-head--band { padding-top: clamp(2.75rem, 7vh, 4.5rem); padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
 .capband img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
