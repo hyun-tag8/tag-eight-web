@@ -1,56 +1,27 @@
 ---
 import Sentences from '../components/Sentences.astro';
-import Arrow from '../components/Arrow.astro';
 import T from '../components/T.astro';
 import AboutWhy from '../components/AboutWhy.astro';
-import NameGlyph from '../components/NameGlyph.astro';
-import { t, localePath, type Lang } from '../data/i18n';
+import CrowdField from '../components/CrowdField.astro';
+import { t, type Lang } from '../data/i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t[lang];
-const faces = ['kr', 'jp', 'tw'];
 const creeds = [d.philosophy.vision, d.philosophy.mission, d.philosophy.values];
-/* 세 도시 영상 띠 (홈 첫 화면과 같은 소재) */
-const cities = [
-  { key: 'seoul', label: 'SEOUL', tz: 'Asia/Seoul' },
-  { key: 'tokyo', label: 'TOKYO', tz: 'Asia/Tokyo' },
-  { key: 'taipei', label: 'TAIPEI', tz: 'Asia/Taipei' },
-];
 /* 긴 제목은 읽점에서 줄을 나눈다 */
 const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 ---
-{/* ABOUT = 사상. 선언문(큰 문장이 차례로, 읽고 있는 문장만 진하게) + 이름의 유래(# × ∞ 가 굵은 획으로 그어진다).
-    2026-12-29 대표: "다의 선언문을 기준으로 가의 움직이는 회사 유래를 추가, 굵은 폰트를 그리는 느낌으로".
-    ⚠ 비교용: 유래를 맨 위에 둘지(t) 맨 아래 검정 화면에 둘지(e) 를 아래 버튼으로 바꿔 본다. */}
-<div class="abx" data-ab="t" data-ph="v">
+{/* ABOUT = 사상. 맨 위 비주얼 → 선언문(큰 문장이 차례로, 읽고 있는 문장만 진하게, 작은 글은 왼쪽에서 오른쪽으로 나타난다)
+    → 이름의 유래(검정 화면, # × ∞ 가 굵은 획으로 그어진다).
+    2026-12-29 대표: 유래는 맨 아래, 세 도시 영상은 홈과 겹쳐 제외, 비전·미션을 상징하는 비주얼 검토,
+    서브 텍스트는 왼쪽에서 오른쪽으로 생성되게.
+    ⚠ 비교용: 맨 위 비주얼을 아래 버튼으로 바꿔 본다 (d 두 무리 / k 문장 / c 지금 그림). */}
+<div class="abx" data-top="d">
 
-  {/* t: 첫 화면 — 이름의 유래 */}
-  <section class="sec sec--flush an abx__t">
-    <div class="wrap">
-      <p class="seclabel">ABOUT</p>
-      <div class="an__glyph"><NameGlyph /></div>
-      <div class="an__why">
-        {d.why.lines.map((block) => (
-          <p>{block.map((l) => <span><Sentences text={l} lang={lang} /></span>)}</p>
-        ))}
-      </div>
-    </div>
-  </section>
-
+  <div class="abx__d"><CrowdField /></div>
   {/* 군상 밴드. 파일명 버전(-v133) 규칙은 그대로 — 이미지를 바꾸면 숫자를 올린다 */}
-  {/* 사진 비교: v = 세 도시 영상 띠 / c = 지금의 군상 그림 */}
-  <div class="cband abx__pv">
-    {cities.map((c) => (
-      <figure class="cband__p tone" data-tz={c.tz}>
-        <video muted loop playsinline preload="none" poster={`/video/${c.key}-poster.webp`}>
-          <source src={`/video/${c.key}.mp4`} type="video/mp4" />
-        </video>
-        <figcaption><span>{c.label}</span><span data-clock>--:--</span></figcaption>
-      </figure>
-    ))}
-  </div>
-  <figure class="capband capband--top abx__pc">
+  <figure class="capband capband--top abx__c">
     <img src="/img/vision-band-v133.webp"
          srcset="/img/vision-band-sm-v133.webp 1100w, /img/vision-band-v133.webp 2200w"
          sizes="100vw" width="2200" height="931" alt="" decoding="async" />
@@ -58,7 +29,7 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 
   <section class="sec sec--flush">
     <div class="wrap">
-      <p class="seclabel abx__e">ABOUT</p>
+      <p class="seclabel">ABOUT</p>
       <div class="mfs">
         {creeds.map((c, i) => (
           <div class="mf">
@@ -71,22 +42,16 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
           </div>
         ))}
       </div>
-      <p class="ab__cta abx__t"><a class="btn" href={localePath(lang, '/company')}><span>{d.nav.company}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
     </div>
   </section>
 
-  {/* e: 마지막 검정 화면 — 이름의 유래 */}
-  <div class="abx__e"><AboutWhy lang={lang} /></div>
+  <AboutWhy lang={lang} />
 
-  <div class="absw absw--ph" role="group" aria-label="사진 비교" lang="ko">
-    <span>사진</span>
-    <button data-k="ph" data-to="v" aria-pressed="true">세 도시 영상</button>
-    <button data-k="ph" data-to="c" aria-pressed="false">지금 그림</button>
-  </div>
-  <div class="absw" role="group" aria-label="유래 위치 비교" lang="ko">
-    <span>이름 유래</span>
-    <button data-k="ab" data-to="t" aria-pressed="true">맨 위에</button>
-    <button data-k="ab" data-to="e" aria-pressed="false">맨 아래에</button>
+  <div class="absw" role="group" aria-label="맨 위 비주얼 비교" lang="ko">
+    <span>맨 위</span>
+    <button data-to="d" aria-pressed="true">가 두 무리</button>
+    <button data-to="k" aria-pressed="false">나 문장</button>
+    <button data-to="c" aria-pressed="false">지금 그림</button>
   </div>
 </div>
 
@@ -94,63 +59,55 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
   {
     const box = document.querySelector<HTMLElement>('.abx')!;
     const btns = box.querySelectorAll<HTMLButtonElement>('.absw button');
-    /* 화면 가운데에 온 문장만 진하게 */
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      box.classList.add('is-focus');
-      const fio = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-on', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
-      box.querySelectorAll('.mf').forEach((m) => fio.observe(m));
-    }
-    /* 세 도시 영상: 화면에 들어왔을 때만 재생, 현지 시각 */
-    const panels = [...box.querySelectorAll<HTMLElement>('.cband__p')];
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const vio = new IntersectionObserver((es) => es.forEach((e) => {
-      const v = e.target.querySelector('video')!;
-      if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause();
-    }), { threshold: 0.15 });
-    panels.forEach((p) => vio.observe(p));
-    const tick = () => panels.forEach((p) => {
-      p.querySelector('[data-clock]')!.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: p.dataset.tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
-    });
-    tick(); setInterval(tick, 15000);
 
     /* 비교 버튼 */
-    const q = new URLSearchParams(location.search);
-    const cur: Record<string, string> = { ab: q.get('ab') === 'e' ? 'e' : 't', ph: q.get('ph') === 'c' ? 'c' : 'v' };
-    const paint = () => { box.dataset.ab = cur.ab; box.dataset.ph = cur.ph; btns.forEach((b) => b.setAttribute('aria-pressed', String(cur[b.dataset.k!] === b.dataset.to))); };
-    btns.forEach((b) => b.addEventListener('click', () => {
-      cur[b.dataset.k!] = b.dataset.to!;
-      if (b.dataset.k === 'ab') location.search = `?ab=${cur.ab}&ph=${cur.ph}`; else { paint(); history.replaceState(null, '', `?ab=${cur.ab}&ph=${cur.ph}`); }
-    }));
-    paint();
+    const top = new URLSearchParams(location.search).get('top');
+    box.dataset.top = top === 'k' || top === 'c' ? top : 'd';
+    btns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.to === box.dataset.top));
+      b.addEventListener('click', () => { location.search = `?top=${b.dataset.to}`; });
+    });
+
+    if (!reduce) {
+      /* 화면 가운데에 온 문장만 진하게. 처음 읽히는 순간 작은 글이 왼쪽에서 오른쪽으로 나타난다 */
+      box.classList.add('is-focus');
+      const mfs = [...box.querySelectorAll<HTMLElement>('.mf')];
+      const fio = new IntersectionObserver((es) => es.forEach((e) => {
+        e.target.classList.toggle('is-on', e.isIntersecting);
+        if (e.isIntersecting) e.target.classList.add('is-in');
+      }), { rootMargin: '-38% 0px -38% 0px' });
+      mfs.forEach((m) => fio.observe(m));
+
+      /* 나: 흩어진 글자가 박동마다 가까워져 문장이 된다 */
+      if (box.dataset.top === 'k') {
+        const h1 = box.querySelector<HTMLElement>('h1.mf__head')!;
+        h1.setAttribute('aria-label', h1.textContent!.trim());
+        h1.querySelectorAll<HTMLElement>(':scope > span').forEach((line) => {
+          const chars = [...line.textContent!.trim()];
+          line.setAttribute('aria-hidden', 'true');
+          line.innerHTML = chars.map((c, i) => `<i style="--i:${i}">${c}</i>`).join('');
+        });
+        const steps = [1, 0.66, 0.4, 0.2, 0.07, 0];
+        h1.style.setProperty('--sp', '1');
+        h1.classList.add('is-kin');
+        steps.slice(1).forEach((v, i) => setTimeout(() => {
+          h1.style.setProperty('--sp', String(v));
+          if (v === 0) h1.classList.add('is-set');
+        }, 700 + i * 1150));
+      }
+    }
   }
 </script>
 
 <style>
-  .abx[data-ab='t'] .abx__e, .abx[data-ab='e'] .abx__t { display: none; }
-  .abx[data-ph='v'] .abx__pc, .abx[data-ph='c'] .abx__pv { display: none; }
-
-  /* 세 도시 영상 띠 */
-  .cband { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--ink); }
-  .cband__p { position: relative; margin: 0; overflow: hidden; }
-  .cband__p video { display: block; width: 100%; height: clamp(11rem, 42vw, 38rem); max-height: 68vh; object-fit: cover; }
-  .cband__p figcaption { position: absolute; left: clamp(.6rem, 1.6vw, 1.5rem); right: clamp(.6rem, 1.6vw, 1.5rem); bottom: clamp(.5rem, 1.4vw, 1.2rem); display: flex; justify-content: space-between; gap: .5rem; font-family: var(--sans); font-size: var(--step-note); letter-spacing: .12em; color: #fff; text-shadow: 0 0 12px rgba(0, 0, 0, .55); }
-  .abx[data-ab='t'] .cband { margin-top: var(--section-y); }
-  @media (max-width: 40rem) { .cband__p figcaption { flex-direction: column; gap: 0; font-size: .6875rem; } }
-  .ab__cta { margin-top: var(--head-gap); }
-
-  /* 이름의 유래 (첫 화면) */
-  .an__glyph { margin-top: var(--head-gap); }
-  .an__why { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); margin-top: var(--head-gap); }
-  .an__why p { font-size: var(--hm-t); font-weight: 300; line-height: 1.8; }
-  .an__why span { display: block; }
-  @media (min-width: 62rem) { .an__why { grid-template-columns: auto auto; justify-content: start; } }
-  .abx[data-ab='t'] .capband--top { margin-top: var(--section-y); }
+  .abx { overflow-x: clip; }
+  .abx[data-top='d'] .abx__c, .abx[data-top='k'] .abx__c, .abx[data-top='k'] .abx__d, .abx[data-top='c'] .abx__d { display: none; }
 
   /* 선언문 */
-  .abx[data-ab='e'] .mfs { margin-top: var(--head-gap); }
+  .mfs { margin-top: var(--head-gap); }
   .mf { padding-block: clamp(2.5rem, 9vh, 6rem); border-top: 1px solid var(--rule); transition: opacity .5s ease; }
-  .abx[data-ab='e'] .mf:first-child { border-top-color: var(--ink); }
-  .abx[data-ab='t'] .mf:first-child { border-top: 0; padding-top: 0; }
+  .mf:first-child { border-top-color: var(--ink); }
   .mf__head { margin: 1.1rem 0 0; font-size: clamp(1.6rem, 6.4vw, 5.8rem); font-weight: 200; line-height: 1.28; }
   .mf__head span { display: block; }
   .mf__en { margin-top: 1.2rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
@@ -158,10 +115,30 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
   .is-focus .mf { opacity: .2; }
   .is-focus .mf.is-on { opacity: 1; }
 
-  .absw { position: fixed; z-index: 90; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; background: var(--ink); padding: .25rem; white-space: nowrap; }
+  /* 작은 글: 왼쪽에서 오른쪽으로 나타난다 (끝이 부드럽게 번지며 써지는 느낌) */
+  .is-focus .mf__en, .is-focus .mf__body :global(.sent) {
+    -webkit-mask: linear-gradient(90deg, #000 72%, transparent) no-repeat 0 0 / 0% 100%;
+    mask: linear-gradient(90deg, #000 72%, transparent) no-repeat 0 0 / 0% 100%;
+    transition: -webkit-mask-size 1.25s cubic-bezier(.3, .6, .2, 1), mask-size 1.25s cubic-bezier(.3, .6, .2, 1);
+  }
+  .is-focus .mf.is-in .mf__en, .is-focus .mf.is-in .mf__body :global(.sent) { -webkit-mask-size: 142% 100%; mask-size: 142% 100%; }
+  .is-focus .mf__en { transition-delay: .25s; }
+  .is-focus .mf__body :global(.sent:nth-child(1)) { transition-delay: .6s; }
+  .is-focus .mf__body :global(.sent:nth-child(2)) { transition-delay: 1s; }
+  .is-focus .mf__body :global(.sent:nth-child(3)) { transition-delay: 1.4s; }
+
+  /* 나: 문장이 가까워진다 */
+  .mf__head.is-kin :global(i) {
+    display: inline-block; font-style: normal;
+    transform: translateX(calc(var(--i) * var(--sp) * .5em));
+    opacity: calc(1 - var(--sp) * .65);
+    transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity 1s ease;
+  }
+  .mf__head.is-kin span { white-space: nowrap; }
+  @media (max-width: 40rem) { .mf__head.is-kin :global(i) { transform: translateX(calc(var(--i) * var(--sp) * .34em)); } }
+
+  .absw { position: fixed; z-index: 90; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; align-items: center; background: var(--ink); padding: .25rem; white-space: nowrap; }
   .absw button { padding: .65rem .9rem; font-size: .875rem; color: #fff; background: none; border: 0; cursor: pointer; }
   .absw button[aria-pressed='true'] { background: #fff; color: var(--ink); }
-  .absw { align-items: center; }
   .absw span { padding: 0 .7rem; font-size: .75rem; color: rgba(255, 255, 255, .6); }
-  .absw--ph { bottom: 4.1rem; }
 </style>
