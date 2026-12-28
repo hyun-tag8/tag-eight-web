@@ -252,7 +252,7 @@ a { color: inherit; text-decoration: none; }
 
   /* 호버 시 확대. inline 인 채로는 transform 이 먹지 않아 inline-block 으로 둔다.
      font-size 를 키우면 옆 항목이 밀리므로 반드시 transform 이어야 한다.
-     .wcard__cat 과 같은 문법(작은 대문자 라벨의 확대)을 따른다. */
+     작은 라벨 공통 문법(작은 대문자 라벨의 확대)을 따른다. */
   display: inline-block;
   transform-origin: center bottom;
   transition: color .2s, border-color .2s, transform .28s cubic-bezier(.22, 1, .36, 1);
@@ -1560,103 +1560,6 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--sans); font-size: var(--step--1);
   letter-spacing: .18em; color: var(--ink-55);
 }
-
-/* ============================================================
-   works grid — 本質까지 보여준다. 제목만으로는 클릭할 이유가 없다
-   ============================================================ */
-
-.wgrid {
-  display: grid; grid-template-columns: 1fr;
-  gap: 1px; background: var(--rule);
-  border-block: 1px solid var(--rule);
-  margin-top: var(--head-gap);
-}
-/* 2열 고정. 3열은 카드 폭이 좁아져 제목 22자가 접힌다.
-   2열이 성립하려면 카드가 약 440px 이상이어야 하므로 62rem 부터 적용한다. */
-@media (min-width: 62rem) { .wgrid { grid-template-columns: repeat(2, 1fr); } }
-
-/* ============================================================
-   홈 WORKS — 2×2 카드. 사진 없이 문자만으로 세운다.
-   ============================================================ */
-.wgrid { display: grid; grid-template-columns: 1fr; }
-@media (min-width: 48rem) { .wgrid { grid-template-columns: 1fr 1fr; } }
-
-.wcard {
-  position: relative; overflow: hidden;
-  background: var(--white);
-  padding: clamp(1.9rem, 3.4vw, 2.75rem) clamp(1.6rem, 3vw, 2.25rem);
-  display: flex; flex-direction: column;
-  min-height: 15rem;
-  border-top: 1px solid var(--rule);
-  transition: background .3s ease, color .3s ease;
-}
-/* 2열일 때만 세로 괘선. 1열에서는 가로 괘선만 남는다 */
-@media (min-width: 48rem) { .wcard:nth-child(odd) { border-right: 1px solid var(--rule); } }
-/* 호버해도 배경은 흰색 그대로 — 검정 반전은 화면을 뒤집어 무겁다.
-   변하는 건 제목 색 하나. PEOPLE 과 같은 개인색 체계를 그대로 가져온다. */
-
-/* 번호는 배경 오브제 — 우하단에 크게 눕혀 4장에 리듬을 만든다 */
-.wcard__no {
-  position: absolute; right: .9rem; bottom: -1.4rem;
-  font-family: var(--sans); font-weight: 200; font-size: 7rem;
-  line-height: 1; letter-spacing: -.06em;
-  color: rgba(11, 11, 10, .055);
-  pointer-events: none; transition: color .22s cubic-bezier(.22, 1, .36, 1);
-}
-
-/* 제목이 주역 — 사진이 없으므로 이 크기가 카드를 채운다 */
-.wcard__title {
-  margin: 0; font-weight: 300;
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
-  line-height: 1.45; letter-spacing: .02em; text-wrap: pretty;
-  /* 제목은 호버해도 변하지 않는다 */
-}
-
-
-/* 제목은 이미 31.7px 로 그 화면에서 가장 큰 글자다 — 호버해도 바꾸지 않는다.
-   반응은 아래 메타 층(분류·루트)이 맡는다. CAPABILITIES 페이지와 같은 원리. */
-.wcard:nth-child(1):hover .wcard__cat { color: #F37021; }
-.wcard:nth-child(2):hover .wcard__cat { color: #3F8F63; }
-.wcard:nth-child(3):hover .wcard__cat { color: #2E6FB7; }
-.wcard:nth-child(4):hover .wcard__cat { color: #C0417A; }
-
-/* 배경 번호도 같은 색을 옅게 머금는다 */
-.wcard:nth-child(1):hover .wcard__no { color: #F370211F; }
-.wcard:nth-child(2):hover .wcard__no { color: #3F8F631F; }
-.wcard:nth-child(3):hover .wcard__no { color: #2E6FB71F; }
-.wcard:nth-child(4):hover .wcard__no { color: #C0417A1F; }
-
-/* 분류는 제목을 읽은 뒤 확인하는 층 — 하단에 붙인다.
-   gap 2rem: 분류가 호버에서 1.12배로 커질 때 `transform` 은 레이아웃을 밀지 않으므로
-   확대분(가장 긴 キャンペーン設計・実行 기준 19px)이 루트를 덮는다.
-   19px + 여유 13px = 32px 를 확보한다. */
-.wcard__meta {
-  display: flex; align-items: baseline; gap: 2rem; flex-wrap: wrap;
-  margin: auto 0 0; padding-top: 1.5rem; position: relative;
-}
-.wcard__cat {
-  /* 기본은 일반 굵기 — 호버에서 굵어지는 변화가 있어야 아름답다 */
-  font-size: .9375rem; font-weight: 300; letter-spacing: .06em;
-  color: var(--ink-55);
-  display: inline-block; transform-origin: left center;
-  transition: color .22s cubic-bezier(.22, 1, .36, 1),
-              font-weight .22s cubic-bezier(.22, 1, .36, 1),
-              transform .3s cubic-bezier(.22, 1, .36, 1);
-}
-.wcard:hover .wcard__cat { font-weight: 500; transform: scale(1.12); }
-.wcard__route {
-  font-size: .8125rem; letter-spacing: .04em; color: var(--ink-55);
-  display: inline-block; transform-origin: left center;
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
-}
-/* 루트는 커지기만 — 색·굵기는 그대로. 분류가 주역이고 이쪽은 따라간다 */
-.wcard:hover .wcard__route { transform: scale(1.08); }
-
-@media (max-width: 34rem) {
-  .wcard { min-height: 0; }
-  .wcard__no { font-size: 5rem; bottom: -1rem; }
-}
-@media (prefers-reduced-motion: reduce) { .wcard__cat { transition: color .3s ease; } }
 
 /* ============================================================
    sectors — 클라이언트 실명 대신 영역 6개
