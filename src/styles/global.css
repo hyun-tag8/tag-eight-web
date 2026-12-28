@@ -990,13 +990,14 @@ a { color: inherit; text-decoration: none; }
 .srow__empty { font-size: var(--step-note); color: var(--ink-55); padding-top: .2rem; }
 
 /* 분류명 = 그 분류의 전체 목록으로 가는 문. 「韓国」「台湾」「お知らせ」만 크고 얇게 세운다.
-   밑줄·회색 면 대신 원 화살표가 「누를 수 있다」를 맡고, 호버하면 원만 검게 찬다 (2026-12-28 대표) */
+   원·밑줄·회색 면은 두지 않는다. 글자와 같은 굵기의 꺾쇠만 상주하고,
+   호버하면 옆 기사 제목과 같은 얇은 밑줄이 선다 (2026-12-28 대표) */
 .srow__link {
   display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; color: var(--ink);
   font-family: var(--cjk); font-size: 2.25rem; font-weight: 300; line-height: 1.2; white-space: nowrap;
 }
-.srow__link .srow__arw.arw--ring { transform: none; border-radius: 50%; transition: color .16s ease-out, background-color .16s ease-out; }
-.srow__link:hover .srow__arw, .srow__link:active .srow__arw { background: var(--ink); color: #fff; }
+.srow__link .srow__arw { font-size: 1.3rem; }
+.srow__link:hover span, .srow__link:active span { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 .srow__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 @media (min-width: 52rem) { .srows--cat .srow { grid-template-columns: 13rem minmax(0, 1fr); } }
 @media (max-width: 51.99rem) { .srows--cat .srow { row-gap: .5rem; } .srow__link { font-size: 2rem; } }

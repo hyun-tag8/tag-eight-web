@@ -262,7 +262,7 @@ const picks = await getHomeStream(lang, 3);
           <div class="srow">
             <p class="srow__head">
               <a class="srow__link" href={localePath(lang, `/insight/${CAT_SLUG[cat as 'korea' | 'taiwan' | 'notice']}`)} aria-label={d.journal.cat[cat as 'korea' | 'taiwan' | 'notice']}>
-                <span>{d.journal.catShort[cat as 'korea' | 'taiwan' | 'notice']}</span><Arrow variant="ring" size="1.75rem" cls="srow__arw" />
+                <span>{d.journal.catShort[cat as 'korea' | 'taiwan' | 'notice']}</span><Arrow variant="chev" cls="srow__arw" />
               </a>
             </p>
             {posts.length === 0 ? (
