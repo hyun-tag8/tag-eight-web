@@ -18,7 +18,18 @@ const d = t[lang];
    전부 「→韓国」 이면 대만이 도착 시장으로 한 번도 나오지 않는다. */
 /* 1차 지시서(2026-12-02): 첫 카드는 일본 제품 사례(without-words). 
    방향 커버: 日→韓(without-words·search-first) / 台→韓(from-interest) / 日→台(region-as-story) */
-const FEATURED = ['without-words', 'search-first-content', 'from-interest-to-action', 'region-as-story'];
+/* 시안 비교용(2026-12-28): num=숫자 먼저 / list=글 목록 / box=2×2 박스. 선택 후 하나만 남긴다 */
+const WORKS_VIEW: string = 'num';
+const FEATURED = WORKS_VIEW === 'num'
+  ? ['without-words', 'region-as-story', 'from-interest-to-action', 'reason-through-food']
+  : ['without-words', 'search-first-content', 'from-interest-to-action', 'region-as-story'];
+/* 수치는 각 사례 상세(cases.ts 의 rollout)에 이미 공개된 것만 옮긴다 */
+const RESULT: Record<string, { pre?: string; n: string; unit: string; note: string }> = {
+  'without-words': { n: '1,800 → 4,371', unit: '件', note: '関連月間検索数。2025年4〜11月の月平均と2026年1月の比較(自社実施報告)' },
+  'region-as-story': { n: '675', unit: '件', note: '台湾の現地イベントで回収したアンケート。目標は300件' },
+  'from-interest-to-action': { pre: '約', n: '44', unit: '万回', note: 'Meta広告とYouTube Shortsの再生数' },
+  'reason-through-food': { n: '105', unit: '名', note: '番組連動の旅行商品による送客。販売開始から約3週間' },
+};
 const all = getCases(lang);
 const cases = FEATURED.map((sl) => all.find((c) => c.slug === sl)).filter(Boolean) as typeof all;
 
@@ -135,26 +146,25 @@ const picks = await getHomeStream(lang, 3);
     {cases.length === 0 ? (
       <div class="empty" style="margin-top:3rem">{d.works.empty}</div>
     ) : (
-      <div class="wgrid">
-        {cases.map((c, i) => (
-          <a class="wcard rise" href={localePath(lang, `/works/${c.slug}`)}>
-            {/* 번호는 배경 오브제. 카드마다 크게 앉혀 4분할에 리듬을 만든다 */}
-            <span class="wcard__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            {/* 제목이 먼저 읽히고 분류는 그 뒤에 확인한다 — 케이스는 제목이 흥미를 만든다 */}
-            <h3 class="wcard__title"><T text={c.title} lang={lang} /></h3>
-            <p class="wcard__meta">
-              <span class="wcard__cat">{c.category}</span>
-              <span class="wcard__route">{c.route}</span>
-            </p>
-            {/* 1차 지시서: 대표 카드에만 실측 지표. 검색량 표현 고정 — 매출·구매·인과로 바꿔 쓰지 않는다 */}
-            {c.slug === 'without-words' && (
-              <>
-                <p class="wcard__stat">関連月間検索数 <b>1,800件 → 4,371件</b></p>
-                <p class="wcard__statnote"><span>2025年4〜11月の月平均と</span><wbr /><span>2026年1月の比較</span><wbr /><span>(自社実施報告)</span></p>
-              </>
-            )}
-          </a>
-        ))}
+      <div class={`wk wk--${WORKS_VIEW}`}>
+        {cases.map((c) => {
+          const r = RESULT[c.slug];
+          return (
+            <a class="wk__row" href={localePath(lang, `/works/${c.slug}`)}>
+              {WORKS_VIEW === 'num' && r && (
+                <div class="wk__res">
+                  <p class="wk__n">{r.pre && <small>{r.pre}</small>}{r.n}<small>{r.unit}</small></p>
+                  <p class="wk__note"><T text={r.note} lang={lang} /></p>
+                </div>
+              )}
+              <p class="wk__meta"><span>{c.category}</span><span>{c.route}</span></p>
+              <div class="wk__main">
+                <h3 class="wk__title"><T text={c.title} lang={lang} /></h3>
+                <p class="wk__ap"><T text={c.approach} lang={lang} /></p>
+              </div>
+            </a>
+          );
+        })}
       </div>
     )}
     <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
@@ -294,12 +304,29 @@ const picks = await getHomeStream(lang, 3);
 <ClosingCta lang={lang} />
 
 <style>
-  .wcard__stat { margin-top: .95rem; font-size: var(--step-0); color: var(--ink); }
-  .wcard__stat b { font-weight: 600; letter-spacing: .01em; }
-  .wcard__statnote { margin-top: .3rem; font-size: max(.75rem, var(--step--1)); line-height: 1.7; color: var(--ink-55); }
-  .wcard__statnote span { white-space: nowrap; }
-  /* 배경의 큰 번호와 겹치지 않게 오른쪽을 비운다 */
-  @media (max-width: 48rem) { .wcard__statnote { padding-right: 5.5rem; } }
+  .wk { margin-top: var(--head-gap); border-top: 1px solid var(--ink); }
+  .wk__row { display: grid; gap: .75rem; padding-block: clamp(1.5rem, 3.5vh, 2rem); border-bottom: 1px solid var(--rule); transition: background-color .16s ease-out; }
+  .wk__title { font-weight: 400; font-size: clamp(1.2rem, 1.75vw, 1.5rem); line-height: 1.5; letter-spacing: .01em; text-wrap: pretty; }
+  .wk__ap { margin-top: .35rem; font-size: var(--step-0); line-height: 1.8; color: var(--ink-55); text-wrap: pretty; }
+  .wk__meta { display: flex; flex-wrap: wrap; gap: .1rem 1rem; font-size: .875rem; line-height: 1.7; color: var(--ink-55); }
+  .wk__n { font-family: var(--sans); font-weight: 300; font-size: clamp(2.1rem, 3.3vw, 2.9rem); line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
+  .wk__n small { font-family: var(--cjk); font-size: 1rem; font-weight: 400; letter-spacing: 0; margin-inline: .15em; }
+  .wk__note { margin-top: .5rem; font-size: .8125rem; line-height: 1.65; color: var(--ink-55); max-width: 27em; }
+  @media (hover: hover) { .wk__row:hover { background: #f2f2f0; } }
+  @media (min-width: 60rem) {
+    .wk--list .wk__row { grid-template-columns: 13rem minmax(0, 1fr); gap: 2.5rem; align-items: baseline; }
+    .wk--list .wk__meta { flex-direction: column; }
+    .wk--num .wk__row { grid-template-columns: 23rem minmax(0, 1fr); gap: .5rem 3rem; align-items: start; }
+    .wk--num .wk__res { grid-row: 1 / span 2; }
+    .wk--num .wk__main { grid-column: 2; }
+  }
+  /* 박스 — 안의 네 줄(분류·제목·한 줄 설명)이 좌우 같은 높이에서 시작한다 */
+  @media (min-width: 48rem) {
+    .wk--box { display: grid; grid-template-columns: 1fr 1fr; }
+    .wk--box .wk__row { padding: 2rem 2rem 2rem 0; grid-template-rows: auto 1fr; align-content: start; }
+    .wk--box .wk__row:nth-child(even) { padding-inline: 2rem 0; border-left: 1px solid var(--rule); }
+    .wk--box .wk__title { font-size: clamp(1.1rem, 1.55vw, 1.4rem); }
+  }
 </style>
 
 <script>
