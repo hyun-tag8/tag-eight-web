@@ -20,6 +20,10 @@ draft: false
 .prose p,.prose li,.prose td{line-break:strict;overflow-wrap:anywhere;text-wrap:pretty}
 .case-head__title{text-wrap:balance}
 .nb{white-space:nowrap}
+.prose .k05-hero{margin:0 0 2rem}
+.prose .k05-hero img{display:block;width:100%;height:auto;border:0;aspect-ratio:3/2;object-fit:cover;object-position:50% 75%}
+@media(min-width:700px){.prose .k05-hero img{aspect-ratio:2/1}}
+.prose .k05-hero figcaption{margin-top:.5rem;text-align:right}
 .k05-lead{font-size:1.08em;line-height:2;color:var(--ink)}
 .prose strong.k05-num{color:#F37021;font-weight:500}
 .prose .k05-tbl{width:100%;margin:2rem 0 .8rem;border-collapse:collapse;font-size:.88rem;line-height:1.6}
@@ -51,6 +55,8 @@ draft: false
 .prose .k05-ref li{margin:0;padding:.35rem 0;line-height:1.7}
 .k05-ref .n{margin-bottom:1.1rem}
 </style>
+
+<figure class="k05-hero"><img src="/img/insight/2027-01-05-korea-holidays-evening-room.webp" alt="夕暮れの街が窓の外に見えるホテルの客室" width="1600" height="1067" decoding="async" /><figcaption>イメージ・AI生成</figcaption></figure>
 
 <p class="k05-lead">韓国の連休に合わせて、販促の予定は組んでいる。でも、同じ日が日本でも連休なのかは、並べて見ていない。2027年の10回を、日本の暦と重ねてみました。</p>
 
