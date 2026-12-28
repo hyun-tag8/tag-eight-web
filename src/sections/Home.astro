@@ -9,6 +9,7 @@ import { t, localePath, type Lang } from '../data/i18n';
 import { getHomeStream, fmtDate, CAT_SLUG } from '../lib/insight';
 import NewBadge from '../components/NewBadge.astro';
 import PromoBadge from '../components/PromoBadge.astro';
+import LabStrip from '../components/LabStrip.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -290,6 +291,8 @@ const picks = await getHomeStream(lang, 3);
   </section>
 )}
 
+
+{lang === 'ja' && <LabStrip />}
 
 <ClosingCta lang={lang} />
 
