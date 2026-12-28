@@ -57,4 +57,16 @@ const { lang, cases } = Astro.props;
   .is-ready .hq__to { opacity: 0; transform: rotateX(-85deg); transition: transform .9s cubic-bezier(.16, 1, .3, 1) .4s, opacity .3s ease .4s; }
   .is-ready .is-turned .hq__from { transform: none; color: var(--ink-55); }
   .is-ready .is-turned .hq__to { opacity: 1; transform: none; }
+
+  /* 호버 — 올린 줄만 남는다. 나머지 줄이 옅어지고, 올린 줄의 문장이 앞으로 나서며 화살표가 커진다 (2026-12-28 대표 확정) */
+  .hq { transition: opacity .3s ease; }
+  .hq__q { transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+  @media (hover: hover) {
+    .crows:hover .hq { opacity: .28; }
+    .crows:hover .hq:hover { opacity: 1; }
+    .hq:hover .hq__q { transform: translateX(1rem); }
+    .hq:hover :global(.hq__arw) { transform: translateX(4px) scale(1.7); }
+  }
+  .hq:active .hq__q { transform: translateX(.5rem); }
+  @media (prefers-reduced-motion: reduce) { .hq, .hq__q { transition: none; } }
 </style>
