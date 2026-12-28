@@ -64,7 +64,7 @@ draft: false
 
 ## 航空便と宿の時間を重ねてみる
 
-台湾の行政機関が公表したカレンダーでは、2027年の春節休暇は2月4日から10日までの7日間です。台湾の旅行サイトには、2月4日に出発し、<span class="nb">8日に成田を発って帰る</span>東京旅行の商品が<wbr><span class="nb">載っています。</span>往路は桃園を午前2時20分に発ち、成田に<span class="nb">午前6時25分に着く予定です。</span>
+台湾の行政機関が公表したカレンダーでは、2027年の春節休暇は2月4日から10日までの<span class="nb">7日間です。</span>台湾の旅行サイトには、2月4日に出発し、<span class="nb">8日に成田を発って帰る</span>東京旅行の商品が<wbr><span class="nb">載っています。</span>往路は桃園を午前2時20分に発ち、成田に<span class="nb">午前6時25分に着く予定です。</span>
 
 この商品で選べる宿の一つが、ホテルタビノス浅草です。繁体字ページでは、チェックインは15時からと案内されています。もう少し読み進めると、<span class="nb">到着日の過ごし方を</span>決める手がかりがあります。
 
@@ -106,4 +106,4 @@ draft: false
 
 </div>
 
-<div class="t28-ref"><p class="n">※ 航空便は認可等により変更の可能性があり、空港送迎は含まれません。客室・航空便は申込後に<span class="nb">確認が必要です。</span><span class="nb">ロッカーの空きや</span>早朝の利用を<span class="nb">保証するものではありません。</span></p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://www.dgpa.gov.tw/FileConversion?filename=dgpa%2Ffiles%2F202605%2Fb3f2c62b-8de9-4e29-b8ea-64069be0cc2b.pdf&amp;name=%E9%99%84%E8%A1%A81.pdf&amp;nfix=" target="_blank" rel="noopener">台湾行政院人事行政総処｜2027年の連休一覧</a></li><li><a href="https://ea.ezfly.com/prodwp/prod/WPKG000005606/TYOP05ZG20427A" target="_blank" rel="noopener">ezfly｜東京5日間・2月4日発</a></li><li><a href="https://hoteltavinos.com/tw/asakusa/service/" target="_blank" rel="noopener">HOTEL TAVINOS 浅草｜設備とサービス（繁体字）</a></li></ul></div>
+<div class="t28-ref"><p class="n">※ 航空便は認可等により変更の可能性があり、空港送迎は含まれません。<span class="nb">客室・航空便は</span>申込後に<span class="nb">確認が必要です。</span><span class="nb">ロッカーの空きや</span>早朝の利用を<span class="nb">保証するものではありません。</span></p><p>出典・参考資料　｜　2026年12月28日確認</p><ul><li><a href="https://www.dgpa.gov.tw/FileConversion?filename=dgpa%2Ffiles%2F202605%2Fb3f2c62b-8de9-4e29-b8ea-64069be0cc2b.pdf&amp;name=%E9%99%84%E8%A1%A81.pdf&amp;nfix=" target="_blank" rel="noopener">台湾行政院人事行政総処｜2027年の連休一覧</a></li><li><a href="https://ea.ezfly.com/prodwp/prod/WPKG000005606/TYOP05ZG20427A" target="_blank" rel="noopener">ezfly｜東京5日間・2月4日発</a></li><li><a href="https://hoteltavinos.com/tw/asakusa/service/" target="_blank" rel="noopener">HOTEL TAVINOS 浅草｜設備とサービス（繁体字）</a></li></ul></div>
