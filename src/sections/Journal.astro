@@ -148,14 +148,14 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
 ) : (
 <section class="sec" data-layout="stream-v193">
   <div class="wrap">
-    <div class="srows">
+    <div class="srows srows--cat">
       {STREAM.map((c) => (
         <div class="srow">
           {/* 분류명은 그 분류의 전체 목록으로 간다.
               가로 스트립에는 최근 것만 보이므로, 쌓인 글로 가는 길이 여기 하나뿐이다 */}
           <p class="srow__head">
-            <a class="srow__link" href={localePath(lang, `/insight/${CAT_SLUG[c]}`)}>
-              <span>{d.journal.cat[c]}</span><Arrow variant="chev" cls="srow__arw" />
+            <a class="srow__link" href={localePath(lang, `/insight/${CAT_SLUG[c]}`)} aria-label={d.journal.cat[c]}>
+              <span>{d.journal.catShort[c]}</span><Arrow variant="ring" size="1.75rem" cls="srow__arw" />
             </a>
           </p>
           {rows(c).length === 0 ? (
