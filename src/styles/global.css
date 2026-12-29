@@ -1475,8 +1475,7 @@ a { color: inherit; text-decoration: none; }
 .cform select option { color: var(--ink); }
 .cform textarea { resize: vertical; min-height: 5.5rem; }
 .cform input:focus, .cform select:focus, .cform textarea:focus { outline: none; border-bottom-color: var(--ink); }
-/* 제출 버튼 — 박스형(.btn 문법). 호버 시 검정 반전 + 꺾쇠가 열리고 글자가 커진다.
-   cursor 와 여백만 여기서 얹는다 */
+/* 제출 버튼 — .btn 그대로. cursor 와 여백만 여기서 얹는다 */
 .cform__btn { margin-top: clamp(1.75rem, 4vh, 2.5rem); cursor: pointer; }
 .link--arw { display: inline-flex; align-items: center; gap: .55rem; }
 .link__arw { transition: transform .35s cubic-bezier(.16,1,.3,1); }
@@ -2086,60 +2085,51 @@ body {
 }
 
 /* ============================================================
-   CTA 버튼 — 밑줄 텍스트로는 클릭 대상이 안 읽힌다.
-   --btn-radius 를 바꿔 원형/각형을 전환한다.
+   CTA 버튼 — 속을 채운 알약. 테두리만 있던 네모는 어설퍼 보여 바꿨다 (2026-12-29 대표).
+   상태는 다섯 가지이고 모양·크기는 그대로, 면의 농도만 바뀐다:
+   기본 → 호버 → 눌림 순으로 한 단계씩, 포커스는 안쪽 띠, 비활성은 옅은 회색.
+   검은 바탕 위(.btn--on-dark)는 같은 단계를 흰색에서 시작한다.
    ============================================================ */
 
-:root { --btn-radius: 0; }
-
 .btn {
+  --btn-bg: var(--ink); --btn-fg: #fff; --btn-hover: #42423f; --btn-press: #696965;
+  --btn-off: #d6d6d3; --btn-off-fg: #80807b;
   display: inline-flex;
   align-items: center;
-  gap: 0;
+  justify-content: center;
   padding: 1.05rem 2.3rem;
   min-height: 3rem;  /* 터치 타깃 */
-  border: 1px solid currentColor;
-  border-radius: var(--btn-radius);
+  border: 1px solid transparent;
+  background-clip: border-box; background-origin: border-box;
+  border-radius: 999px;
   font-family: var(--sans);
   font-weight: 500;
   font-size: var(--step-0);
-  letter-spacing: 0.14em;
+  letter-spacing: .02em;
   text-transform: uppercase;
   line-height: 1;
-  color: var(--ink);
-  transition: background-color .3s ease, color .3s ease;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  transition: background-color .16s ease-out;
 }
-/* 라벨은 별도 span 이라 확대해도 버튼 크기가 흔들리지 않는다 */
-.btn > span:not(.btn__arrow):not(.btn__slot) {
-  display: inline-block;
-  transition: transform .35s cubic-bezier(.16,1,.3,1);
-}
-/* 꺾쇠는 평상시엔 없다. 호버하면 자리가 열리며 나타난다.
-   버튼은 이미 사각 테두리라 안에 선을 상주시키면 선이 두 겹으로 보인다. */
-.btn__slot {
-  display: inline-flex; align-items: center;
-  width: 0; margin-left: 0; opacity: 0; overflow: hidden;
-  transition: width .38s cubic-bezier(.16,1,.3,1),
-              margin-left .38s cubic-bezier(.16,1,.3,1),
-              opacity .3s ease;
-}
-.btn:hover .btn__slot { width: .55rem; margin-left: .9rem; opacity: 1; }
-.btn__arrow { flex: none; }
-.btn:hover { background: var(--ink); color: var(--white); }
-.btn:hover > span:not(.btn__arrow):not(.btn__slot) { transform: scale(1.12); }
-
-
 /* 검정 배경 위 */
-.btn--on-dark { color: #fff; }
-.btn--on-dark:hover { background: #fff; color: var(--ink); }
-
-@media (prefers-reduced-motion: reduce) {
-  .btn > span, .btn__arrow, .btn__slot { transition: none; }
-  .btn:hover > span:not(.btn__arrow):not(.btn__slot) { transform: none; }
+.btn--on-dark {
+  --btn-bg: #fff; --btn-fg: var(--ink); --btn-hover: #d2d2ce; --btn-press: #a9a9a4;
+  --btn-off: #3a3a38; --btn-off-fg: #8d8d88;
 }
+/* 터치 기기에서는 호버가 눌린 뒤에도 남으므로 마우스가 있을 때만 건다 */
+@media (hover: hover) { .btn:hover { background-color: var(--btn-hover); } }
+.btn:active { background-color: var(--btn-press); }
+.btn:focus-visible {
+  outline: 2px solid transparent;  /* 고대비 모드용 */
+  box-shadow: inset 0 0 0 3px var(--btn-bg), inset 0 0 0 5px var(--btn-fg);
+}
+.btn:disabled, .btn[aria-disabled='true'] { background-color: var(--btn-off); color: var(--btn-off-fg); cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 
 @media (max-width: 30rem) {
-  .btn { padding: 1rem 1.7rem; gap: 0.8rem; font-size: 0.86rem; letter-spacing: 0.12em; }
+  .btn { padding: 1rem 1.7rem; font-size: 0.86rem; }
 }
 
 /* ============================================================

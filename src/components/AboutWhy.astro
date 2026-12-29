@@ -1,7 +1,6 @@
 ---
 /** ABOUT 을 닫는 WHY 섹션(# × ∞). About.astro 에서 분리 — 비교 시안이 같이 쓴다. */
 import Sentences from './Sentences.astro';
-import Arrow from './Arrow.astro';
 import NameGlyph from './NameGlyph.astro';
 import { t, localePath, type Lang } from '../data/i18n';
 interface Props { lang: Lang }
@@ -25,7 +24,7 @@ const d = t[lang];
         {/* 바로 위가 「その意志を、名前に込めています。」로 끝나므로 그 이름을 그대로 버튼으로 쓴다.
             목적지가 문구에 없으므로 aria-label 로 보완한다. */}
         <a class="btn btn--on-dark" href={localePath(lang, '/company')} aria-label={d.nav.company}>
-          <span>TAG EIGHT</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span>
+          <span>TAG EIGHT</span>
         </a>
       </p>
     </div>
