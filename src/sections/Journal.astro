@@ -44,7 +44,7 @@ const flat = STREAM.flatMap((c) => stream[c].map((post) => ({ cat: c as SC, post
     INSIGHT 만 라벨 하나로 끝낸다.
     바로 아래에 검정 대형 카드가 서므로, 머리까지 크면 큰 덩어리가 연달아 두 개가 된다.
     페이지 성격은 아래 「韓国・台湾のメディア施策を、はじめから。」가 이미 말하고 있다. */}
-<div class="jx" data-ins="t">
+<div class="jx" data-ins="t" data-z="m">
 <section class="sec sec--flush page-head page-head--slim">
   <div class="wrap">
     <h1 class="label">{d.journal.eyebrow}</h1>
@@ -261,6 +261,11 @@ const flat = STREAM.flatMap((c) => stream[c].map((post) => ({ cat: c as SC, post
   </div>
 </section>
 
+<div class="jsw jsw--z" role="group" aria-label="분류명 크기">
+  <button type="button" data-z="m">중간</button>
+  <button type="button" data-z="s">작게</button>
+  <button type="button" data-z="o">처음 크기</button>
+</div>
 <div class="jsw" role="group" aria-label="비교">
   <button type="button" data-v="t">가 가로 한 줄</button>
   <button type="button" data-v="r">나 세 줄, 이름 크게</button>
@@ -278,9 +283,13 @@ const flat = STREAM.flatMap((c) => stream[c].map((post) => ({ cat: c as SC, post
     const q = new URLSearchParams(location.search).get('ins');
     const v = q && 'trlo'.includes(q) ? q : 't';
     jx.dataset.ins = v;
+    const zq = new URLSearchParams(location.search).get('z');
+    const z = zq && 'mso'.includes(zq) ? zq : 'm';
+    jx.dataset.z = z;
     jx.querySelectorAll<HTMLButtonElement>('.jsw button').forEach((b) => {
-      if (b.dataset.v === v) b.setAttribute('aria-pressed', 'true');
-      b.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('ins', b.dataset.v!); location.href = u.toString(); });
+      const key = b.dataset.v ? 'ins' : 'z'; const val = (b.dataset.v ?? b.dataset.z)!;
+      if (val === (key === 'ins' ? v : z)) b.setAttribute('aria-pressed', 'true');
+      b.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set(key, val); location.href = u.toString(); });
     });
 
     /* 가: 분류 고르기. 마우스는 올리면 바로, 터치·키보드는 누르면 */
@@ -388,6 +397,12 @@ const flat = STREAM.flatMap((c) => stream[c].map((post) => ({ cat: c as SC, post
   }
   .it__tab:active { opacity: 1; }
   @media (min-width: 62rem) { .it__tab { font-size: clamp(4rem, 6.4vw, 6.5rem); } }
+  /* 분류명 크기 (2026-12-29 대표: "인간적으로 너무 크지 않나"). 페이지 머리의 INSIGHT 보다 작아야 한다.
+     중간 = 사이트 제목 단(46px), 작게 = 32px. 처음 크기(92px)는 비교용 */
+  .jx[data-z='m'] .it__tabs, .jx[data-z='s'] .it__tabs { gap: .1rem clamp(1.4rem, 3.2vw, 3rem); padding-bottom: clamp(.8rem, 1.8vh, 1.1rem); }
+  .jx[data-z='m'] .it__tab { font-size: clamp(1.75rem, 3.3vw, 2.9rem); }
+  .jx[data-z='s'] .it__tab { font-size: clamp(1.4rem, 2.3vw, 2rem); font-weight: 300; }
+  .jx[data-z='s'] .it__tabs { gap: .1rem clamp(1.2rem, 2.4vw, 2.25rem); }
   .it__panel { display: none; }
   .it__panel[data-on] { display: block; }
   /* 마우스 화면에서는 세 분류를 한 자리에 겹쳐 둔다. 고른 분류에 따라 아래가 오르내리지 않는다 */
@@ -439,6 +454,8 @@ const flat = STREAM.flatMap((c) => stream[c].map((post) => ({ cat: c as SC, post
   .jsw { position: fixed; z-index: 60; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; background: rgba(11, 11, 10, .92); border-radius: 999px; max-width: calc(100vw - 1rem); }
   .jsw button { padding: .5rem .9rem; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .7); font: 500 .78rem/1 var(--cjk); white-space: nowrap; cursor: pointer; }
   .jsw button[aria-pressed='true'] { background: #fff; color: #0b0b0a; }
+  .jsw--z { bottom: 3.6rem; }
+  .jx:not([data-ins='t']) .jsw--z { display: none; }
   @media (max-width: 40rem) { .jsw button { padding: .5rem .6rem; font-size: .68rem; } }
   @media (prefers-reduced-motion: reduce) { .ir, .ir__title, .it__tab, .it__panel { transition: none; } }
 </style>
