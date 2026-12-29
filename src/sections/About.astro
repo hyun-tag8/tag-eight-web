@@ -77,9 +77,33 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
     });
 
     if (!reduce) {
-      /* 화면 가운데에 온 문장만 진하게. 처음 읽히는 순간 작은 글이 왼쪽에서 오른쪽으로 나타난다 */
+      /* 화면 가운데에 온 문장만 진하게. 처음 읽히는 순간 작은 글이 왼쪽부터 한 자씩 나타난다 */
       box.classList.add('is-focus');
       const mfs = [...box.querySelectorAll<HTMLElement>('.mf')];
+      /* 작은 글을 한 자씩 감싼다. 영문 줄은 한 자 30ms, 본문은 한 자 60ms(길면 6.5초 안에 끝나게 당긴다) */
+      const wrap = (el: HTMLElement, start: number, per: number) => {
+        const nodes: Text[] = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (tw.nextNode()) nodes.push(tw.currentNode as Text);
+        const total = nodes.reduce((n, t) => n + [...t.data].length, 0);
+        const step = Math.min(per, 6500 / Math.max(total, 1));
+        let i = 0;
+        nodes.forEach((t) => {
+          const f = document.createDocumentFragment();
+          [...t.data].forEach((c) => {
+            if (!c.trim()) { f.append(c); i++; return; }
+            const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c;
+            sp.style.transitionDelay = `${Math.round(start + i * step)}ms`; i++;
+            f.append(sp);
+          });
+          t.replaceWith(f);
+        });
+        return start + total * step;
+      };
+      mfs.forEach((m) => {
+        const en = m.querySelector<HTMLElement>('.mf__en'); const body = m.querySelector<HTMLElement>('.mf__body');
+        const end = en ? wrap(en, 300, 30) : 300;
+        if (body) wrap(body, end + 350, 60);
+      });
       const fio = new IntersectionObserver((es) => es.forEach((e) => {
         e.target.classList.toggle('is-on', e.isIntersecting);
         if (e.isIntersecting) e.target.classList.add('is-in');
@@ -122,17 +146,10 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
   .is-focus .mf { opacity: .2; }
   .is-focus .mf.is-on { opacity: 1; }
 
-  /* 작은 글: 왼쪽에서 오른쪽으로 나타난다 (끝이 부드럽게 번지며 써지는 느낌) */
-  .is-focus .mf__en, .is-focus .mf__body :global(.sent) {
-    -webkit-mask: linear-gradient(90deg, #000 72%, transparent) no-repeat 0 0 / 0% 100%;
-    mask: linear-gradient(90deg, #000 72%, transparent) no-repeat 0 0 / 0% 100%;
-    transition: -webkit-mask-size 1.25s cubic-bezier(.3, .6, .2, 1), mask-size 1.25s cubic-bezier(.3, .6, .2, 1);
-  }
-  .is-focus .mf.is-in .mf__en, .is-focus .mf.is-in .mf__body :global(.sent) { -webkit-mask-size: 142% 100%; mask-size: 142% 100%; }
-  .is-focus .mf__en { transition-delay: .25s; }
-  .is-focus .mf__body :global(.sent:nth-child(1)) { transition-delay: .6s; }
-  .is-focus .mf__body :global(.sent:nth-child(2)) { transition-delay: 1s; }
-  .is-focus .mf__body :global(.sent:nth-child(3)) { transition-delay: 1.4s; }
+  /* 작은 글: 왼쪽부터 한 자씩 차분하게 나타난다 (2026-12-29 대표: "너무 빨리 지나간다, 천천히 한 자 한 자, 차분하게 읽을 수 있을 정도로").
+     글자는 스크립트가 한 자씩 감싸고(.ch) 나타나는 시각을 정한다. 영문 줄 → 본문 순서. */
+  .is-focus .mf :global(.ch) { opacity: 0; transition: opacity .7s ease; }
+  .is-focus .mf.is-in :global(.ch) { opacity: 1; }
 
   /* 나: 문장이 가까워진다 */
   .mf__head.is-kin :global(i) {
