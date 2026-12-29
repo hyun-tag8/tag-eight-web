@@ -111,9 +111,6 @@ const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
   .abx { overflow-x: clip; }
   .abx:not([data-top='l']) .abx__l, .abx:not([data-top='f']) .abx__f, .abx:not([data-top='d']) .abx__d, .abx:not([data-top='c']) .abx__c { display: none; }
 
-  /* 선 그림 안: VISION 문장이 맨 위 그림 한가운데에 서 있으므로 아래 선언문의 같은 문장은 화면에서만 감춘다(h1 은 그대로 읽힌다) */
-  .abx[data-top='l'] .mf:first-child .mf__head { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
   /* 선언문 */
   .mfs { margin-top: var(--head-gap); }
   .mf { padding-block: clamp(2.5rem, 9vh, 6rem); border-top: 1px solid var(--rule); transition: opacity .5s ease; }
