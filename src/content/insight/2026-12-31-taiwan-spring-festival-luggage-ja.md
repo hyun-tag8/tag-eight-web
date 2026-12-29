@@ -10,7 +10,7 @@ tags:
   - 春節とホテル
 promo: false
 featured: false
-draft: false
+draft: true
 ---
 
 <style>
