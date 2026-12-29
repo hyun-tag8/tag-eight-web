@@ -18,6 +18,7 @@ import Arrow from '../components/Arrow.astro';
 import NewBadge from '../components/NewBadge.astro';
 import PromoBadge from '../components/PromoBadge.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import InsightRows from '../components/InsightRows.astro';
 import { t, localePath, type Lang } from '../data/i18n';
 import { getGuides, getStream, fmtDate, STREAM } from '../lib/insight';
 
@@ -118,16 +119,9 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
           <button class="ia__fb" type="button" data-f={c} aria-pressed="false" aria-label={d.journal.cat[c as SC]}>{d.journal.catShort[c as SC]}</button>
         ))}
       </div>
-      <div class="irs">
-        {flat.map(({ cat, post }) => (
-          <a class="ir" data-cat={cat} href={localePath(lang, `/insight/${post.data.postId}`)}>
-            <span class="ir__meta"><span>{d.journal.catShort[cat]}</span><span>{fmtDate(post.data.date)}</span></span>
-            <span class="ir__title"><T text={post.data.title} lang={lang} /><>{post.data.promo && <PromoBadge />}<NewBadge date={post.data.date} /></></span>
-            <Arrow variant="chev" cls="ir__arw" />
-          </a>
-        ))}
+      <InsightRows lang={lang} items={flat}>
         <p class="ia__empty" hidden>{d.journal.catEmpty}</p>
-      </div>
+      </InsightRows>
     </div>
   </div>
 </section>
@@ -160,30 +154,5 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
   .ia__fb { padding: .2rem 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: var(--hm-b); color: var(--ink); opacity: .4; transition: opacity .25s ease; }
   .ia__fb:hover { opacity: .75; }
   .ia__fb[aria-pressed='true'] { opacity: 1; font-weight: 500; }
-  .ia__empty { padding-block: clamp(1.3rem, 3.2vh, 1.9rem); font-size: var(--step-note); color: var(--ink-55); }
-
-  /* 줄: 분류·날짜 | 제목 | 꺾쇠 */
-  .irs { border-top: 1px solid var(--ink); overflow-x: clip; }
-  .ir { display: grid; grid-template-columns: minmax(0, 1fr) 1rem; gap: .25rem 1.5rem; align-items: center; padding-block: clamp(1.3rem, 3.2vh, 1.9rem); border-bottom: 1px solid var(--rule); color: var(--ink); transition: opacity .3s ease; }
-  .ir[hidden] { display: none; }
-  .ir__meta { grid-column: 1; display: flex; gap: .2rem 1.25rem; font-size: var(--step-note); line-height: 1.8; color: var(--ink-55); }
-  .ir__title { grid-column: 1; justify-self: start; max-width: 94%; font-size: clamp(1.25rem, 2.1vw, 1.9rem); font-weight: 200; line-height: 1.5; transform-origin: left center; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
-  .ir__title :global(.nbadge), .ir__title :global(.pbadge) { margin-left: .7rem; vertical-align: .25em; }
-  .ir :global(.ir__arw) { grid-column: 2; grid-row: 1 / span 2; width: 1rem; height: 1rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
-  @media (min-width: 62rem) {
-    .ir { grid-template-columns: 12rem minmax(0, 1fr) 1rem; }
-    .ir__meta { flex-direction: column; }
-    .ir__title { grid-column: 2; }
-    .ir :global(.ir__arw) { grid-column: 3; grid-row: auto; }
-  }
-  /* 호버 — 올린 줄만 남고(WORKS 와 같은 문법) 그 줄의 글이 살짝 커진다.
-     font-size 가 아니라 scale 이라 줄 높이와 옆 줄은 밀리지 않는다 (2026-12-29 대표) */
-  @media (hover: hover) {
-    .irs:hover .ir { opacity: .28; }
-    .irs:hover .ir:hover { opacity: 1; }
-    .ir:hover .ir__title { transform: scale(1.06); }
-    .ir:hover :global(.ir__arw) { transform: translateX(4px) scale(1.7); }
-  }
-  .ir:active .ir__title { transform: scale(1.03); }
-  @media (prefers-reduced-motion: reduce) { .ir, .ir__title { transition: none; } }
+  .ia :global(.ia__empty) { padding-block: clamp(1.3rem, 3.2vh, 1.9rem); font-size: var(--step-note); color: var(--ink-55); }
 </style>
