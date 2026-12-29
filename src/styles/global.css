@@ -2085,14 +2085,15 @@ body {
 }
 
 /* ============================================================
-   CTA 버튼 — #8 로고와 같은 기울기의 상자 (2026-12-29 대표 선택).
-   호버: 상자가 눌리듯 작아지고 글씨는 커지며, 옆으로 빗금 두 줄이 나온다.
+   CTA 버튼 — #8 로고의 # 획과 같은 15도 기울기의 상자 (2026-12-29 대표 선택).
+   호버: 상자가 눌리듯 작아지고 글씨는 커지며, 옆으로 같은 높이의 빗금 두 줄이 나온다.
    클릭: 상자가 똑바로 서며 흑백이 뒤집힌다.
    상자는 ::before, 빗금은 ::after. 버튼 자체는 움직이지 않아 누르는 영역과 주변 글이 흔들리지 않는다.
    ============================================================ */
 
 .btn {
   --btn-k: #0b0b0a; --btn-p: #fff;
+  --btn-sx: .95; --btn-sy: .86;  /* 눌렸을 때의 상자 폭·높이. 빗금도 이 높이를 따른다 */
   position: relative; isolation: isolate;
   display: inline-flex; align-items: center; justify-content: center;
   padding: 1.05rem 2.3rem;
@@ -2105,32 +2106,33 @@ body {
 }
 /* 검정 배경 위 */
 .btn--on-dark { --btn-k: #fff; --btn-p: #0b0b0a; }
+.btn--long { --btn-sx: .98; }
 .btn > span { display: inline-block; transition: transform .32s cubic-bezier(.3,1.7,.5,1); }
 .btn::before, .btn::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
 .btn::before {
   inset: 0; background: var(--btn-k); box-shadow: inset 0 0 0 1px var(--btn-k);
-  transform: skewX(-12deg);
+  transform: skewX(-15deg);
   transition: transform .32s cubic-bezier(.3,1.7,.5,1), background-color .2s;
 }
 .btn::after {
-  top: 0; bottom: 0; left: calc(100% + 6px); width: 18px;
-  background: linear-gradient(90deg, var(--btn-k) 0 6px, transparent 6px 12px, var(--btn-k) 12px 18px);
-  transform: skewX(-12deg) scaleX(0); transform-origin: left;
+  top: 0; bottom: 0; left: calc(50% + 50% * var(--btn-sx) + 6px);  /* 눌린 상자 끝에서 빗금 간격만큼 */
+  width: 18px;
+  box-sizing: border-box; border: solid var(--btn-k); border-width: 0 6px;  /* 그라데이션으로 그리면 안쪽 사선이 계단진다 */
+  transform: skewX(-15deg) scale(0, var(--btn-sy)); transform-origin: left;
   transition: transform .28s cubic-bezier(.65,0,.2,1);
 }
 /* 터치 기기에서는 호버가 눌린 뒤에도 남으므로 마우스가 있을 때만 건다 */
 @media (hover: hover) {
   .btn:hover > span { transform: scale(1.12); }
-  .btn:hover::before { transform: skewX(-12deg) scale(.95, .86); }
-  .btn:hover::after { transform: skewX(-12deg); }
+  .btn:hover::before { transform: skewX(-15deg) scale(var(--btn-sx), var(--btn-sy)); }
+  .btn:hover::after { transform: skewX(-15deg) scaleY(var(--btn-sy)); }
   /* 문장 버튼은 폭이 넓어 같은 배율이면 글자가 상자 끝에 닿는다 */
   .btn--long:hover > span { transform: scale(1.05); }
-  .btn--long:hover::before { transform: skewX(-12deg) scale(.98, .86); }
 }
 /* 누르는 순간은 바로, 떼면 천천히 */
 .btn:active { color: var(--btn-k); }
 .btn:active::before { transform: none; background: var(--btn-p); }
-.btn:active::after { transform: skewX(-12deg) scaleX(0); }
+.btn:active::after { transform: skewX(-15deg) scale(0, var(--btn-sy)); }
 .btn:active, .btn:active > span, .btn:active::before, .btn:active::after { transition-duration: .06s; }
 .btn:focus-visible { outline: 2px solid var(--btn-k); outline-offset: 6px; }
 
