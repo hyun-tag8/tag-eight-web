@@ -46,12 +46,20 @@ export type Case = {
   rollout?: string;
   /** 本質 — 이 케이스가 남긴 한 줄. 인용되는 건 대개 여기다 */
   essence: string;
+  /** 막힌 점 — 작게 먼저 나오는 한 줄. challenge 에 있는 사실만 (2026-12-28 재편집) */
+  before?: string;
+  /** 둔 수 — 크게 서는 한 줄. 홈·목록·상세 머리가 같은 문장을 쓴다. design・rollout 에 있는 사실만 */
+  move?: string;
+  /** 상세 머리 아래 크게 세우는 수치. rollout 에 이미 공개된 것만, 집계 조건(note)을 반드시 붙인다 */
+  figures?: { value: string; unit?: string; from?: string; label: string; note?: string }[];
 };
 
 export const cases: Partial<Record<Lang, Case[]>> = {
   ja: [
     {
       slug: 'film-festival-buzz',
+      before: '韓国での台湾映画の認知は、まだ限られていた。',
+      move: 'ノミネートの知らせを、約50社のメディアに届けた。',
       no: '01',
       category: 'メディア戦略',
       route: '台湾 → 韓国',
@@ -68,6 +76,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'search-first-content',
+      before: '発信する場所と、探される場所がずれていた。',
+      move: 'NAVERに、旅の答えを置いた。',
       no: '02',
       category: '検索導線最適化',
       route: '日本 → 韓国',
@@ -85,6 +95,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'debate-as-play',
+      before: '論争の背景を説明しても、若い世代は動かない。',
+      move: 'お菓子の論争を、韓国版バランスゲームにした。',
       no: '03',
       category: 'クリエイティブ設計',
       route: '日本 → 韓国',
@@ -101,6 +113,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'from-interest-to-action',
+      before: '知っていても、使う理由がなかった。',
+      move: '使った人の投稿を、次の人の入口にした。',
       no: '04',
       category: 'キャンペーン設計・実行',
       route: '台湾 → 韓国',
@@ -117,6 +131,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'memory-before-travel',
+      before: '渡航できない時期、旅行意欲は止まっていた。',
+      move: '俳優本人のYouTubeで、「彼女の旅」として届けた。',
       no: '05',
       category: 'クリエイターマーケティング',
       route: '日本 → 韓国',
@@ -133,6 +149,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'rewriting-search',
+      before: '検索すると、同じ名前の別業界が出てきた。',
+      move: '日本で買う体験を、NAVERに積み重ねた。',
       no: '06',
       category: 'コンテンツ制作',
       route: '日本 → 韓国',
@@ -149,6 +167,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'region-as-story',
+      before: '観光資源は多い。一つの旅には見えていなかった。',
+      move: '点在する魅力を、「美容旅行」に束ねた。',
       no: '07',
       category: '戦略設計',
       route: '日本 → 台湾',
@@ -166,6 +186,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'reason-through-food',
+      before: '東京や大阪ほど、知られていない地域だった。',
+      move: '韓国のグルメ番組で、食を旅の目的にした。',
       no: '08',
       category: 'コンテンツ制作',
       route: '日本 → 韓国',
@@ -182,6 +204,12 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'without-words',
+      before: '医薬品は、広告で効能を語れない。',
+      move: '恋愛番組の会話に、湿布を置いた。',
+      figures: [
+        { from: '1,800件', value: '4,371', unit: '件', label: '関連月間検索数', note: '2025年4〜11月の月平均と2026年1月の比較（自社実施報告）' },
+        { value: '55', unit: '件', label: '放送後に展開した検索コンテンツ', note: 'NAVER Blog・Instagramの合計' },
+      ],
       no: '09',
       category: 'PPL・番組連動設計',
       route: '日本 → 韓国',
@@ -198,6 +226,8 @@ export const cases: Partial<Record<Lang, Case[]>> = {
     },
     {
       slug: 'a-place-for-the-question',
+      before: '「あの日本のお菓子」で、検索が止まっていた。',
+      move: '放送直後のNAVERに、答えを用意した。',
       no: '10',
       category: 'PPL・番組連動設計',
       route: '日本 → 韓国',

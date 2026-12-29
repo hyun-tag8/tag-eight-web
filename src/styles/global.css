@@ -44,6 +44,9 @@
      한 화면의 16% 안팎에서 멈춘다. 12vh 때는 216px, 화면의 4분의 1이 비었다. (2026-12-28) */
   --section-y: clamp(3.5rem, 8vh, 6rem);
   /* 섹션 머리 → 본문(카드·목록) */
+  /* 홈 본문 2단: 항목 제목 / 본문. 주석·날짜는 --step-note */
+  --hm-t: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  --hm-b: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
   --head-gap: clamp(2rem, 5vh, 3rem);
 }
 
@@ -2453,3 +2456,53 @@ body {
 .tm__tname { font-family: var(--sans); font-size: .75rem; letter-spacing: .14em; color: var(--ink-55); margin-top: .5rem; }
 .tm__thumb[aria-selected='true'] .tm__tname { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .tm__thumb img, .tm__bar { transition: none; } }
+
+
+/* ============================================================
+   홈 — 글자와 여백 정리 (2026-12-28 대표: 종류가 너무 많아 눈에 안 들어온다)
+   첫 화면 아래 섹션은 글자 5단만 쓴다.
+     영문 라벨(.seclabel) / 제목(.h-lg) / 항목 제목(--hm-t) / 본문(--hm-b) / 주석(--step-note)
+   굵기는 300 과 500(라벨·버튼), 색은 본색과 보조색 두 가지.
+   간격은 라벨→제목, 제목→부제, 그리고 --head-gap 세 가지.
+   ⚠ 홈에만 건다. 같은 클래스를 쓰는 하위 페이지는 그대로다.
+   ============================================================ */
+.vhero ~ .sec .secsub,
+.vhero ~ .sec .svc-brief__lead,
+.vhero ~ .sec .svc-brief__items,
+.vhero ~ .sec .sector__body,
+.vhero ~ .sec .sitem__title,
+.vhero ~ .sec .srow__link,
+.vhero ~ .sec .lab__body,
+.vhero ~ .sec .snsbtn,
+.vhero ~ .sec .btn,
+.vhero ~ .sec .closing__note { font-size: var(--hm-b); }
+
+.vhero ~ .sec .svc-brief__ja,
+.vhero ~ .sec .sector__ja,
+.vhero ~ .sec .closing__answer,
+.vhero ~ .sec .closing__invite { font-size: var(--hm-t); font-weight: 300; line-height: 1.6; }
+
+.vhero ~ .sec .svc-brief__title,
+.vhero ~ .sec .sector__en,
+.vhero ~ .sec .num,
+.vhero ~ .sec .sitem__date,
+.vhero ~ .sec .sector__note { font-size: var(--step-note); }
+.vhero ~ .sec .num { font-weight: 300; letter-spacing: 0; color: var(--ink-55); }
+.vhero ~ .sec.invert .num,
+.vhero ~ .sec.invert .sector__en { color: var(--on-dark-55); }
+
+.vhero ~ .sec .closing__problem {
+  margin-top: clamp(1.75rem, 4vh, 2.5rem);
+  font-weight: 300; font-size: clamp(1.8rem, 3.3vw, 2.9rem); line-height: 1.45;
+}
+.vhero ~ .sec .closing__answer { margin-top: clamp(1.1rem, 2.5vh, 1.6rem); color: #fff; }
+.vhero ~ .sec .closing__invite { margin-top: var(--head-gap); color: #fff; }
+.vhero ~ .sec .closing__note { color: var(--on-dark-55); }
+.vhero ~ .sec .closing__cta { margin-top: var(--head-gap); }
+.vhero ~ .sec.closing { padding-block: var(--section-y); }
+
+/* 빈 칸을 높이로 채우지 않는다. 내용만큼만 선다 */
+.vhero ~ .sec .sector { min-height: 0; gap: .6rem; }
+.vhero ~ .sec .sector__body { margin-top: .9rem; padding-top: .9rem; }
+.vhero ~ .sec .sector__note { margin-top: var(--head-gap); }
+.vhero ~ .sec .hins .sitem { padding-block: .6rem; }
