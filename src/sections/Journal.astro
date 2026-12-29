@@ -34,11 +34,17 @@ const leads = await getLeads(lang);
      목록이 그 분류의 전체 재고를 보여주지 않으면 축적이 전달되지 않는다. (2026-08-28) */
 const rows = (c: (typeof STREAM)[number]) => stream[c];
 const hasStream = STREAM.some((c) => stream[c].length > 0);
+type SC = 'korea' | 'taiwan' | 'notice';
+/* 비교 시안용: 분류를 가리지 않고 가장 새 글 1건, 전체를 날짜순으로 편 목록 */
+const newest = [...leads].sort((a, b) => +b.post.data.date - +a.post.data.date)[0];
+const flat = STREAM.flatMap((c) => stream[c].map((post) => ({ cat: c as SC, post })))
+  .sort((a, b) => +b.post.data.date - +a.post.data.date);
 ---
 {/* ⚠ 다른 하위 페이지(WORKS·COMPANY 등)는 「라벨 + 큰 제목 + 리드문」 3단이지만
     INSIGHT 만 라벨 하나로 끝낸다.
     바로 아래에 검정 대형 카드가 서므로, 머리까지 크면 큰 덩어리가 연달아 두 개가 된다.
     페이지 성격은 아래 「韓国・台湾のメディア施策を、はじめから。」가 이미 말하고 있다. */}
+<div class="jx" data-ins="t">
 <section class="sec sec--flush page-head page-head--slim">
   <div class="wrap">
     <h1 class="label">{d.journal.eyebrow}</h1>
@@ -51,8 +57,24 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
     「업데이트되는 곳」이라는 신호가 사라진다. */}
 <section class="sec sec--lead" data-layout="lead-v193">
   <div class="wrap">
+    {newest && (
+      <a class="ilead jx__one" href={localePath(lang, `/insight/${newest.post.data.postId}`)}
+         style={newest.post.data.cover ? `--cover:url(${newest.post.data.cover})` : undefined}
+         data-cover={newest.post.data.cover ? '' : undefined}>
+        <span class="ilead__meta">
+          <span>{d.journal.cat[newest.cat as SC]}</span>
+          <span>{fmtDate(newest.post.data.date)}</span>
+        </span>
+        <span class="ilead__title"><T text={newest.post.data.title} lang={lang} /></span>
+        {newest.post.data.excerpt && (
+          <span class="ilead__ex">
+            <T text={newest.post.data.excerpt} lang={lang} /><>{newest.post.data.promo && <PromoBadge />}<NewBadge date={newest.post.data.date} /></>
+          </span>
+        )}
+      </a>
+    )}
     {leads.length > 0 && (
-      <div class="leads" data-n={leads.length}>
+      <div class="leads jx__car" data-n={leads.length}>
         <div class="leads__track">
           {leads.map(({ cat, post }) => (
             <a class="ilead" href={localePath(lang, `/insight/${post.data.postId}`)}
@@ -85,10 +107,10 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
             </div>
             <div class="leads__arrows">
               <button class="leads__arw" type="button" data-dir="-1" aria-label="prev">
-                <Arrow dir="left" variant="ring" />
+                <Arrow dir="left" variant="ring" /><Arrow dir="left" variant="chev" size=".7rem" cls="jx__chev" />
               </button>
               <button class="leads__arw" type="button" data-dir="1" aria-label="next">
-                <Arrow dir="right" variant="ring" />
+                <Arrow dir="right" variant="ring" /><Arrow dir="right" variant="chev" size=".7rem" cls="jx__chev" />
               </button>
             </div>
           </div>
@@ -146,7 +168,7 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
     <div class="wrap"><div class="empty">{d.journal.empty}</div></div>
   </section>
 ) : (
-<section class="sec" data-layout="stream-v193">
+<section class="sec jx__rows" data-layout="stream-v193">
   <div class="wrap">
     <div class="srows">
       {STREAM.map((c) => (
@@ -155,7 +177,7 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
               가로 스트립에는 최근 것만 보이므로, 쌓인 글로 가는 길이 여기 하나뿐이다 */}
           <p class="srow__head">
             <a class="srow__link" href={localePath(lang, `/insight/${CAT_SLUG[c]}`)}>
-              <span>{d.journal.cat[c]}</span><Arrow variant="chev" cls="srow__arw" />
+              <span class="jx__full">{d.journal.cat[c]}</span><span class="jx__short" aria-hidden="true">{d.journal.catShort[c as SC]}</span><Arrow variant="chev" cls="srow__arw" />
             </a>
           </p>
           {rows(c).length === 0 ? (
@@ -178,13 +200,122 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
 </section>
 )}
 
+{/* ── 가: 가로 한 줄 ── 분류명을 한 줄로 크게, 고른 하나만 진하다. 아래에 그 분류의 글 */}
+<section class="sec jx__t">
+  <div class="wrap">
+    <div class="it">
+      <div class="it__tabs" role="tablist">
+        {STREAM.map((c, i) => (
+          <button class="it__tab" type="button" role="tab" id={`it-tab-${c}`} aria-controls={`it-panel-${c}`}
+                  aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-label={d.journal.cat[c as SC]}>
+            {d.journal.catShort[c as SC]}
+          </button>
+        ))}
+      </div>
+      <div class="it__panels">
+        {STREAM.map((c, i) => (
+          <div class="it__panel" role="tabpanel" id={`it-panel-${c}`} aria-labelledby={`it-tab-${c}`} data-on={i === 0 ? '' : undefined}>
+            {rows(c).length === 0 ? (
+              <p class="srow__empty">{d.journal.catEmpty}</p>
+            ) : (
+              <div class="irs">
+                {rows(c).slice(0, 6).map((p) => (
+                  <a class="ir" href={localePath(lang, `/insight/${p.data.postId}`)}>
+                    <span class="ir__date">{fmtDate(p.data.date)}</span>
+                    <span class="ir__title"><T text={p.data.title} lang={lang} /><>{p.data.promo && <PromoBadge />}<NewBadge date={p.data.date} /></></span>
+                    <Arrow variant="chev" cls="ir__arw" />
+                  </a>
+                ))}
+              </div>
+            )}
+            <a class="it__all" href={localePath(lang, `/insight/${CAT_SLUG[c as SC]}`)}>
+              <span>{d.journal.cat[c as SC]}</span><Arrow variant="chev" cls="ir__arw" />
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ── 다: 한 목록 ── 분류를 나누지 않고 날짜순 한 줄씩. 분류는 왼쪽 작은 글, 위에서 거를 수 있다 */}
+<section class="sec jx__l">
+  <div class="wrap">
+    <div class="ia">
+      <div class="ia__f">
+        <button class="ia__fb" type="button" data-f="all" aria-pressed="true">{d.journal.catAll}</button>
+        {STREAM.map((c) => (
+          <button class="ia__fb" type="button" data-f={c} aria-pressed="false" aria-label={d.journal.cat[c as SC]}>{d.journal.catShort[c as SC]}</button>
+        ))}
+      </div>
+      <div class="irs irs--all">
+        {flat.map(({ cat, post }) => (
+          <a class="ir ir--w" data-cat={cat} href={localePath(lang, `/insight/${post.data.postId}`)}>
+            <span class="ir__meta"><span>{d.journal.catShort[cat]}</span><span>{fmtDate(post.data.date)}</span></span>
+            <span class="ir__title"><T text={post.data.title} lang={lang} /><>{post.data.promo && <PromoBadge />}<NewBadge date={post.data.date} /></></span>
+            <Arrow variant="chev" cls="ir__arw" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="jsw" role="group" aria-label="비교">
+  <button type="button" data-v="t">가 가로 한 줄</button>
+  <button type="button" data-v="r">나 세 줄, 이름 크게</button>
+  <button type="button" data-v="l">다 한 목록</button>
+  <button type="button" data-v="o">지금</button>
+</div>
+</div>
+
 <ClosingCta lang={lang} />
+
+<script>
+  {
+    /* 비교 시안 전환 (?ins=t|r|l|o). 확정되면 걷어낸다 */
+    const jx = document.querySelector<HTMLElement>('.jx')!;
+    const q = new URLSearchParams(location.search).get('ins');
+    const v = q && 'trlo'.includes(q) ? q : 't';
+    jx.dataset.ins = v;
+    jx.querySelectorAll<HTMLButtonElement>('.jsw button').forEach((b) => {
+      if (b.dataset.v === v) b.setAttribute('aria-pressed', 'true');
+      b.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('ins', b.dataset.v!); location.href = u.toString(); });
+    });
+
+    /* 가: 분류 고르기. 마우스는 올리면 바로, 터치·키보드는 누르면 */
+    const tabs = [...jx.querySelectorAll<HTMLButtonElement>('.it__tab')];
+    const panels = [...jx.querySelectorAll<HTMLElement>('.it__panel')];
+    const pick = (i: number) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => (k === i ? p.setAttribute('data-on', '') : p.removeAttribute('data-on')));
+    };
+    let timer = 0;
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); timer = window.setTimeout(() => pick(i), 60); });
+      t.addEventListener('pointerleave', () => clearTimeout(timer));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        const n = (i + d + tabs.length) % tabs.length; pick(n); tabs[n].focus(); e.preventDefault();
+      });
+    });
+
+    /* 다: 분류로 거르기 */
+    const fbs = [...jx.querySelectorAll<HTMLButtonElement>('.ia__fb')];
+    const irs = [...jx.querySelectorAll<HTMLElement>('.irs--all .ir')];
+    fbs.forEach((b) => b.addEventListener('click', () => {
+      fbs.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      irs.forEach((r) => { r.hidden = b.dataset.f !== 'all' && r.dataset.cat !== b.dataset.f; });
+    }));
+  }
+</script>
 
 <script>
   /* 대형 카드 전환. 스크롤 스냅이 실제 이동을 담당하고,
      스크립트는 화살표·점과 현재 위치 표시만 맡는다.
      ⚠ 자동 재생은 넣지 않는다 — 읽는 도중에 바뀌면 성가시다. */
-  const box = document.querySelector<HTMLElement>('.leads');
+  const box = document.querySelector<HTMLElement>('.leads.jx__car');
   if (box) {
     const track = box.querySelector<HTMLElement>('.leads__track')!;
     const dots = [...box.querySelectorAll<HTMLButtonElement>('.leads__tab')];
@@ -211,3 +342,103 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
     sync();
   }
 </script>
+
+<style>
+  /* ── 비교 시안 공통 ── 어느 안에서 무엇을 보일지 */
+  .jx__short, .jx :global(.jx__chev) { display: none; }
+  .jx[data-ins='o'] .jx__one, .jx[data-ins='r'] .jx__one, .jx[data-ins='t'] .jx__car, .jx[data-ins='l'] .jx__car { display: none; }
+  .jx:not([data-ins='t']) .jx__t, .jx:not([data-ins='l']) .jx__l { display: none; }
+  .jx[data-ins='t'] .jx__rows, .jx[data-ins='l'] .jx__rows { display: none; }
+  /* 카드와 목록 사이: 카드 섹션의 아래 여백 + 목록 섹션의 위 여백·괘선이 겹쳐 190px 가 비었다. 한 덩어리로 붙인다 */
+  .jx:not([data-ins='o']) :global(.sec--lead) { padding-bottom: 0; }
+  .jx:not([data-ins='o']) .jx__t, .jx:not([data-ins='o']) .jx__l, .jx:not([data-ins='o']) .jx__rows { border-top: 0; padding-top: clamp(2.5rem, 6vh, 4rem); }
+
+  /* 공용 줄: 날짜 · 제목 · 꺾쇠. 올린 줄만 남는다(WORKS 와 같은 문법) */
+  .irs { border-top: 1px solid var(--ink); }
+  .ir { display: grid; grid-template-columns: minmax(0, 1fr) 1rem; gap: .25rem 1.5rem; align-items: center; padding-block: clamp(1rem, 2.4vh, 1.35rem); border-bottom: 1px solid var(--rule); color: var(--ink); transition: opacity .3s ease; }
+  .ir[hidden] { display: none; }
+  .ir__date { grid-column: 1; font-family: var(--sans); font-size: var(--step-note); letter-spacing: .04em; color: var(--ink-55); white-space: nowrap; }
+  .ir__title { grid-column: 1; font-size: var(--hm-t); font-weight: 300; line-height: 1.55; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .ir__title :global(.nbadge), .ir__title :global(.pbadge) { margin-left: .7rem; vertical-align: .25em; }
+  .ir :global(.ir__arw) { grid-column: 2; grid-row: 1 / span 2; width: 1rem; height: 1rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  @media (min-width: 52rem) {
+    .ir { grid-template-columns: 7.5rem minmax(0, 1fr) 1rem; align-items: baseline; }
+    .ir__title { grid-column: 2; }
+    .ir :global(.ir__arw) { grid-column: 3; grid-row: auto; align-self: center; }
+  }
+  @media (hover: hover) {
+    .irs:hover .ir { opacity: .28; }
+    .irs:hover .ir:hover { opacity: 1; }
+    .ir:hover .ir__title { transform: translateX(1rem); }
+    .ir:hover :global(.ir__arw) { transform: translateX(4px) scale(1.7); }
+  }
+
+  /* ── 가: 가로 한 줄 ── */
+  .it__tabs { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem clamp(1.5rem, 5.5vw, 5.5rem); padding-bottom: clamp(.9rem, 2.2vh, 1.4rem); }
+  .it__tab {
+    padding: 0; border: 0; background: none; cursor: pointer; text-align: left; white-space: nowrap;
+    font-family: inherit; font-size: clamp(2rem, 9.4vw, 4rem); font-weight: 200; line-height: 1.25; letter-spacing: 0;
+    color: var(--ink); opacity: .26; transform-origin: left bottom;
+    transition: opacity .25s ease, transform .35s cubic-bezier(.16, 1, .3, 1);
+  }
+  .it__tab[aria-selected='true'] { opacity: 1; }
+  @media (hover: hover) {
+    .it__tabs:has(.it__tab:hover) .it__tab:not(:hover) { opacity: .16; }
+    .it__tabs .it__tab:hover { opacity: 1; transform: scale(1.08); }
+  }
+  .it__tab:active { opacity: 1; }
+  @media (min-width: 62rem) { .it__tab { font-size: clamp(4rem, 6.4vw, 6.5rem); } }
+  .it__panel { display: none; }
+  .it__panel[data-on] { display: block; }
+  /* 마우스 화면에서는 세 분류를 한 자리에 겹쳐 둔다. 고른 분류에 따라 아래가 오르내리지 않는다 */
+  @media (hover: hover) and (min-width: 52rem) {
+    .it__panels { display: grid; }
+    .it__panel { display: block; grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .3s ease; }
+    .it__panel[data-on] { visibility: visible; opacity: 1; }
+  }
+  .it__all { display: inline-flex; align-items: center; gap: .6rem; margin-top: clamp(1.1rem, 2.6vh, 1.5rem); font-size: var(--step-note); color: var(--ink-55); transition: color .25s ease; }
+  .it__all :global(.ir__arw) { width: .7rem; height: .7rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  .it__all:hover { color: var(--ink); }
+  .it__all:hover :global(.ir__arw) { transform: translateX(4px); }
+
+  /* ── 나: 세 줄, 이름 크게 ── */
+  .jx[data-ins='r'] .jx__full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .jx[data-ins='r'] .jx__short { display: inline; }
+  .jx[data-ins='r'] :global(.srow__link) { font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 200; letter-spacing: 0; line-height: 1.2; padding-bottom: 0; border-bottom: 0; gap: .9rem; }
+  .jx[data-ins='r'] :global(.srow__link:hover) { transform: none; gap: 1.2rem; }
+  .jx[data-ins='r'] :global(.srow__arw) { width: .8rem; height: .8rem; }
+  .jx[data-ins='r'] :global(.sitem__title) { font-size: var(--hm-b); }
+  .jx[data-ins='r'] :global(.sitem) { transition: opacity .3s ease; }
+  @media (hover: hover) {
+    .jx[data-ins='r'] :global(.srows:has(.sitem:hover) .sitem:not(:hover)) { opacity: .28; }
+    .jx[data-ins='r'] :global(.sitem:hover) { transform: none; }
+    .jx[data-ins='r'] :global(.sitem:hover .sitem__title) { text-decoration: none; }
+  }
+  /* 카드 넘기기: 아래의 분류 탭과 원 화살표를 걷고, 카드 오른쪽 위의 얇은 꺾쇠로 */
+  .jx[data-ins='r'] :global(.leads__tabs), .jx[data-ins='r'] .leads__arw :global(.arw--ring) { display: none; }
+  .jx[data-ins='r'] .leads__arw :global(.jx__chev) { display: block; width: .7rem; height: 1.1rem; }
+  .jx[data-ins='r'] :global(.leads__nav) { position: absolute; z-index: 2; top: clamp(1.4rem, 3.4vw, 2.4rem); right: clamp(1.4rem, 3.4vw, 2.6rem); margin: 0; }
+  .jx[data-ins='r'] :global(.leads__arrows) { gap: 1.6rem; }
+  .jx[data-ins='r'] :global(.leads__arw) { color: rgba(255, 255, 255, .7); padding: .5rem; }
+  .jx[data-ins='r'] :global(.leads__arw:hover) { color: #fff; }
+
+  /* ── 다: 한 목록 ── */
+  .ia__f { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: clamp(1rem, 2.4vh, 1.4rem); }
+  .ia__fb { padding: .2rem 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: var(--hm-b); color: var(--ink); opacity: .4; transition: opacity .25s ease; }
+  .ia__fb:hover { opacity: .75; }
+  .ia__fb[aria-pressed='true'] { opacity: 1; font-weight: 500; }
+  .ir--w { padding-block: clamp(1.3rem, 3.2vh, 1.9rem); }
+  .ir__meta { grid-column: 1; display: flex; gap: .2rem 1.25rem; font-size: var(--step-note); line-height: 1.8; color: var(--ink-55); }
+  .ir--w .ir__title { font-size: clamp(1.25rem, 2.1vw, 1.9rem); font-weight: 200; line-height: 1.5; }
+  @media (min-width: 62rem) {
+    .ir--w { grid-template-columns: 12rem minmax(0, 1fr) 1rem; align-items: center; }
+    .ir--w .ir__meta { flex-direction: column; }
+  }
+
+  /* 비교 버튼 */
+  .jsw { position: fixed; z-index: 60; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; background: rgba(11, 11, 10, .92); border-radius: 999px; max-width: calc(100vw - 1rem); }
+  .jsw button { padding: .5rem .9rem; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .7); font: 500 .78rem/1 var(--cjk); white-space: nowrap; cursor: pointer; }
+  .jsw button[aria-pressed='true'] { background: #fff; color: #0b0b0a; }
+  @media (max-width: 40rem) { .jsw button { padding: .5rem .6rem; font-size: .68rem; } }
+  @media (prefers-reduced-motion: reduce) { .ir, .ir__title, .it__tab, .it__panel { transition: none; } }
+</style>
