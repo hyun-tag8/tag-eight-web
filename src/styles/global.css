@@ -2090,58 +2090,6 @@ body {
    --btn-radius 를 바꿔 원형/각형을 전환한다.
    ============================================================ */
 
-:root { --btn-radius: 0; }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  padding: 1.05rem 2.3rem;
-  min-height: 3rem;  /* 터치 타깃 */
-  border: 1px solid currentColor;
-  border-radius: var(--btn-radius);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: var(--step-0);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: var(--ink);
-  transition: background-color .3s ease, color .3s ease;
-}
-/* 라벨은 별도 span 이라 확대해도 버튼 크기가 흔들리지 않는다 */
-.btn > span:not(.btn__arrow):not(.btn__slot) {
-  display: inline-block;
-  transition: transform .35s cubic-bezier(.16,1,.3,1);
-}
-/* 꺾쇠는 평상시엔 없다. 호버하면 자리가 열리며 나타난다.
-   버튼은 이미 사각 테두리라 안에 선을 상주시키면 선이 두 겹으로 보인다. */
-.btn__slot {
-  display: inline-flex; align-items: center;
-  width: 0; margin-left: 0; opacity: 0; overflow: hidden;
-  transition: width .38s cubic-bezier(.16,1,.3,1),
-              margin-left .38s cubic-bezier(.16,1,.3,1),
-              opacity .3s ease;
-}
-.btn:hover .btn__slot { width: .55rem; margin-left: .9rem; opacity: 1; }
-.btn__arrow { flex: none; }
-.btn:hover { background: var(--ink); color: var(--white); }
-.btn:hover > span:not(.btn__arrow):not(.btn__slot) { transform: scale(1.12); }
-
-
-/* 검정 배경 위 */
-.btn--on-dark { color: #fff; }
-.btn--on-dark:hover { background: #fff; color: var(--ink); }
-
-@media (prefers-reduced-motion: reduce) {
-  .btn > span, .btn__arrow, .btn__slot { transition: none; }
-  .btn:hover > span:not(.btn__arrow):not(.btn__slot) { transform: none; }
-}
-
-@media (max-width: 30rem) {
-  .btn { padding: 1rem 1.7rem; gap: 0.8rem; font-size: 0.86rem; letter-spacing: 0.12em; }
-}
-
 /* ============================================================
    CAPABILITIES 아코디언
    각 영역을 펼치면 그 영역으로 한 일이 바로 나온다.

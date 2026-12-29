@@ -1,0 +1,86 @@
+/* 비교용. 각진 흑백 버튼 여섯 가지. 고른 하나만 global.css 로 옮긴다 (2026-12-29)
+   --k 잉크, --p 종이. 검은 바탕(.btn--on-dark)에서는 둘을 맞바꾼다.
+   .is-h / .is-a 는 비교 화면에서 호버·클릭 모습을 멈춰 보여주기 위한 것 */
+.btn {
+  --k: #0b0b0a; --p: #fff; --mid: #6b6b67;
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 1.05rem 2.3rem; min-height: 3rem;
+  border: 0; border-radius: 0; background: none; color: var(--k);
+  font-family: var(--sans); font-weight: 500; font-size: var(--step-0);
+  letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .24s, background-color .24s, box-shadow .24s, transform .24s, background-size .32s;
+}
+.btn::before, .btn::after { content: none; position: absolute; z-index: -1; pointer-events: none; }
+.btn--on-dark { --k: #fff; --p: #0b0b0a; --mid: #a3a39e; }
+.btn:focus-visible { outline: 2px solid var(--k); outline-offset: 6px; }
+.btn__slot { display: none; }
+.btn__arrow { flex: none; }
+/* 누르는 순간은 바로, 떼면 천천히 */
+.btn:is(:active, .is-a), .btn:is(:active, .is-a)::before, .btn:is(:active, .is-a)::after { transition-duration: .06s !important; }
+@media (max-width: 30rem) { .btn { padding: 1rem 1.7rem; font-size: .86rem; } }
+
+/* 1 — 흰 면이 왼쪽에서 밀고 들어온다. 누르면 테두리가 두꺼워진다 */
+[data-btn='1'] .btn { background: var(--k); color: var(--p); }
+[data-btn='1'] .btn::before { content: ''; inset: 1px; background: var(--p); transform: scaleX(0); transform-origin: left; transition: transform .34s cubic-bezier(.65,0,.2,1), inset .1s; }
+[data-btn='1'] .btn:is(:hover, .is-h, :active, .is-a) { color: var(--k); }
+[data-btn='1'] .btn:is(:hover, .is-h, :active, .is-a)::before { transform: none; }
+[data-btn='1'] .btn:is(:active, .is-a)::before { inset: 5px; }
+
+/* 2 — 두께가 있는 판. 올리면 떠오르고, 누르면 바닥까지 내려가며 검게 찬다 */
+[data-btn='2'] .btn { background: var(--p); box-shadow: inset 0 0 0 1px var(--k), 0 5px 0 0 var(--k); }
+[data-btn='2'] .btn::after { content: ''; inset: 0 0 -10px; pointer-events: auto; }
+[data-btn='2'] .btn:is(:hover, .is-h) { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--k), 0 9px 0 0 var(--k); }
+[data-btn='2'] .btn:is(:active, .is-a) { transform: translateY(5px); background: var(--k); color: var(--p); box-shadow: inset 0 0 0 1px var(--k), 0 0 0 0 var(--k); }
+
+/* 3 — 이름 칸과 화살표 칸. 올리면 화살표 칸이 전체로 넓어지고, 누르면 회색이 되며 화살표가 나간다 */
+[data-btn='3'] .btn { padding-right: 5.2rem !important; background: var(--p); box-shadow: inset 0 0 0 1px var(--k); }
+[data-btn='3'] .btn::before { content: ''; inset: 0 0 0 auto; width: 3rem; background: var(--k); transition: width .34s cubic-bezier(.65,0,.2,1), background-color .2s; }
+[data-btn='3'] .btn__slot { display: grid; place-items: center; position: absolute; inset: 0 0 0 auto; width: 3rem; color: var(--p); transition: transform .2s; }
+[data-btn='3'] .btn:is(:hover, .is-h, :active, .is-a) { color: var(--p); }
+[data-btn='3'] .btn:is(:hover, .is-h, :active, .is-a)::before { width: 100%; }
+[data-btn='3'] .btn:is(:active, .is-a) { box-shadow: inset 0 0 0 1px var(--mid); }
+[data-btn='3'] .btn:is(:active, .is-a)::before { background: var(--mid); }
+[data-btn='3'] .btn:is(:active, .is-a) .btn__slot { transform: translateX(.5rem); transition-duration: .06s; }
+@media (max-width: 30rem) { [data-btn='3'] .btn { padding-right: 4rem !important; } }
+
+/* 4 — 모서리 네 개만. 올리면 선이 이어져 상자가 되고, 누르면 속이 찬다 */
+[data-btn='4'] .btn {
+  --w: 14px; --h: 14px;
+  background:
+    linear-gradient(var(--k) 0 0) 0 0 / var(--w) 2px, linear-gradient(var(--k) 0 0) 0 0 / 2px var(--h),
+    linear-gradient(var(--k) 0 0) 100% 0 / var(--w) 2px, linear-gradient(var(--k) 0 0) 100% 0 / 2px var(--h),
+    linear-gradient(var(--k) 0 0) 0 100% / var(--w) 2px, linear-gradient(var(--k) 0 0) 0 100% / 2px var(--h),
+    linear-gradient(var(--k) 0 0) 100% 100% / var(--w) 2px, linear-gradient(var(--k) 0 0) 100% 100% / 2px var(--h);
+  background-repeat: no-repeat;
+}
+[data-btn='4'] .btn:is(:hover, .is-h, :active, .is-a) { --w: 51%; --h: 51%; }
+[data-btn='4'] .btn:is(:active, .is-a) { background-color: var(--k); color: var(--p); }
+
+/* 5 — 겹쳐 놓은 종이(LAB 표지와 같은 생각). 올리면 앞뒤가 바뀌고, 누르면 한 장으로 포개진다 */
+[data-btn='5'] .btn { color: var(--p); }
+[data-btn='5'] .btn::before { content: ''; inset: 0; z-index: -2; background: var(--p); box-shadow: inset 0 0 0 1px var(--k); transform: rotate(-4deg); transition: transform .3s cubic-bezier(.3,1.4,.5,1), background-color .2s; }
+[data-btn='5'] .btn::after { content: ''; inset: 0; background: var(--k); box-shadow: inset 0 0 0 1px var(--k); transition: background-color .2s; }
+[data-btn='5'] .btn:is(:hover, .is-h) { color: var(--k); }
+[data-btn='5'] .btn:is(:hover, .is-h)::before { transform: rotate(4deg); background: var(--k); }
+[data-btn='5'] .btn:is(:hover, .is-h)::after { background: var(--p); }
+[data-btn='5'] .btn:is(:active, .is-a) { color: var(--p); }
+[data-btn='5'] .btn:is(:active, .is-a)::before { transform: none; }
+[data-btn='5'] .btn:is(:active, .is-a)::after { background: var(--mid); box-shadow: inset 0 0 0 1px var(--mid); }
+
+/* 6 — #8 로고의 기울기. 올리면 옆으로 빗금 두 줄이 나오고, 누르면 똑바로 서며 흑백이 뒤집힌다 */
+[data-btn='6'] .btn { color: var(--p); }
+[data-btn='6'] .btn::before { content: ''; inset: 0; background: var(--k); box-shadow: inset 0 0 0 1px var(--k); transform: skewX(-12deg); transition: transform .24s cubic-bezier(.65,0,.2,1), background-color .24s; }
+[data-btn='6'] .btn::after { content: ''; top: 0; bottom: 0; left: calc(100% + 6px); width: 18px; background: linear-gradient(90deg, var(--k) 0 6px, transparent 6px 12px, var(--k) 12px 18px); transform: skewX(-12deg) scaleX(0); transform-origin: left; transition: transform .28s cubic-bezier(.65,0,.2,1); }
+[data-btn='6'] .btn:is(:hover, .is-h)::after { transform: skewX(-12deg); }
+[data-btn='6'] .btn:is(:active, .is-a) { color: var(--k); }
+[data-btn='6'] .btn:is(:active, .is-a)::before { transform: none; background: var(--p); }
+[data-btn='6'] .btn:is(:active, .is-a)::after { transform: skewX(-12deg) scaleX(0); }
+
+@media (prefers-reduced-motion: reduce) { .btn, .btn::before, .btn::after, .btn__slot { transition: none !important; } }
+
+/* 비교용 하단 바 */
+.b6bar { position: fixed; z-index: 90; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 6px; background: #fff; box-shadow: 0 0 0 1px #0b0b0a, 0 8px 24px rgba(0,0,0,.18); font: 500 14px/1 var(--sans); white-space: nowrap; }
+.b6bar button, .b6bar a { min-width: 40px; height: 40px; padding: 0 10px; display: grid; place-items: center; border: 0; background: none; color: #0b0b0a; font: inherit; cursor: pointer; }
+.b6bar button[aria-pressed='true'] { background: #0b0b0a; color: #fff; }

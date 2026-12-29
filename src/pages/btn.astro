@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+const S = [
+  ['1', '밀려드는 면', '흰 면이 왼쪽에서 밀고 들어옵니다', '테두리가 두꺼워집니다'],
+  ['2', '두께 있는 판', '판이 위로 떠오릅니다', '바닥까지 내려가며 검게 찹니다'],
+  ['3', '두 칸 상자', '화살표 칸이 전체로 넓어집니다', '회색이 되고 화살표가 나아갑니다'],
+  ['4', '모서리 네 개', '선이 이어져 상자가 됩니다', '속이 검게 찹니다'],
+  ['5', '겹쳐 놓은 종이', '앞장과 뒷장이 바뀝니다', '한 장으로 포개집니다'],
+  ['6', '#8의 기울기', '옆으로 빗금 두 줄이 나옵니다', '똑바로 서며 흑백이 뒤집힙니다'],
+];
+---
+<Base lang="ja" title="버튼 샘플 6개" description="비교용" path="/btn" noindex={true}>
+  <section class="sec sec--flush page-head"><div class="wrap b6" lang="ko">
+    <h1>버튼 샘플 6개</h1>
+    <p>큰 칸의 버튼에 마우스를 올리고 눌러보세요. 아래 작은 줄은 세 모습을 멈춰 놓은 것입니다.</p>
+    <div class="b6g">
+      {S.map(([n, t, h, a]) => (
+        <article data-btn={n}>
+          <h2><span>{n}</span>{t}</h2>
+          <div class="b6live">
+            <div><button type="button" class="btn"><span>WORKS</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></button></div>
+            <div class="dk"><button type="button" class="btn btn--on-dark"><span>CONTACT</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></button></div>
+          </div>
+          <dl>
+            {[['평소', '', ''], ['호버', 'is-h', h], ['클릭', 'is-a', a]].map(([k, c, x]) => (
+              <div><dt>{k}</dt><dd aria-hidden="true"><span class:list={['btn', c]}><span>WORKS</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></span></dd><dd>{x}</dd></div>
+            ))}
+          </dl>
+          <a class="b6home" href={`/?b=${n}`}>실제 홈에서 {n}번 보기</a>
+        </article>
+      ))}
+    </div>
+  </div></section>
+</Base>
+<style>
+  .b6 { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; }
+  .b6 h1 { font-size: 2rem; font-weight: 500; line-height: 1.3; }
+  .b6 h1 + p { margin-top: .75rem; }
+  .b6g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); gap: 4rem 3rem; margin-top: 3rem; }
+  .b6 h2 { font-size: 1.25rem; font-weight: 500; margin-bottom: .9rem; }
+  .b6 h2 span { margin-right: .7rem; font-family: var(--sans); }
+  .b6live { display: grid; grid-template-columns: 1fr 1fr; box-shadow: 0 0 0 1px var(--rule); }
+  .b6live > div { display: grid; place-items: center; height: 11rem; }
+  .b6live .dk { background: #0b0b0a; }
+  .b6 dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.25rem; }
+  .b6 dt { font-size: .875rem; font-weight: 500; }
+  .b6 dd { font-size: .875rem; line-height: 1.6; color: var(--ink-55); }
+  .b6 dd[aria-hidden] { height: 5rem; display: flex; align-items: center; pointer-events: none; }
+  .b6 dd .btn { zoom: .8; }
+  .b6home { display: inline-block; margin-top: 1rem; padding-block: .6rem; font-size: .9375rem; text-decoration: underline; text-underline-offset: .3em; }
+  @media (max-width: 34rem) { .b6 dl { grid-template-columns: 1fr; gap: .5rem; } .b6 dl > div { display: grid; grid-template-columns: 2.5rem 9.5rem 1fr; align-items: center; } .b6 dd .btn { zoom: .75; } .b6live .btn { zoom: .9; } }
+</style>

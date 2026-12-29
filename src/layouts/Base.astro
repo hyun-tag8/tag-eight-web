@@ -3,6 +3,7 @@ import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { langMeta, type Lang } from '../data/i18n';
+import '../styles/btn6.css';
 import '../styles/global.css';
 
 interface Props { lang: Lang; title: string; description: string; path: string; overHero?: boolean; noindex?: boolean; handwriting?: boolean; image?: string; /** 이 페이지가 존재하는 언어. 기사처럼 langsFor 가 모르는 경로에서 넘긴다 */ langs?: Lang[] }
@@ -14,11 +15,28 @@ const { lang, title, description, path, overHero = false, noindex = false, handw
     <Head lang={lang} title={title} description={description} path={path} noindex={noindex} handwriting={handwriting} image={image} langs={langs} />
   </head>
   <body>
+    <script is:inline>
+      (() => { if (location.pathname.startsWith('/btn')) return; let v = new URLSearchParams(location.search).get('b');
+        try { if (/^[1-6]$/.test(v)) sessionStorage.setItem('b6', v); else v = sessionStorage.getItem('b6'); } catch {}
+        document.documentElement.dataset.btn = /^[1-6]$/.test(v) ? v : '1'; })();
+    </script>
     <a class="skip" href="#main">Skip to content</a>
     <Header lang={lang} path={path} overHero={overHero} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} path={path} langs={langs} />
+    {path !== '/btn' && (
+      <div class="b6bar" lang="ko">
+        {[1, 2, 3, 4, 5, 6].map((n) => <button type="button" data-n={n}>{n}</button>)}
+        <a href="/btn/">한눈에 보기</a>
+      </div>
+    )}
+    <script is:inline>
+      (() => { const r = document.documentElement, bs = [...document.querySelectorAll('.b6bar button')];
+        const paint = () => bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.n === r.dataset.btn)));
+        bs.forEach((b) => b.addEventListener('click', () => { r.dataset.btn = b.dataset.n; try { sessionStorage.setItem('b6', b.dataset.n); } catch {} paint(); }));
+        paint(); })();
+    </script>
   </body>
 </html>
