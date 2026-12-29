@@ -1,6 +1,5 @@
 ---
 import Sentences from '../components/Sentences.astro';
-import Arrow from '../components/Arrow.astro';
 /**
  * CAPABILITIES — 아코디언.
  * 각 영역을 펼치면 그 영역으로 실제로 한 일(케이스)이 바로 나온다.
@@ -96,7 +95,7 @@ const all = getCases(lang);
                       {/* 카드 전체를 반전시키면 시선이 사진으로 가지 않는다.
                           홈 WORKS 와 같은 버튼 하나만 반전시킨다 */}
                       <a class="btn capcase__btn" href={localePath(lang, `/works/${c.slug}`)}>
-                        <span>{d.common.viewMore}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span>
+                        <span>{d.common.viewMore}</span>
                       </a>
                     </div>
                   </div>
