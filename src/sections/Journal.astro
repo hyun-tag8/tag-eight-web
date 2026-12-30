@@ -157,8 +157,8 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
 
   /* 거르기 */
   .ia__f { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: clamp(1rem, 2.4vh, 1.4rem); }
-  .ia__fb { padding: .2rem 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: var(--hm-b); color: var(--ink); opacity: .4; transition: opacity .25s ease; }
-  .ia__fb:hover { opacity: .75; }
+  .ia__fb { padding: .2rem 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: var(--hm-b); color: var(--ink); opacity: .62; transition: opacity .25s ease; }
+  .ia__fb:hover { opacity: .85; }
   .ia__fb[aria-pressed='true'] { opacity: 1; font-weight: 500; }
   .ia__empty { padding-block: clamp(1.3rem, 3.2vh, 1.9rem); font-size: var(--step-note); color: var(--ink-55); }
 
@@ -181,7 +181,7 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
   @media (hover: hover) {
     .irs:hover .ir { opacity: .28; }
     .irs:hover .ir:hover { opacity: 1; }
-    .ir:hover .ir__title { transform: scale(1.06); }
+    .ir:hover .ir__title { transform: scale(var(--grow-s)); }
     .ir:hover :global(.ir__arw) { transform: translateX(4px) scale(1.7); }
   }
   .ir:active .ir__title { transform: scale(1.03); }
