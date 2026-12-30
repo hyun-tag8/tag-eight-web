@@ -92,7 +92,7 @@ const d = t[lang];
      마우스를 떼면 고른 동사만 진하게 남는다 */
   @media (hover: hover) {
     .ct__tabs:has(.ct__tab:hover) .ct__tab:not(:hover) { opacity: .16; }
-    .ct__tabs .ct__tab:hover { opacity: 1; transform: scale(1.1); }
+    .ct__tabs .ct__tab:hover { opacity: 1; transform: scale(var(--grow-l)); }
   }
   .ct__tab:active { opacity: 1; transform: scale(1.06); }
   @media (min-width: 62rem) {

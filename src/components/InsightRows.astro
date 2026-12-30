@@ -45,15 +45,15 @@ const d = t[lang];
     .ir :global(.ir__arw) { grid-column: 3; grid-row: auto; }
   }
   /* 홈용: 제목 한 단 작게(항목 제목 단), 분류와 날짜는 한 줄로 */
-  .irs--compact .ir { padding-block: clamp(1rem, 2.4vh, 1.3rem); }
-  .irs--compact .ir__title { font-size: var(--hm-t); font-weight: 300; line-height: 1.55; }
+  .irs--compact .ir { padding-block: clamp(.85rem, 2vh, 1.1rem); }
+  .irs--compact .ir__title { font-size: clamp(1rem, .9rem + .45vw, 1.25rem); font-weight: 300; line-height: 1.6; }
   @media (min-width: 62rem) { .irs--compact .ir__meta { flex-direction: row; gap: 0 1rem; } }
   /* 호버 — 올린 줄만 남고(WORKS 와 같은 문법) 그 줄의 글이 살짝 커진다.
      font-size 가 아니라 scale 이라 줄 높이와 옆 줄은 밀리지 않는다 */
   @media (hover: hover) {
     .irs:hover .ir { opacity: .28; }
     .irs:hover .ir:hover { opacity: 1; }
-    .ir:hover .ir__title { transform: scale(1.06); }
+    .ir:hover .ir__title { transform: scale(var(--grow-s)); }
     .ir:hover :global(.ir__arw) { transform: translateX(4px) scale(1.7); }
   }
   .ir:active .ir__title { transform: scale(1.03); }

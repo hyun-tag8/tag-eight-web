@@ -1,0 +1,148 @@
+---
+/**
+ * 홈의 INSIGHT 목록. 비교 시안(2026-12-30, 병합 전 정리할 것).
+ *
+ * 대표: "항목 글이 좀 크지 않아. 인사이트 페이지처럼 한국·대만으로 나누면 더 좋을 것 같은데".
+ *   c 두 칸      「韓国 | 台湾」을 나란히, 칸마다 최신 3건. お知らせ는 홈에 두지 않는다
+ *   f 거르기     한 목록 위에 「すべて 韓国 台湾」. 고르면 그 분류의 최신 4건
+ *   o 한 목록    어제 미리보기(분류를 나누지 않은 5건)에서 글씨만 줄인 것
+ * 세 안 모두 제목은 PC 20px · 모바일 16px.
+ */
+import T from './T.astro';
+import Arrow from './Arrow.astro';
+import NewBadge from './NewBadge.astro';
+import PromoBadge from './PromoBadge.astro';
+import InsightRows from './InsightRows.astro';
+import { t, localePath, type Lang } from '../data/i18n';
+import { getHomeList, getStream, fmtDate, CAT_SLUG, type Post } from '../lib/insight';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t[lang];
+type SC = 'korea' | 'taiwan' | 'notice';
+const MARKETS = ['korea', 'taiwan'] as const;
+const stream = await getStream(lang);
+const list = await getHomeList(lang, 5);
+const cols = MARKETS.map((c) => ({ cat: c, posts: stream[c].slice(0, 3) as Post[] }));
+/* 거르기용: 전체 5건 + 시장별 최신 4건을 한 번에 깔고, 어느 버튼에서 보일지를 줄마다 적어 둔다 */
+const inAll = new Set(list.map((r) => r.post.id));
+const perCat = MARKETS.flatMap((c) => stream[c].slice(0, 4).map((post) => ({ cat: c as SC, post })));
+const union = [...list, ...perCat.filter((r) => !inAll.has(r.post.id))]
+  .sort((a, b) => +b.post.data.date - +a.post.data.date);
+const shows = (r: { cat: SC; post: Post }) =>
+  [inAll.has(r.post.id) && 'all', perCat.some((x) => x.post.id === r.post.id) && r.cat].filter(Boolean).join(' ');
+const none = list.length === 0;
+---
+{none ? (
+  <p class="srow__empty">{d.journal.empty}</p>
+) : (
+<div class="hi" data-hi="c">
+  <div class="hi__c">
+    {cols.map(({ cat, posts }) => (
+      <div class="hc">
+        <a class="hc__head" href={localePath(lang, `/insight/${CAT_SLUG[cat]}`)} aria-label={d.journal.cat[cat]}>
+          <span>{d.journal.catShort[cat]}</span><Arrow variant="chev" cls="hc__arw" />
+        </a>
+        {posts.length === 0 ? (
+          <p class="srow__empty hc__empty">{d.journal.catEmpty}</p>
+        ) : (
+          <div class="hc__list">
+            {posts.map((post) => (
+              <a class="hc__item" href={localePath(lang, `/insight/${post.data.postId}`)}>
+                <span class="hc__date">{fmtDate(post.data.date)}</span>
+                <span class="hc__title"><T text={post.data.title} lang={lang} /><>{post.data.promo && <PromoBadge />}<NewBadge date={post.data.date} /></></span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <div class="hi__f">
+    <div class="hf" role="group" aria-label={d.journal.eyebrow}>
+      <button class="hf__b" type="button" data-f="all" aria-pressed="true">{d.journal.catAll}</button>
+      {MARKETS.map((c) => (
+        <button class="hf__b" type="button" data-f={c} aria-pressed="false" aria-label={d.journal.cat[c]}>{d.journal.catShort[c]}</button>
+      ))}
+    </div>
+    <div class="hf__rows">
+      <InsightRows lang={lang} items={union} compact />
+    </div>
+    <script is:inline define:vars={{ map: Object.fromEntries(union.map((r) => [r.post.data.postId, shows(r)])) }}>
+      window.__hiMap = map;
+    </script>
+  </div>
+
+  <div class="hi__o">
+    <InsightRows lang={lang} items={list} compact />
+  </div>
+
+  <div class="hsw" role="group" aria-label="비교">
+    <button type="button" data-v="c">가 두 칸</button>
+    <button type="button" data-v="f">나 거르기 버튼</button>
+    <button type="button" data-v="o">다 한 목록(어제 안)</button>
+  </div>
+</div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.hi').forEach((hi) => {
+    const q = new URLSearchParams(location.search).get('hi');
+    const v = q && 'cfo'.includes(q) ? q : 'c';
+    hi.dataset.hi = v;
+    hi.querySelectorAll<HTMLButtonElement>('.hsw button').forEach((b) => {
+      if (b.dataset.v === v) b.setAttribute('aria-pressed', 'true');
+      b.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('hi', b.dataset.v!); u.hash = 'hi'; location.href = u.toString(); });
+    });
+    /* 나: 거르기 */
+    const map = (window as any).__hiMap as Record<string, string>;
+    const rows = [...hi.querySelectorAll<HTMLAnchorElement>('.hf__rows .ir')];
+    const bs = [...hi.querySelectorAll<HTMLButtonElement>('.hf__b')];
+    const apply = (f: string) => {
+      bs.forEach((x) => x.setAttribute('aria-pressed', x.dataset.f === f ? 'true' : 'false'));
+      rows.forEach((r) => {
+        const id = decodeURIComponent(r.getAttribute('href')!.replace(/\/$/, '').split('/').pop()!);
+        r.hidden = !(map[id] ?? '').split(' ').includes(f);
+      });
+    };
+    bs.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f!)));
+    if (bs.length) apply('all');
+    if (location.hash === '#hi') hi.closest('section')?.scrollIntoView({ block: 'start' });
+  });
+</script>
+
+<style>
+  .hi:not([data-hi='c']) .hi__c, .hi:not([data-hi='f']) .hi__f, .hi:not([data-hi='o']) .hi__o { display: none; }
+
+  /* ── 가: 두 칸 ── 칸 머리(시장 이름)가 그 시장의 전체 목록으로 가는 문 */
+  .hi__c { display: grid; gap: clamp(2.25rem, 6vh, 3rem) clamp(2rem, 5vw, 4.5rem); }
+  @media (min-width: 52rem) { .hi__c { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hc__head { display: inline-flex; align-items: center; gap: .8rem; color: var(--ink); font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 200; line-height: 1.3; transform-origin: left center; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+  .hc__head :global(.hc__arw) { width: .7rem; height: .7rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  .hc__list { margin-top: clamp(.7rem, 1.8vh, 1rem); border-top: 1px solid var(--ink); }
+  .hc__empty { margin-top: clamp(.7rem, 1.8vh, 1rem); padding-top: 1rem; border-top: 1px solid var(--ink); }
+  .hc__item { display: grid; gap: .1rem; padding-block: clamp(.8rem, 1.9vh, 1.05rem); border-bottom: 1px solid var(--rule); color: var(--ink); transition: opacity .3s ease; }
+  .hc__date { font-family: var(--sans); font-size: var(--step-note); letter-spacing: .04em; color: var(--ink-55); }
+  .hc__title { justify-self: start; max-width: 96%; font-size: clamp(1rem, .9rem + .45vw, 1.25rem); font-weight: 300; line-height: 1.6; transform-origin: left center; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .hc__title :global(.nbadge), .hc__title :global(.pbadge) { margin-left: .6rem; vertical-align: .15em; }
+  @media (hover: hover) {
+    .hi__c:has(.hc__item:hover) .hc__item:not(:hover) { opacity: .28; }
+    .hc__item:hover .hc__title { transform: scale(var(--grow-s)); }
+    .hc__head:hover { transform: scale(var(--grow-s)); }
+    .hc__head:hover :global(.hc__arw) { transform: translateX(4px); }
+  }
+
+  /* ── 나: 거르기 ── INSIGHT 페이지와 같은 버튼 */
+  .hf { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: clamp(.8rem, 2vh, 1.1rem); }
+  .hf__b { padding: .2rem 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: var(--hm-b); color: var(--ink); opacity: .62; transition: opacity .25s ease; }
+  .hf__b:hover { opacity: .85; }
+  .hf__b[aria-pressed='true'] { opacity: 1; font-weight: 500; }
+
+  /* 비교 버튼 */
+  .hsw { position: fixed; z-index: 60; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; background: rgba(11, 11, 10, .92); border-radius: 999px; max-width: calc(100vw - 1rem); }
+  .hsw button { padding: .5rem .9rem; border: 0; border-radius: 999px; background: none; color: rgba(255, 255, 255, .7); font: 500 .78rem/1 var(--cjk); white-space: nowrap; cursor: pointer; }
+  .hsw button[aria-pressed='true'] { background: #fff; color: #0b0b0a; }
+  @media (max-width: 40rem) { .hsw button { padding: .5rem .55rem; font-size: .66rem; } }
+  @media (prefers-reduced-motion: reduce) { .hc__item, .hc__title, .hc__head { transition: none; } }
+</style>

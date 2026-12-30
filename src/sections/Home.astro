@@ -5,8 +5,7 @@ import ClosingCta from '../components/ClosingCta.astro';
 import { getCases } from '../data/cases';
 import { company } from '../data/company';
 import { t, localePath, type Lang } from '../data/i18n';
-import { getHomeList } from '../lib/insight';
-import InsightRows from '../components/InsightRows.astro';
+import HomeInsight from '../components/HomeInsight.astro';
 import HomeWorks from '../components/HomeWorks.astro';
 import HomeServices from '../components/HomeServices.astro';
 import LabStrip from '../components/LabStrip.astro';
@@ -53,9 +52,6 @@ const svcAlt: Record<Lang, string[]> = {
   ],
 };
 
-/* 홈의 INSIGHT — INSIGHT 페이지와 같은 한 목록으로 5건.
-   분류마다 최신 1건은 반드시 들어간다(한국 글만 뜨면 대만을 다룬다는 신호가 사라진다). */
-const insightRows = await getHomeList(lang, 5);
 ---
 
 <!-- 1. 히어로 — 3분할 세로 패널. 각 도시의 타임랩스 위에 아이덴티티가 서서히 떠오른다.
@@ -260,9 +256,7 @@ const insightRows = await getHomeList(lang, 5);
       {/* INSIGHT 페이지와 같은 한 목록(2026-12-29). 분류를 행으로 나누지 않고 날짜순으로 세운다.
           글이 아직 없는 언어판은 준비 중 한 줄. */}
       <div style="margin-top:var(--head-gap)">
-        {insightRows.length === 0
-          ? <p class="srow__empty">{d.journal.empty}</p>
-          : <InsightRows lang={lang} items={insightRows} compact />}
+        <HomeInsight lang={lang} />
       </div>
 
       <p style="margin-top:var(--head-gap)">
