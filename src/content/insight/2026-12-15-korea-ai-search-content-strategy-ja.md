@@ -18,46 +18,7 @@ featured: false
 draft: false
 ---
 
-<style>
-/* ── 0002 AI検索編 전용 (a01-) ── 흑백만. 본문 문장은 원고 그대로 */
-.prose p,.prose li{line-break:strict;overflow-wrap:anywhere}
-.a01-sub{margin-top:.4rem;font-size:1.02rem;font-weight:500;color:var(--ink,#0b0b0a)}
-.a01-box{margin:2rem 0;padding:1.4rem 0 1.2rem;border-top:1px solid var(--ink,#0b0b0a);border-bottom:1px solid rgba(11,11,10,.14)}
-.a01-box .h{margin:0 0 .9rem;font-size:.78rem;font-weight:500;letter-spacing:.04em}
-.a01-box ul{list-style:none;margin:0;padding:0}
-.a01-box li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid rgba(11,11,10,.08);font-size:.88rem;line-height:1.7}
-.a01-box li:last-child{border-bottom:0}
-.a01-box li b{font-weight:500;white-space:nowrap}
-.a01-src{margin:.8rem 0 0;font-size:.74rem;line-height:1.75;color:rgba(11,11,10,.62)}
-.a01-fig{margin:2.4rem 0}
-.a01-fig .fh{margin:0 0 1rem;font-size:.92rem;font-weight:500;line-height:1.6}
-.a01-fig .fh span{display:block;font-size:.68rem;letter-spacing:.12em;color:rgba(11,11,10,.55);margin-bottom:.25rem}
-.a01-row{display:grid;grid-template-columns:minmax(8em,13em) 1fr 3.2em;align-items:center;gap:.8rem;margin:.7rem 0}
-.a01-row .k{font-size:.82rem;line-height:1.4}
-.a01-track{position:relative;height:1rem;background:rgba(11,11,10,.07)}
-.a01-fill{position:absolute;top:0;bottom:0;left:0;background:var(--ink,#0b0b0a)}
-.a01-row .v{font-size:.86rem;font-weight:500;text-align:right;white-space:nowrap}
-@media(max-width:560px){.a01-row{grid-template-columns:minmax(0,1fr) 3em;gap:.35rem .6rem}.a01-row .k{grid-column:1/3}.a01-track{grid-column:1/2}}
-.a01-lbl{margin:0 0 .6rem;font-size:.78rem;font-weight:500;letter-spacing:.04em}
-.prose .a01-fig figcaption.a01-cap,.prose .a01-shot figcaption.a01-cap,.a01-cap{margin:.9rem 0 0;text-align:left;font-size:.73rem;line-height:1.75;color:rgba(11,11,10,.62)}
-.prose .a01-tbl{font-size:.84rem;width:100%}
-.prose .a01-tbl td,.prose .a01-tbl th{white-space:normal;vertical-align:top}
-.prose .a01-tbl td:first-child,.prose .a01-tbl th:first-child{white-space:nowrap}
-@media(max-width:640px){.prose .a01-tbl,.prose .a01-tbl tbody,.prose .a01-tbl tr,.prose .a01-tbl td{display:block;width:100%}.prose .a01-tbl thead{display:none}.prose .a01-tbl tr{padding:.8rem 0;border-bottom:1px solid rgba(11,11,10,.12)}.prose .a01-tbl td{padding:.15rem 0;border:0!important;white-space:normal!important}.prose .a01-tbl td:first-child{font-weight:500}.prose .a01-tbl td[data-l]::before{content:attr(data-l)"：";color:rgba(11,11,10,.55);font-size:.92em}}
-.a01-q{margin:1.2rem 0;padding-left:1rem;border-left:2px solid var(--ink,#0b0b0a)}
-.a01-q p{margin:.3rem 0}
-.a01-shot{margin:2.4rem 0}
-.a01-shot img{display:block;width:100%;height:auto;object-fit:contain;filter:none;border:1px solid rgba(11,11,10,.14)}
-.a01-shot--tall img{max-width:420px;margin:0 auto}
-.prose a.a01-cta{display:inline-flex;align-items:center;gap:.7em;margin-top:1.4rem;border:1px solid #B5502E;color:#B5502E;border-radius:999px;padding:.95rem 1.9rem;font-size:.88rem;font-weight:500;letter-spacing:.02em;text-decoration:none;background-image:none;box-shadow:none;transition:background-color .25s ease,color .25s ease}
-.prose a.a01-cta::after{content:"";width:.48em;height:.48em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);flex:none}
-.prose a.a01-cta:hover{background-color:#B5502E;color:#fff}
-.prose .a01-ask{color:#B5502E;font-weight:500}
-.a01-ref{font-size:.8rem;line-height:1.8;color:rgba(11,11,10,.62)}
-.a01-ref p{margin:.6rem 0}
-</style>
-
-<p class="a01-sub">韓国消費者の購買行動から考える、これからのコンテンツ設計</p>
+<p class="ap-sub">韓国消費者の購買行動から考える、これからのコンテンツ設計</p>
 
 AIがすすめたブランドについて、購入前に検索エンジンで改めて調べると回答した韓国の消費者は55%に上ります。レビューや評価を追加で確認する人も54%。
 
@@ -75,7 +36,7 @@ AIは、消費者が新しいブランドや商品と出会う接点になりつ
 
 例えば、韓国の消費者が次のように質問するケースです。
 
-<div class="a01-q">
+<div class="ap-q">
 <p>「両親と一緒に旅行するなら、日本のどの温泉ホテルがおすすめ？」</p>
 <p>「日本旅行で買っておきたいスキンケア商品は？」</p>
 </div>
@@ -86,7 +47,7 @@ AIは条件に合った候補を提案し、消費者はこれまで知らなか
 
 Criteoが2026年11月に公開した韓国消費者に関する調査では、興味深い結果が示されています。
 
-<div class="a01-box">
+<div class="ap-data">
 <p class="h">DATA｜AIで発見し、検索やレビューで確かめる韓国消費者</p>
 <ul>
 <li><span>商品探索・購入の過程でChatGPTを利用</span><b>56%</b></li>
@@ -96,15 +57,15 @@ Criteoが2026年11月に公開した韓国消費者に関する調査では、�
 <li><span>レビューや評価を追加で確認</span><b>54%</b></li>
 <li><span>購入前に複数のチャネルを行き来して情報収集</span><b>54%</b></li>
 </ul>
-<p class="a01-src">出典：Criteo 韓国消費者調査（2026年11月）</p>
+<p class="ap-src">出典：Criteo 韓国消費者調査（2026年11月）</p>
 </div>
 
-<figure class="a01-fig" aria-labelledby="a01-f1">
+<figure class="ap-figure" aria-labelledby="a01-f1">
 <p class="fh" id="a01-f1"><span>FIGURE 01</span>AIで発見した後も、情報を確かめる韓国消費者</p>
-<div class="a01-row"><span class="k">AI推薦ブランドを再検索</span><span class="a01-track"><i class="a01-fill" style="width:55%"></i></span><span class="v">55%</span></div>
-<div class="a01-row"><span class="k">レビュー・評価を確認</span><span class="a01-track"><i class="a01-fill" style="width:54%"></i></span><span class="v">54%</span></div>
-<div class="a01-row"><span class="k">AIで新商品を発見</span><span class="a01-track"><i class="a01-fill" style="width:27%"></i></span><span class="v">27%</span></div>
-<figcaption class="a01-cap">出典：Criteo（2026年11月）</figcaption>
+<div class="ap-bar"><span class="k">AI推薦ブランドを再検索</span><span class="ap-track"><i class="ap-fill" style="width:55%"></i></span><span class="v">55%</span></div>
+<div class="ap-bar"><span class="k">レビュー・評価を確認</span><span class="ap-track"><i class="ap-fill" style="width:54%"></i></span><span class="v">54%</span></div>
+<div class="ap-bar"><span class="k">AIで新商品を発見</span><span class="ap-track"><i class="ap-fill" style="width:27%"></i></span><span class="v">27%</span></div>
+<figcaption class="ap-cap">出典：Criteo（2026年11月）</figcaption>
 </figure>
 
 AIが新たな商品発見の接点になる一方で、従来の検索エンジンやレビューも、購入を検討する際の情報源として利用されていることが分かります。
@@ -142,13 +103,13 @@ AI検索への関心が高まる中、GEO（Generative Engine Optimization）と
 
 韓国人旅行者がAIに次のように質問したとします。
 
-<div class="a01-q">
+<div class="ap-q">
 <p>「両親と一緒に泊まるなら、日本のどの温泉ホテルがおすすめ？」</p>
 </div>
 
-<figure class="a01-shot">
+<figure class="ap-shot">
 <img src="/img/insight/2026-12-15-korea-ai-search-chatgpt-hotel.webp" alt="韓国語でChatGPTに温泉ホテルのおすすめを質問した回答画面" width="1600" height="1473" loading="lazy">
-<figcaption class="a01-cap">ChatGPTの回答画面（2026年12月・回答は一例）</figcaption>
+<figcaption class="ap-cap">ChatGPTの回答画面（2026年12月・回答は一例）</figcaption>
 </figure>
 
 AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿泊施設に出会うことができます。
@@ -159,9 +120,9 @@ AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿
 
 旅行者はこうした情報を確かめるために、ホテル名を再検索したり、韓国人宿泊者のレビューを探したりすることが考えられます。
 
-<figure class="a01-shot a01-shot--tall">
+<figure class="ap-shot ap-shot--tall">
 <img src="/img/insight/2026-12-15-korea-ai-search-naver-hotel.webp" alt="AIで知ったホテル名をNAVERで再検索したモバイル画面" width="900" height="1469" loading="lazy">
-<figcaption class="a01-cap">NAVERの検索画面（2026年12月）</figcaption>
+<figcaption class="ap-cap">NAVERの検索画面（2026年12月）</figcaption>
 </figure>
 
 例えば、美しい露天風呂を紹介する動画は、ホテルへの興味や憧れを生み出すきっかけになります。
@@ -180,18 +141,18 @@ AIがホテルを紹介すれば、旅行者はそれまで知らなかった宿
 
 韓国の消費者がAIに次のように質問したとします。
 
-<div class="a01-q">
+<div class="ap-q">
 <p>「日本旅行で買っておきたいビタミンC配合のスキンケア商品は？」</p>
 </div>
 
-<figure class="a01-shot">
+<figure class="ap-shot">
 <img src="/img/insight/2026-12-15-korea-ai-search-ai-skincare.webp" alt="韓国語で生成AIにビタミンC配合スキンケア商品を質問した回答画面" width="1600" height="913" loading="lazy">
-<figcaption class="a01-cap">生成AIの回答画面（2026年12月・回答は一例）</figcaption>
+<figcaption class="ap-cap">生成AIの回答画面（2026年12月・回答は一例）</figcaption>
 </figure>
 
 AIを通じて商品を知ったとしても、消費者はさらに情報を確かめたいと考えるかもしれません。
 
-<div class="a01-q">
+<div class="ap-q">
 <p>「自分の肌質に合うだろうか？」</p>
 <p>「実際の使用感はどうだろう？」</p>
 <p>「韓国で販売されている商品と何が違うのだろう？」</p>
@@ -223,16 +184,16 @@ AIを通じて商品を知ったとしても、消費者はさらに情報を確
 
 興味を持ち、必要な情報を確かめ、ほかの選択肢と比較しながら、自分なりの判断をしていきます。
 
-<figure class="a01-fig" aria-labelledby="a01-f2">
+<figure class="ap-figure" aria-labelledby="a01-f2">
 <p class="fh" id="a01-f2"><span>FIGURE 02</span>コンテンツの役割は、消費者の疑問によって変わる</p>
-<p class="a01-lbl">CONTENT DESIGN｜消費者の疑問に合わせた情報設計</p>
-<table class="a01-tbl"><thead><tr><th>検討の視点</th><th>ホテルに必要な情報</th><th>商品に必要な情報</th></tr></thead><tbody>
+<p class="ap-lbl">CONTENT DESIGN｜消費者の疑問に合わせた情報設計</p>
+<table class="ap-tbl ap-tbl--stack"><thead><tr><th>検討の視点</th><th>ホテルに必要な情報</th><th>商品に必要な情報</th></tr></thead><tbody>
 <tr><td>発見</td><td data-l="ホテル">旅行目的に合った魅力や特徴</td><td data-l="商品">商品の特徴、使用目的</td></tr>
 <tr><td>検証</td><td data-l="ホテル">宿泊体験、客室写真、口コミ</td><td data-l="商品">使用体験、レビュー、商品情報</td></tr>
 <tr><td>比較</td><td data-l="ホテル">立地、客室、食事、料金</td><td data-l="商品">成分、容量、価格、使用方法</td></tr>
 <tr><td>選択</td><td data-l="ホテル">予約方法、キャンセル条件</td><td data-l="商品">販売店舗、免税条件、購入方法</td></tr>
 </tbody></table>
-<figcaption class="a01-cap">TAG EIGHTによる概念図</figcaption>
+<figcaption class="ap-cap">TAG EIGHTによる概念図</figcaption>
 </figure>
 
 もちろん、すべての消費者が「発見・検証・比較・選択」という順序で行動するわけではありません。
@@ -247,7 +208,7 @@ SNSで商品を知った後にAIへ質問する人もいれば、検索エンジ
 
 これからのコンテンツ企画では、従来の問いに加えて、消費者の視点から考えることが重要になります。
 
-<table class="a01-tbl"><thead><tr><th>これまでの問い</th><th>これから加えたい視点</th></tr></thead><tbody>
+<table class="ap-tbl ap-tbl--stack"><thead><tr><th>これまでの問い</th><th>これから加えたい視点</th></tr></thead><tbody>
 <tr><td>何を宣伝するか？</td><td data-l="これから加えたい視点">消費者は何を知りたいのか？</td></tr>
 <tr><td>どのチャネルに掲載するか？</td><td data-l="これから加えたい視点">どこで情報を発見し、確認するのか？</td></tr>
 <tr><td>どんなメッセージで興味を引くか？</td><td data-l="これから加えたい視点">どんな情報が疑問や不安を解消するのか？</td></tr>
@@ -285,15 +246,15 @@ AI検索時代に必要なのは、コンテンツを増やすことだけでは
 
 その出発点となるのは、企業が何を伝えたいかだけでなく、消費者が何を知りたいかという視点です。
 
-<p class="a01-ask">韓国の消費者が、御社のブランド名をもう一度検索したとき、そこには、選ぶために必要な情報が揃っているでしょうか。</p>
+<p class="ap-ask">韓国の消費者が、御社のブランド名をもう一度検索したとき、そこには、選ぶために必要な情報が揃っているでしょうか。</p>
 
 <p>ブランド名や商品名をお知らせいただければ、韓国語で検索したときにどのような情報が表示されるのか、まず一緒に確かめます。</p>
 
-<a class="a01-cta" href="/contact/?s=korea-ai-search-content-strategy">韓国での検索結果を一緒に確かめる</a>
+<a class="btn btn--long" href="/contact/?s=korea-ai-search-content-strategy"><span>韓国での検索結果を一緒に確かめる</span></a>
 
 ## 参考資料・調査について
 
-<div class="a01-ref">
+<div class="ap-ref">
 
 Criteo（2026年11月30日）<br>
 「2026 하반기 한국 소비자 트렌드: AI 활용부터 구매 행태까지 데이터로 살펴보기」<br>
