@@ -29,9 +29,11 @@
 | 항목 : 값 목록 | `<div class="ap-data"><p class="h">DATA｜…</p><ul><li>항목 <b>56%</b></li></ul></div>` |
 | 도표 묶음 | `<figure class="ap-figure"><p class="fh"><span>FIGURE 01</span>제목</p>…<figcaption class="ap-cap">…</figcaption></figure>` |
 | 글머리 사진(테두리 없이 넓게) | `<figure class="ap-hero"><img … style="object-position:100% 60%"><figcaption>イメージ</figcaption></figure>` (초점만 img 의 style 로) |
+| 글머리 사진(출처는 사진 안) | `<figure class="ap-hero ap-hero--in"><img …><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>` (AI 생성이면 `ap-fig--mono` 를 더하고 `イメージ・AI生成`) |
 | 사진(AI 생성 이미지는 흑백) | `<figure class="ap-fig ap-fig--mono"><img …><figcaption>…</figcaption></figure>` |
 | 화면 캡처 | `<figure class="ap-shot">` (세로로 긴 캡처는 `ap-shot ap-shot--tall`) |
 | 문장이 들어가는 표 | `<table class="ap-tbl">`, 모바일에서 행을 쌓으려면 `ap-tbl ap-tbl--stack` + 각 `td` 에 `data-l="열 이름"` |
+| 달력 도표(기간에 날짜 겹쳐 보기) | `<figure class="ap-figure ap-cal" style="--from:42.11%;--to:52.63%"><p class="fh">제목</p><div class="ap-cal__hd"><span>連休<b>4/3–4/6</b></span></div><ul><li class="on"><b>仙台</b><span class="ap-cal__tr" aria-hidden="true"><i style="left:…%;width:…%"></i></span><span class="v">4/5</span></li>…</ul><figcaption class="ap-cap">…</figcaption></figure>` |
 | 인용한 물음 | `<div class="ap-q"><p>…</p></div>` |
 | 두 갈래 비교 | `<div class="ap-two"><div><p class="pl">Seoul</p><p>…</p></div><div>…</div></div>` |
 | 단계 흐름 | `<figure class="ap-flow"><figcaption>…</figcaption><p class="ap-key"><span><i></i>確定前</span><span><i class="on"></i>確定後</span></p><div class="ap-lane"><p class="nm">ホテル</p><ol><li>…</li></ol></div></figure>` |

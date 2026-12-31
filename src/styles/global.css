@@ -2627,6 +2627,23 @@ body {
   .prose .ap-tbl--stack td[data-l]::before { content: attr(data-l) "："; color: var(--ink-55); }
 }
 
+/* 달력 도표 — 도시별 기간(선)과 도달일(점)을 특정 기간(회색 세로 띠)에 겹쳐 본다.
+   띠의 위치는 figure 의 --from / --to(%), 선은 i 의 left / width(%). 띠와 겹치는 행은 li.on */
+.prose .ap-cal { padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); color: var(--ink); }
+.ap-cal__hd, .prose .ap-cal li { display: grid; grid-template-columns: 3rem 1fr 3rem; }
+.ap-cal__hd span { grid-column: 2; margin-left: calc((var(--from) + var(--to)) / 2); width: max-content; transform: translateX(-50%); padding-bottom: .45rem; font-size: var(--ap-label); font-weight: 500; line-height: 1.5; text-align: center; }
+.ap-cal__hd b { display: block; font-family: var(--sans); font-weight: 300; font-size: var(--step-2); line-height: 1.2; }
+.prose .ap-cal ul { list-style: none; margin: 0; padding: 0; }
+.prose .ap-cal li { margin: 0; padding: 0; font-size: var(--ap-note); line-height: 2.7rem; }
+.prose .ap-cal li::before { content: none; }
+.ap-cal li b { font-weight: 400; }
+.ap-cal__tr { position: relative; border-top: 1px solid var(--rule); background: linear-gradient(90deg, transparent var(--from), rgba(11, 11, 10, .12) var(--from), rgba(11, 11, 10, .12) var(--to), transparent var(--to)); }
+.ap-cal__tr i { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: var(--ink); }
+.ap-cal__tr i::after { content: ""; position: absolute; right: -2px; top: 50%; width: .8rem; height: .8rem; margin-top: -.4rem; border-radius: 50%; background: var(--ink); }
+.ap-cal li .v { position: relative; text-align: right; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.ap-cal li.on b, .ap-cal li.on .v { font-weight: 600; }
+.ap-cal__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 /* 인용한 물음 */
 .prose .ap-q { margin: 1.2rem 0; padding-left: 1rem; border-left: 2px solid var(--ink); }
 .prose .ap-q p { margin: .3rem 0; }
@@ -2677,6 +2694,9 @@ body {
 .prose .ap-hero img { border: 0; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (min-width: 700px) { .prose .ap-hero img { aspect-ratio: 16 / 8; } }
 .prose .ap-hero figcaption { margin-top: .5rem; text-align: right; }
+/* 출처를 사진 안에 넣는 글머리 사진. 모바일 3:2 (2026-12-28 대표 결정) — 위 .ap-hero 뒤에 있어야 이긴다 */
+@media (max-width: 699.98px) { .prose .ap-hero--in img { aspect-ratio: 3 / 2; } }
+.prose .ap-hero--in figcaption { position: absolute; right: .6rem; bottom: .6rem; margin: 0; padding: .2rem .5rem; font-size: .68rem; line-height: 1.4; color: #fff; background: rgba(11, 11, 10, .55); }
 
 /* 하루의 시간 띠 — 위끝(밤)에서 아래끝(낮)으로. 눈금 있는 그래프가 아니다.
    .a 위끝의 시각 / .b 시각이 정해지지 않은 구간(점선) / .c 아래끝의 시각 */
