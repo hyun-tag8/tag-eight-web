@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Post from '../../sections/Post.astro';
-import { getPosts, isReservedSlug, langsForPost } from '../../lib/insight';
+import { getPosts, isReservedSlug, langsForPost, shareImage } from '../../lib/insight';
 
 export async function getStaticPaths() {
   const posts = await getPosts('ja');
@@ -18,6 +18,6 @@ const langs = await langsForPost(post.data.postId);
 ---
 <Base lang={lang} title={post.data.seoTitle ?? `${post.data.title}｜INSIGHT｜TAG EIGHT`}
       description={post.data.description ?? post.data.excerpt ?? post.data.title} path={`/insight/${post.data.postId}`}
-      image={post.data.cover} langs={langs}>
+      image={shareImage(post)} langs={langs}>
   <Post lang={lang} post={post} />
 </Base>

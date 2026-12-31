@@ -13,7 +13,7 @@ interface Props {
   noindex?: boolean;
   /** 손글씨 폰트를 로드한다. CJK 라 무거우므로 쓰는 페이지에서만 켠다 */
   handwriting?: boolean;
-  /** OG 이미지 경로. 기사면 그 기사의 cover 를 넘긴다. 없으면 사이트 공통 /og.jpg */
+  /** OG 이미지 경로. 기사면 shareImage(post) 를 넘긴다. 없으면 사이트 공통 /og.jpg */
   image?: string;
   /** 이 페이지가 존재하는 언어. 없으면 langsFor(path) 로 판정 */
   langs?: Lang[];
@@ -25,7 +25,7 @@ const { lang, title, description, path, noindex: noindexProp = false, handwritin
 const noindex = noindexProp || !PUBLIC_LANGS.includes(lang);
 
 /* ⚠ OG 이미지는 절대 URL 이어야 SNS 가 읽는다. 상대 경로면 카드가 비어 보인다.
-   기사는 cover 를, 그 외 페이지는 공통 /og.jpg 를 쓴다. (2026-08-28) */
+   기사는 대표 사진(lib/insight.ts 의 shareImage)을, 그 외 페이지는 공통 /og.jpg 를 쓴다. (2026-08-28) */
 const ogImage = new URL(image ?? '/og.jpg', Astro.site ?? company.url).toString();
 
 /* 손글씨 폰트는 언어마다 다르다 — 하나로 3개 문자권을 못 덮는다.

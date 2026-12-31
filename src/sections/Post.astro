@@ -10,7 +10,7 @@ import Phrased from '../components/Phrased.astro';
 import { t, localePath, langMeta, type Lang } from '../data/i18n';
 import { company } from '../data/company';
 import { render } from 'astro:content';
-import { fmtDate, getByCategory, CAT_SLUG, type Post, type Category } from '../lib/insight';
+import { fmtDate, getByCategory, CAT_SLUG, shareImage, type Post, type Category } from '../lib/insight';
 
 interface Props { lang: Lang; post: Post }
 const { lang, post } = Astro.props;
@@ -77,7 +77,7 @@ const articleLd = JSON.stringify({
   // emit Google's optional DateTime only when an explicit, timezone-aware value exists.
   ...(post.data.publishedAt ? { datePublished: post.data.publishedAt } : {}),
   inLanguage: langMeta[lang].htmlLang,
-  image: [new URL(post.data.cover ?? '/og.jpg', site).toString()],
+  image: [new URL(shareImage(post) ?? '/og.jpg', site).toString()],
   mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
   url: postUrl,
   author: org,
