@@ -28,11 +28,13 @@
 | 경우별 정리(2열) | `<div class="ap-cases"><div class="cd"><span class="ph">① …</span><dl><dt>…</dt><dd>…</dd></dl></div>…</div>` |
 | 항목 : 값 목록 | `<div class="ap-data"><p class="h">DATA｜…</p><ul><li>항목 <b>56%</b></li></ul></div>` |
 | 도표 묶음 | `<figure class="ap-figure"><p class="fh"><span>FIGURE 01</span>제목</p>…<figcaption class="ap-cap">…</figcaption></figure>` |
+| 메인 사진(리드 앞 한 장, 출처는 사진 안) | `<figure class="ap-hero"><img …><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>` |
 | 사진(AI 생성 이미지는 흑백) | `<figure class="ap-fig ap-fig--mono"><img …><figcaption>…</figcaption></figure>` |
 | 화면 캡처 | `<figure class="ap-shot">` (세로로 긴 캡처는 `ap-shot ap-shot--tall`) |
 | 문장이 들어가는 표 | `<table class="ap-tbl">`, 모바일에서 행을 쌓으려면 `ap-tbl ap-tbl--stack` + 각 `td` 에 `data-l="열 이름"` |
 | 인용한 물음 | `<div class="ap-q"><p>…</p></div>` |
 | 두 갈래 비교 | `<div class="ap-two"><div><p class="pl">Seoul</p><p>…</p></div><div>…</div></div>` |
+| 요일 칸 비교(두 나라의 휴일·평일, 나흘) | `<figure class="ap-week"><figcaption>…</figcaption><p class="k">黒は休み、白は平日</p><div class="ws"><div><p class="t">…</p><div class="g"><span></span><span class="d">2/27 土</span>…<span class="n">韓国</span><span class="h">休み</span>…<span class="w">平日</span></div></div>…</div></figure>` |
 | 단계 흐름 | `<figure class="ap-flow"><figcaption>…</figcaption><p class="ap-key"><span><i></i>確定前</span><span><i class="on"></i>確定後</span></p><div class="ap-lane"><p class="nm">ホテル</p><ol><li>…</li></ol></div></figure>` |
 | 휴대폰 알림 | `<div class="ap-lock"><div class="ap-push"><span class="ap-ico">AI</span><b>…</b></div></div>`, 문안까지 보일 때는 `<figure class="ap-msg">` |
 | TAG EIGHT の視点 | `<div class="ap-take"><p class="h">TAG EIGHT の視点</p> … <ol><li>…</li></ol><p class="b">…</p></div>` |
