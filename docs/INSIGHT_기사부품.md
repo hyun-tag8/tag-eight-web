@@ -28,6 +28,7 @@
 | 경우별 정리(2열) | `<div class="ap-cases"><div class="cd"><span class="ph">① …</span><dl><dt>…</dt><dd>…</dd></dl></div>…</div>` |
 | 항목 : 값 목록 | `<div class="ap-data"><p class="h">DATA｜…</p><ul><li>항목 <b>56%</b></li></ul></div>` |
 | 도표 묶음 | `<figure class="ap-figure"><p class="fh"><span>FIGURE 01</span>제목</p>…<figcaption class="ap-cap">…</figcaption></figure>` |
+| 메인 사진(리드 앞 한 장, 출처는 사진 안) | `<figure class="ap-hero"><img …><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>` |
 | 사진(AI 생성 이미지는 흑백) | `<figure class="ap-fig ap-fig--mono"><img …><figcaption>…</figcaption></figure>` |
 | 화면 캡처 | `<figure class="ap-shot">` (세로로 긴 캡처는 `ap-shot ap-shot--tall`) |
 | 문장이 들어가는 표 | `<table class="ap-tbl">`, 모바일에서 행을 쌓으려면 `ap-tbl ap-tbl--stack` + 각 `td` 에 `data-l="열 이름"` |
