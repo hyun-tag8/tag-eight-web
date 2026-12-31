@@ -1,0 +1,21 @@
+---
+/**
+ * 홈 WORKS — 사례마다 「막힌 점」이 물러나고 「둔 수」가 선다. (2026-12-28)
+ * 줄은 WORKS 목록과 같은 CaseRows 를 쓴다. ja 전용.
+ */
+import T from './T.astro';
+import CaseRows from './CaseRows.astro';
+import type { Case } from '../data/cases';
+import { t, localePath, type Lang } from '../data/i18n';
+interface Props { lang: Lang; cases: Case[] }
+const { lang, cases } = Astro.props;
+const d = t[lang];
+---
+<section class="sec" id="works">
+  <div class="wrap">
+    <p class="seclabel">{d.works.eyebrow}</p>
+    <h2 class="h-lg" style="margin-top:clamp(1.75rem,4vh,2.5rem)"><T text={d.works.head} lang={lang} /></h2>
+    <CaseRows lang={lang} cases={cases} />
+    <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span></a></p>
+  </div>
+</section>

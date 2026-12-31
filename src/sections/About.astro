@@ -1,110 +1,105 @@
 ---
 import Sentences from '../components/Sentences.astro';
-import Arrow from '../components/Arrow.astro';
 import T from '../components/T.astro';
-import { t, localePath, type Lang } from '../data/i18n';
+import AboutWhy from '../components/AboutWhy.astro';
+import LinePeople from '../components/LinePeople.astro';
+import { t, type Lang } from '../data/i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t[lang];
-const faces = ['kr', 'jp', 'tw'];
 const creeds = [d.philosophy.vision, d.philosophy.mission, d.philosophy.values];
+/* 긴 제목은 읽점에서 줄을 나눈다 */
+const lines = (h: string) => (h.length > 14 ? h.split(/(?<=、)/) : [h]);
 ---
-{/* VISION 비주얼 — 전체 폭 밴드. CAPABILITIES 와 같은 문법으로 페이지를 연다.
-    ------------------------------------------------------------
-    구 버전은 본문 안에 끼운 3열 인물 사진(AI 모델 컷)이었다.
-    모델 컷은 「우리가 이런 사람들과 일한다」로 읽힌다. 시점을 위로 올려
-    군상(群像)으로 바꾸니 개인이 아니라 흐름이 보인다.
+{/* ABOUT = 사상.
+    맨 위: 가는 선으로 그린 사람들이 저마다 움직이고 그 한가운데에 VISION 문장이 선다(LinePeople)
+    → 선언문(큰 문장이 차례로, 읽고 있는 문장만 진하게, 작은 글은 왼쪽부터 한 자씩 나타난다)
+    → 이름의 유래(검정 화면, # × ∞ 가 굵은 획으로 그어진다).
+    2026-12-29 대표 확정. 경과: 세 도시 영상은 홈과 겹쳐 제외, 유래는 맨 아래, VISION 문장은 맨 위와 VISION 칸 양쪽에. */}
+<div class="abx">
 
-    ⚠ 선 다섯 개의 색은 임의 배색이 아니다.
-      COMPANY 페이지 멤버 5명의 퍼스널 컬러다.
-        #F37021 DONGHYUN LEE  / #3F8F63 YONGJUN PARK
-        #2E6FB7 JEEHYUN YONG  / #C0417A HESTER LIN
-        #6B7043 SHISEI AOKI
-      멤버가 바뀌면 이 이미지도 다시 만들어야 한다.
+  <LinePeople lines={lines(d.philosophy.vision.head)} />
 
-    ⚠ 후처리 3단계가 파일에 구워져 있다. CSS filter 를 쓰지 않는다 —
-      다른 효과와 겹치면 브라우저마다 결과가 갈린다.
-
-        ① 화이트밸런스
-           원본 종이는 아이보리(R252.8 G248.5 B243.6)였다. 사이트가 순백·검정
-           체계라 이 한 장만 누렇게 떴다. 채널별로 나눠 R-B 편차를 +9.1 → +0.07 로 잡음.
-
-        ② 종이 클리핑 (244 이상 → 순백)
-           화이트포인트만으로는 부족했다. 종이 그레인이 245~255 에 퍼져 있어
-           회색빛이 남았다. 244 에서 잘라 완전 순백 83.2% 를 확보.
-           사람 그림자(중간톤 9.8%)와 선은 100% 살아남는 지점이다.
-
-        ③ 선에 퍼스널 컬러 입히기 (strength 0.75)
-           ⚠ 채도 보정으로는 해결되지 않았다. AI 가 그린 선의 47% 가
-             애초에 무채색이었고, 무채색은 채도를 몇 배로 곱해도 0 x n = 0 이다.
-             색을 「보정」한 게 아니라 「입혔다」.
-           사람(굵은 덩어리 2.20%)과 선(가는 구조 4.53%)을 형태로 분리해
-           선에만 칠했다. 사람은 건드리지 않는다.
-           좌→우 5구역에 멤버 순서대로, 경계는 부드럽게 겹쳐 칠했다.
-           밝기는 원본 그대로 유지 — 단색으로 덮으면 스티커처럼 뜬다.
-           결과: 선의 무채 비율 47% → 6.0%
-
-      원본은 public/img/vision-color.webp 에 남겨뒀다.
-      농도를 바꾸려면 strength 값만 조정해 다시 굽는다. */}
-{/* ⚠ 파일명에 버전을 붙인다(-v133). 이미지는 _headers 에서 1년 캐시(immutable)라
-    같은 이름으로 덮어쓰면 방문자 브라우저가 옛 파일을 계속 쓴다.
-    2026-08-24 에 이것 때문에 「배포해도 반영이 안 된다」로 여러 번 헤맸다.
-    이미지를 바꿀 때는 반드시 숫자를 올리고 파일명을 새로 만든다. */}
-<figure class="capband capband--top">
-  <img src="/img/vision-band-v133.webp"
-       srcset="/img/vision-band-sm-v133.webp 1100w, /img/vision-band-v133.webp 2200w"
-       sizes="100vw" width="2200" height="931"
-       alt="" loading="eager" decoding="async" fetchpriority="high" />
-</figure>
-
-{/* ABOUT = 사상. 실체(대표 메시지·팀·会社概要)는 /company 로 분리했다.
-    VISION → MISSION → VALUES 는 하나의 흐름이므로 괘선으로 끊지 않는다.
-    셋의 제목은 크기·굵기·자간을 완전히 통일한다 — 위계가 생기면 「부속」처럼 읽힌다. */}
-{creeds.map((c, i) => (
-  <section class={i === 0 ? 'sec sec--flush page-head--band sec--vision' : 'sec sec--creed'}>
+  <section class="sec sec--flush">
     <div class="wrap">
-      <div class="creed">
-        <p class="label">{c.label}</p>
-        {i === 0
-          ? <h1 class="creed__head"><T text={c.head} lang={lang} /></h1>
-          : <h2 class="creed__head"><T text={c.head} lang={lang} /></h2>}
-        <p class="creed__en">{c.en}</p>
-        <p class="creed__body"><Sentences text={c.body} lang={lang} /></p>
+      <p class="seclabel">ABOUT</p>
+      <div class="mfs">
+        {creeds.map((c, i) => (
+          <div class="mf">
+            <p class="label">{c.label}</p>
+            {i === 0
+              ? <h1 class="mf__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h1>
+              : <h2 class="mf__head">{lines(c.head).map((l) => <span><T text={l} lang={lang} /></span>)}</h2>}
+            <p class="mf__en">{c.en}</p>
+            <p class="mf__body"><Sentences text={c.body} lang={lang} /></p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
-))}
 
-{/* WHY — 사명의 유래. 유일한 반전 화면으로 ABOUT 을 닫는다.
-    기호는 글자가 아니라 마크라, 본문과 같은 수치면 작아 보인다. 제목의 약 2배로 세운다. */}
-<section class="why" id="why">
-  <div class="wrap">
-    <div class="why__inner">
-      <p class="label">{d.why.eyebrow}</p>
-      <div class="whyglyph">
-        <svg class="whyglyph__svg" viewBox="0 0 100 100" aria-hidden="true">
-          <path d="M34 4 L26 96 M70 4 L62 96 M6 32 L96 32 M4 66 L94 66" stroke="currentColor" stroke-width="12" fill="none" />
-        </svg>
-        <span class="whyglyph__x" aria-hidden="true">&times;</span>
-        <svg class="whyglyph__svg" viewBox="0 0 160 92" aria-hidden="true">
-          <path d="M80 46 C64 16, 24 16, 20 46 C24 76, 64 76, 80 46 C96 16, 136 16, 140 46 C136 76, 96 76, 80 46 Z"
-                stroke="currentColor" stroke-width="11" fill="none" stroke-linejoin="round" />
-        </svg>
-      </div>
-      {d.why.lines.map((block) => (
-        <p class="why__lead">{block.map((l) => <span><Sentences text={l} lang={lang} /></span>)}</p>
-      ))}
+  <AboutWhy lang={lang} />
 
-      {/* ABOUT(사상) 다음은 COMPANY(그 사상을 가진 사람들). 읽는 순서지 영업이 아니다.
-          CONTACT 로 닫지 않는 유일한 페이지 — WHY 가 이미 검정이라 CTA 섹션을 또 겹칠 수 없다. */}
-      <p class="why__cta">
-        {/* 바로 위가 「その意志を、名前に込めています。」로 끝나므로 그 이름을 그대로 버튼으로 쓴다.
-            목적지가 문구에 없으므로 aria-label 로 보완한다. */}
-        <a class="btn btn--on-dark" href={localePath(lang, '/company')} aria-label={d.nav.company}>
-          <span>TAG EIGHT</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span>
-        </a>
-      </p>
-    </div>
-  </div>
-</section>
+</div>
+
+<script>
+  {
+    const box = document.querySelector<HTMLElement>('.abx')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduce) {
+      /* 화면 가운데에 온 문장만 진하게. 처음 읽히는 순간 작은 글이 왼쪽부터 한 자씩 나타난다 */
+      box.classList.add('is-focus');
+      const mfs = [...box.querySelectorAll<HTMLElement>('.mf')];
+      /* 작은 글을 한 자씩 감싼다. 영문 줄은 한 자 30ms, 본문은 한 자 60ms(길면 6.5초 안에 끝나게 당긴다) */
+      const wrap = (el: HTMLElement, start: number, per: number) => {
+        const nodes: Text[] = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (tw.nextNode()) nodes.push(tw.currentNode as Text);
+        const total = nodes.reduce((n, t) => n + [...t.data].length, 0);
+        const step = Math.min(per, 6500 / Math.max(total, 1));
+        let i = 0;
+        nodes.forEach((t) => {
+          const f = document.createDocumentFragment();
+          [...t.data].forEach((c) => {
+            if (!c.trim()) { f.append(c); i++; return; }
+            const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c;
+            sp.style.transitionDelay = `${Math.round(start + i * step)}ms`; i++;
+            f.append(sp);
+          });
+          t.replaceWith(f);
+        });
+        return start + total * step;
+      };
+      mfs.forEach((m) => {
+        const en = m.querySelector<HTMLElement>('.mf__en'); const body = m.querySelector<HTMLElement>('.mf__body');
+        const end = en ? wrap(en, 300, 30) : 300;
+        if (body) wrap(body, end + 350, 60);
+      });
+      const fio = new IntersectionObserver((es) => es.forEach((e) => {
+        e.target.classList.toggle('is-on', e.isIntersecting);
+        if (e.isIntersecting) e.target.classList.add('is-in');
+      }), { rootMargin: '-38% 0px -38% 0px' });
+      mfs.forEach((m) => fio.observe(m));
+    }
+  }
+</script>
+
+<style>
+  .abx { overflow-x: clip; }
+  /* 선언문 */
+  .mfs { margin-top: var(--head-gap); }
+  .mf { padding-block: clamp(2.5rem, 9vh, 6rem); border-top: 1px solid var(--rule); transition: opacity .5s ease; }
+  .mf:first-child { border-top-color: var(--ink); }
+  .mf__head { margin: 1.1rem 0 0; font-size: clamp(1.6rem, 6.4vw, 5.8rem); font-weight: 200; line-height: 1.28; }
+  .mf__head span { display: block; }
+  .mf__en { margin-top: 1.2rem; font-family: var(--sans); font-size: var(--step-note); color: var(--ink-55); }
+  .mf__body { margin-top: 1.4rem; font-size: var(--hm-t); font-weight: 300; line-height: 1.8; }
+  .is-focus .mf { opacity: .2; }
+  .is-focus .mf.is-on { opacity: 1; }
+
+  /* 작은 글: 왼쪽부터 한 자씩 차분하게 나타난다 (2026-12-29 대표: "너무 빨리 지나간다, 천천히 한 자 한 자, 차분하게 읽을 수 있을 정도로").
+     글자는 스크립트가 한 자씩 감싸고(.ch) 나타나는 시각을 정한다. 영문 줄 → 본문 순서. */
+  .is-focus .mf :global(.ch) { opacity: 0; transition: opacity .7s ease; }
+  .is-focus .mf.is-in :global(.ch) { opacity: 1; }
+</style>

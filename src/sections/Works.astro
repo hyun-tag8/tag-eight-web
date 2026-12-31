@@ -1,5 +1,6 @@
 ---
 import Sentences from '../components/Sentences.astro';
+import CaseRows from '../components/CaseRows.astro';
 import T from '../components/T.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { getCases } from '../data/cases';
@@ -33,6 +34,8 @@ const list = getCases(lang);
 
     {list.length === 0 ? (
       <div class="empty" style="margin-top:var(--head-gap)">{d.works.empty}</div>
+    ) : list.every((c) => c.move) ? (
+      <CaseRows lang={lang} cases={list} />
     ) : (
       <div class="cases" data-layout="works-v162" style="margin-top:var(--head-gap)">
         {list.map((c) => (

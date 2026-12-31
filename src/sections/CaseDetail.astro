@@ -19,7 +19,7 @@ const total = String(list.length).padStart(2, '0');
 const routeLine = d.works.routeLines[routeKey(item.route)] ?? item.route;
 
 ---
-<article data-layout="case-v153">
+<article data-layout="case-v153" class={item.move ? 'cd' : undefined}>
   {/* 사진 없는 텍스트 헤드.
       도착 시장의 도시 사진을 깔았지만 10건이 3장을 돌려쓰는 구조라
       「이 케이스의 사진」이 아니라 장식이 됐다. 근거가 못 되는 이미지는 뺀다.
@@ -32,7 +32,28 @@ const routeLine = d.works.routeLines[routeKey(item.route)] ?? item.route;
         <span class="case-head__sep" aria-hidden="true">／</span>
         <span class="case-head__route">{routeLine}</span>
       </p>
-      <h1 class="case-head__title"><T text={item.title} lang={lang} /></h1>
+      {item.move ? (
+        <>
+          {item.before && <p class="cd__before"><T text={item.before} lang={lang} /></p>}
+          <h1 class="h-lg cd__move"><T text={item.move} lang={lang} /></h1>
+        </>
+      ) : (
+        <h1 class="case-head__title"><T text={item.title} lang={lang} /></h1>
+      )}
+      {/* 결과를 본문 문장 속에 묻지 않는다. 이미 공개된 수치만, 집계 조건과 함께 */}
+      {item.figures && (
+        <dl class="cd__figs">
+          {item.figures.map((f) => (
+            <div class="cd__fig">
+              <dt>{f.label}</dt>
+              <dd>
+                <span class="cd__num">{f.from && <span class="cd__from">{f.from}<Arrow variant="chev" cls="cd__arw" /></span>}<span class="cd__val">{f.value}</span>{f.unit && <span class="cd__unit">{f.unit}</span>}</span>
+                {f.note && <span class="cd__note">{f.note}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   </header>
 
@@ -101,3 +122,24 @@ const routeLine = d.works.routeLines[routeKey(item.route)] ?? item.route;
 
   <ClosingCta lang={lang} />
 </article>
+
+<style>
+  /* 재편집(2026-12-28): 머리는 「막힌 점 → 둔 수」, 본문은 홈과 같은 글자 단(항목 제목·본문)으로 읽히게 */
+  .cd__before { margin-top: clamp(1.75rem, 4vh, 2.5rem); font-size: var(--hm-t); font-weight: 300; line-height: 1.6; color: var(--ink-55); }
+  .cd__move { margin-top: .5rem; max-width: none; font-weight: 200; }
+  .cd :global(.case-head__meta) { font-size: var(--step-note); }
+  .cd__figs { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); margin: var(--head-gap) 0 0; padding-top: var(--head-gap); border-top: 1px solid var(--ink); }
+  @media (min-width: 60rem) { .cd__figs { grid-template-columns: auto auto; justify-content: start; align-items: end; } }
+  .cd__fig dt { font-size: var(--hm-b); color: var(--ink-55); }
+  .cd__fig dd { margin: .4rem 0 0; }
+  .cd__num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .5rem; font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  .cd__from { display: inline-flex; align-items: center; gap: .6rem; font-size: var(--hm-t); font-weight: 300; color: var(--ink-55); }
+  .cd__from :global(.cd__arw) { width: .9rem; height: .9rem; }
+  .cd__val { font-size: clamp(3.4rem, 9vw, 7.5rem); font-weight: 200; letter-spacing: -.04em; line-height: 1.05; }
+  .cd__unit { font-size: var(--hm-t); font-weight: 300; }
+  .cd__note { display: block; margin-top: .5rem; font-size: var(--step-note); line-height: 1.8; color: var(--ink-55); }
+  .cd :global(.caserows) { padding-top: var(--head-gap); }
+  .cd :global(.caserow__label) { font-size: var(--hm-b); }
+  .cd :global(.caserow__text) { font-size: var(--hm-t); font-weight: 300; line-height: 1.85; color: var(--ink); max-width: 34em; }
+  .cd :global(.essence) { font-size: var(--hm-t); font-weight: 500; line-height: 1.85; max-width: 34em; }
+</style>

@@ -1,16 +1,16 @@
 ---
 /**
- * INSIGHT 목록 — 2층 구조.
+ * INSIGHT 목록.
  *
- *   [1층] 常設(guide)  검색·생성형 엔진에서 들어오는 착지점. 안 변한다.
- *   [2층] 3열 박스      韓国 / 台湾 / お知らせ. 계속 쌓인다.
+ *   [카드]  가장 새 글 1건. 「지금 이 회사가 무엇을 보고 있나」
+ *   [常設]  guide 글이 있을 때만. 검색으로 들어오는 착지점
+ *   [목록]  분류를 나누지 않고 날짜순 한 목록. 분류는 줄 왼쪽의 작은 글, 위에서 거를 수 있다
  *
- * 왜 나누는가 —
- *   날짜순 한 줄로 쌓으면, 검색으로 온 사람이 「NAVERブログとは」를 찾다가
- *   최신 お知らせ 부터 읽게 된다. 착지점과 흐름은 역할이 다르므로 자리도 나눈다.
+ * 2026-12-29 대표 확정(「다 한 목록으로 가자, 호버할 때 글이 살짝 커지는 느낌으로」).
+ * 이전 구성(분류별 카드 넘기기 + 분류 탭 + 3행)은 같은 분류명이 한 화면에 세 번 나오고,
+ * 카드 아래 탭이 목록을 거르는 것처럼 보이지만 카드만 넘겼으며, 카드와 목록 사이가 190px 비어 있었다.
  *
- * ⚠ 台湾 열은 비어도 지운다. 열이 사라지면 「대만은 안 한다」로 읽히므로
- *   준비중을 띄워서라도 3열을 유지한다.
+ * 분류별 전체 페이지(/insight/korea 등)는 그대로 있고, 기사 페이지와 홈의 INSIGHT 블록에서 이어진다.
  */
 import Sentences from '../components/Sentences.astro';
 import T from '../components/T.astro';
@@ -18,21 +18,21 @@ import Arrow from '../components/Arrow.astro';
 import NewBadge from '../components/NewBadge.astro';
 import PromoBadge from '../components/PromoBadge.astro';
 import ClosingCta from '../components/ClosingCta.astro';
+import InsightRows from '../components/InsightRows.astro';
 import { t, localePath, type Lang } from '../data/i18n';
-import { getGuides, getStream, getLeads, fmtDate, STREAM, CAT_SLUG } from '../lib/insight';
+import { getGuides, getStream, fmtDate, STREAM } from '../lib/insight';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t[lang];
 const guides = await getGuides(lang);
 const stream = await getStream(lang);
-/* 첫 화면의 대형 카드 — 분류마다 최신 1건씩, 좌우로 넘긴다 */
-const leads = await getLeads(lang);
-/* ⚠ 대형 카드에 선 글도 아래 3행에 그대로 남긴다.
-     이전에는 중복을 피하려고 뺐지만, 그러면 2건 있는 분류가 1건만 있는 것처럼 보인다.
-     대형 카드는 「지금 읽을 것」, 3행은 「그 분류에 무엇이 쌓여 있는가」로 역할이 다르다.
-     목록이 그 분류의 전체 재고를 보여주지 않으면 축적이 전달되지 않는다. (2026-08-28) */
-const rows = (c: (typeof STREAM)[number]) => stream[c];
+type SC = 'korea' | 'taiwan' | 'notice';
+/* 전체를 날짜순으로 편다. 맨 앞 1건이 대형 카드에 선다.
+   ⚠ 카드에 선 글도 목록에 그대로 남긴다 — 목록은 「무엇이 쌓여 있는가」를 전부 보여 준다. (2026-08-28) */
+const flat = STREAM.flatMap((c) => stream[c].map((post) => ({ cat: c as SC, post })))
+  .sort((a, b) => +b.post.data.date - +a.post.data.date);
+const newest = flat[0];
 const hasStream = STREAM.some((c) => stream[c].length > 0);
 ---
 {/* ⚠ 다른 하위 페이지(WORKS·COMPANY 등)는 「라벨 + 큰 제목 + 리드문」 3단이지만
@@ -49,53 +49,24 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
     페이지 머리 바로 다음. 「지금 이 회사가 무엇을 보고 있나」가 먼저 오고,
     해설(GUIDE)은 그 뒤에 온다 — 해설이 먼저면 매번 같은 화면이 되어
     「업데이트되는 곳」이라는 신호가 사라진다. */}
-<section class="sec sec--lead" data-layout="lead-v193">
+<section class="sec sec--lead jl__lead" data-layout="lead-v200">
   <div class="wrap">
-    {leads.length > 0 && (
-      <div class="leads" data-n={leads.length}>
-        <div class="leads__track">
-          {leads.map(({ cat, post }) => (
-            <a class="ilead" href={localePath(lang, `/insight/${post.data.postId}`)}
-               style={post.data.cover ? `--cover:url(${post.data.cover})` : undefined}
-               data-cover={post.data.cover ? '' : undefined}>
-              <span class="ilead__meta">
-                <span>{d.journal.cat[cat as 'korea' | 'taiwan' | 'notice']}</span>
-                <span>{fmtDate(post.data.date)}</span>
-              </span>
-              <span class="ilead__title"><T text={post.data.title} lang={lang} /></span>
-              {post.data.excerpt && (
-                <span class="ilead__ex">
-                  <T text={post.data.excerpt} lang={lang} /><>{post.data.promo && <PromoBadge />}<>{post.data.promo && <PromoBadge />}<NewBadge date={post.data.date} /></></>
-                </span>
-              )}
-            </a>
-          ))}
-        </div>
-
-        {leads.length > 1 && (
-          <div class="leads__nav">
-            {/* 점 대신 분류명을 쓴다 — 어느 시장 이야기인지가 바로 보이고,
-                「3개 시장을 다룬다」가 넘기기 전에도 전해진다 */}
-            <div class="leads__tabs">
-              {leads.map(({ cat }, i) => (
-                <button class="leads__tab" type="button" data-go={i} aria-current={i === 0 ? 'true' : undefined}>
-                  {d.journal.cat[cat as 'korea' | 'taiwan' | 'notice']}
-                </button>
-              ))}
-            </div>
-            <div class="leads__arrows">
-              <button class="leads__arw" type="button" data-dir="-1" aria-label="prev">
-                <Arrow dir="left" variant="ring" />
-              </button>
-              <button class="leads__arw" type="button" data-dir="1" aria-label="next">
-                <Arrow dir="right" variant="ring" />
-              </button>
-            </div>
-          </div>
+    {newest && (
+      <a class="ilead" href={localePath(lang, `/insight/${newest.post.data.postId}`)}
+         style={newest.post.data.cover ? `--cover:url(${newest.post.data.cover})` : undefined}
+         data-cover={newest.post.data.cover ? '' : undefined}>
+        <span class="ilead__meta">
+          <span>{d.journal.cat[newest.cat]}</span>
+          <span>{fmtDate(newest.post.data.date)}</span>
+        </span>
+        <span class="ilead__title"><T text={newest.post.data.title} lang={lang} /></span>
+        {newest.post.data.excerpt && (
+          <span class="ilead__ex">
+            <T text={newest.post.data.excerpt} lang={lang} /><>{newest.post.data.promo && <PromoBadge />}<NewBadge date={newest.post.data.date} /></>
+          </span>
         )}
-      </div>
+      </a>
     )}
-
   </div>
 </section>
 
@@ -127,17 +98,10 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
   </section>
 )}
 
-{/* ── 2층 · 3행 가로 배열 ─────────────────────────
-    한 행이 한 시장. 왼쪽에 분류가 고정되고, 오른쪽으로 기사가 흐른다.
-    세로 3열이던 것을 가로로 바꾼 이유 —
-      · 글이 쌓일수록 열마다 높이가 어긋나 계단처럼 보였다
-      · 가로면 글이 늘어도 행 높이가 그대로고, 「계속 쌓이고 있다」가 전해진다
-
-    기사는 분류마다 최신 5건까지. 카드가 아니라 목록으로 세운다 —
-    카드는 한 장이 자리를 크게 먹어 한 화면에 1~2건밖에 못 보였다.
-    그 이상은 분류명(전체 보기)으로 간다
-
-    ⚠ 섹션 제목(LATEST 등)은 두지 않는다. 각 행이 이미 분류명을 갖고 있어 같은 말을 두 번 하게 된다.
+{/* ── 한 목록 ─────────────────────────────────────
+    날짜순 한 줄씩. 줄 구성은 WORKS 와 같다(왼쪽 작은 글 · 큰 제목 · 꺾쇠).
+    위의 작은 글로 분류를 거른다. 글이 없는 분류도 버튼은 남긴다 — 사라지면 「대만은 안 한다」로 읽힌다.
+    ⚠ 섹션 제목(LATEST 등)은 두지 않는다.
     ⚠ 아래 삼항의 각 분기에는 요소가 하나만 온다 — 분기 안에 주석을 넣으면 컴파일이 깨진다 */}
 {/* 글이 한 편도 없으면 라벨만 남아 어색하다. 그럴 때는 준비중 한 줄로 끝낸다.
     ko·zh-TW 는 원고가 일본어보다 늦게 붙으므로 이 상태를 지난다 */}
@@ -146,33 +110,18 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
     <div class="wrap"><div class="empty">{d.journal.empty}</div></div>
   </section>
 ) : (
-<section class="sec" data-layout="stream-v193">
+<section class="sec jl__list" data-layout="stream-v200">
   <div class="wrap">
-    <div class="srows">
-      {STREAM.map((c) => (
-        <div class="srow">
-          {/* 분류명은 그 분류의 전체 목록으로 간다.
-              가로 스트립에는 최근 것만 보이므로, 쌓인 글로 가는 길이 여기 하나뿐이다 */}
-          <p class="srow__head">
-            <a class="srow__link" href={localePath(lang, `/insight/${CAT_SLUG[c]}`)}>
-              <span>{d.journal.cat[c]}</span><Arrow variant="chev" cls="srow__arw" />
-            </a>
-          </p>
-          {rows(c).length === 0 ? (
-            <p class="srow__empty">{d.journal.catEmpty}</p>
-          ) : (
-            <div class="slist">
-              {rows(c).slice(0, 5).map((p) => (
-                <a class="sitem" href={localePath(lang, `/insight/${p.data.postId}`)}>
-                  <span class="sitem__date">{fmtDate(p.data.date)}</span>
-                  <span class="sitem__title"><T text={p.data.title} lang={lang} /></span>
-                  <>{p.data.promo && <PromoBadge />}<>{p.data.promo && <PromoBadge />}<NewBadge date={p.data.date} /></></>
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
+    <div class="ia">
+      <div class="ia__f" role="group" aria-label={d.journal.eyebrow}>
+        <button class="ia__fb" type="button" data-f="all" aria-pressed="true">{d.journal.catAll}</button>
+        {STREAM.map((c) => (
+          <button class="ia__fb" type="button" data-f={c} aria-pressed="false" aria-label={d.journal.cat[c as SC]}>{d.journal.catShort[c as SC]}</button>
+        ))}
+      </div>
+      <InsightRows lang={lang} items={flat}>
+        <p class="ia__empty" hidden>{d.journal.catEmpty}</p>
+      </InsightRows>
     </div>
   </div>
 </section>
@@ -181,33 +130,29 @@ const hasStream = STREAM.some((c) => stream[c].length > 0);
 <ClosingCta lang={lang} />
 
 <script>
-  /* 대형 카드 전환. 스크롤 스냅이 실제 이동을 담당하고,
-     스크립트는 화살표·점과 현재 위치 표시만 맡는다.
-     ⚠ 자동 재생은 넣지 않는다 — 읽는 도중에 바뀌면 성가시다. */
-  const box = document.querySelector<HTMLElement>('.leads');
-  if (box) {
-    const track = box.querySelector<HTMLElement>('.leads__track')!;
-    const dots = [...box.querySelectorAll<HTMLButtonElement>('.leads__tab')];
-    const arws = [...box.querySelectorAll<HTMLButtonElement>('.leads__arw')];
-    const n = track.children.length;
-
-    const at = () => Math.round(track.scrollLeft / track.clientWidth);
-    const sync = () => {
-      const i = at();
-      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
-      arws.forEach((a) => {
-        const dir = Number(a.dataset.dir);
-        a.disabled = dir < 0 ? i <= 0 : i >= n - 1;
-      });
-    };
-    const go = (i: number) => {
-      track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth, behavior: 'smooth' });
-    };
-
-    dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.go))));
-    arws.forEach((a) => a.addEventListener('click', () => go(at() + Number(a.dataset.dir))));
-    track.addEventListener('scroll', () => { clearTimeout((track as any)._t); (track as any)._t = setTimeout(sync, 90); });
-    window.addEventListener('resize', sync);
-    sync();
-  }
+  /* 분류로 거르기. 스크립트가 죽어도 전체 목록은 그대로 보인다 */
+  document.querySelectorAll<HTMLElement>('.ia').forEach((box) => {
+    const fbs = [...box.querySelectorAll<HTMLButtonElement>('.ia__fb')];
+    const rows = [...box.querySelectorAll<HTMLElement>('.ir')];
+    const empty = box.querySelector<HTMLElement>('.ia__empty');
+    fbs.forEach((b) => b.addEventListener('click', () => {
+      fbs.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      let n = 0;
+      rows.forEach((r) => { r.hidden = b.dataset.f !== 'all' && r.dataset.cat !== b.dataset.f; if (!r.hidden) n++; });
+      if (empty) empty.hidden = n > 0;
+    }));
+  });
 </script>
+
+<style>
+  /* 카드와 목록을 한 덩어리로: 카드 섹션의 아래 여백 + 목록 섹션의 위 여백·괘선이 겹쳐 190px 가 비었었다 */
+  .jl__lead { padding-bottom: 0; }
+  .jl__list { border-top: 0; padding-top: clamp(2.5rem, 6vh, 4rem); }
+
+  /* 거르기 */
+  .ia__f { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: clamp(1rem, 2.4vh, 1.4rem); }
+  .ia__fb { padding: .2rem 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: var(--hm-b); color: var(--ink); opacity: .62; transition: opacity .25s ease; }
+  .ia__fb:hover { opacity: .85; }
+  .ia__fb[aria-pressed='true'] { opacity: 1; font-weight: 500; }
+  .ia :global(.ia__empty) { padding-block: clamp(1.3rem, 3.2vh, 1.9rem); font-size: var(--step-note); color: var(--ink-55); }
+</style>
