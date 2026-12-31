@@ -21,6 +21,8 @@ const insight = defineCollection({
     /** 같은 글의 언어판을 잇는 열쇠. 언어가 달라도 같은 값 */
     postId: z.string(),
     title: z.string(),
+    /** 좁은 화면(600px 이하)에서 제목을 끊을 폭. 예: 11em. 없으면 문절 단위로 자연스럽게 끊긴다 */
+    titleMax: z.string().regex(/^[0-9.]+(em|rem|ch)$/).optional(),
     /** 목록·메타 설명에 쓰는 한 줄 */
     excerpt: z.string().optional(),
     /** 검색 결과용 <title>. 없으면 「제목｜INSIGHT｜TAG EIGHT」 */
