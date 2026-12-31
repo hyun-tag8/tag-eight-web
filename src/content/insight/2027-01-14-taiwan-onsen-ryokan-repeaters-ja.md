@@ -21,16 +21,19 @@ draft: false
 
 インバウンド調査サービス「youknowme」は2026年11月6日から9日まで、台湾国際旅行博の会場でアンケートを行い、3,070人から回答を得ました。
 
-「多少高くてもお金を払いたい体験」に温泉旅館への宿泊を選んだ人は、訪日1回で33.5%、10回以上で54.4%でした。
+「多少高くてもお金を払いたい体験」を三つまで選んでもらうと、温泉旅館への宿泊は、訪日1回の人で33.5%、10回以上の人で54.4%でした。訪日回数が多い層ほど割合が高く、10回以上では「高級和食・寿司・和牛」の50.2%を上回って最も多くなりました。
 
 <figure class="ap-figure">
 <p class="fh">温泉旅館への宿泊に「多少高くてもお金を払いたい」</p>
 <div class="ap-chart">
-<div class="ap-bar"><span class="k">訪日1回</span><span class="ap-track"><i class="ap-fill" style="width:33.5%"></i></span><span class="v">33.5%</span></div>
-<div class="ap-bar"><span class="k">回答者全体</span><span class="ap-track"><i class="ap-fill" style="width:43.4%"></i></span><span class="v">43.4%</span></div>
-<div class="ap-bar"><span class="k">訪日10回以上</span><span class="ap-track"><i class="ap-fill" style="width:54.4%"></i></span><span class="v">54.4%</span></div>
+<div class="ap-bar"><span class="k">訪日0回（183人）</span><span class="ap-track"><i class="ap-fill" style="width:25.1%"></i></span><span class="v">25.1%</span></div>
+<div class="ap-bar"><span class="k">訪日1回（251人）</span><span class="ap-track"><i class="ap-fill" style="width:33.5%"></i></span><span class="v">33.5%</span></div>
+<div class="ap-bar"><span class="k">訪日2〜3回（708人）</span><span class="ap-track"><i class="ap-fill" style="width:35.7%"></i></span><span class="v">35.7%</span></div>
+<div class="ap-bar"><span class="k">訪日4〜5回（650人）</span><span class="ap-track"><i class="ap-fill" style="width:42.9%"></i></span><span class="v">42.9%</span></div>
+<div class="ap-bar"><span class="k">訪日6〜9回（487人）</span><span class="ap-track"><i class="ap-fill" style="width:49.3%"></i></span><span class="v">49.3%</span></div>
+<div class="ap-bar"><span class="k">訪日10回以上（791人）</span><span class="ap-track"><i class="ap-fill" style="width:54.4%"></i></span><span class="v">54.4%</span></div>
 </div>
-<figcaption class="ap-cap">youknowme調べ。2026年11月、台湾国際旅行博の来場者3,070人が回答。支払った金額ではなく、意向を聞いた結果です。</figcaption>
+<figcaption class="ap-cap">youknowme調べ。2026年11月、台湾国際旅行博の来場者3,070人が回答。最大三つまでの複数回答で、かっこ内は各層の回答者数。支払った金額ではなく、意向を聞いた結果です。</figcaption>
 </figure>
 
 ## 宿は「節約したいもの」の1位でもある
