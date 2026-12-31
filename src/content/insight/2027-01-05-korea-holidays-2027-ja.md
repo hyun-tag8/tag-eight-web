@@ -14,7 +14,7 @@ featured: false
 draft: false
 ---
 
-<figure class="ap-hero ap-hero--in ap-fig--mono"><img style="object-position:50% 75%" src="/img/insight/2027-01-05-korea-holidays-evening-room.webp" alt="夕暮れの街が窓の外に見えるホテルの客室" width="1600" height="1067" decoding="async" /><figcaption>イメージ・AI生成</figcaption></figure>
+<figure class="ap-hero ap-hero--in"><img style="object-position:50% 12%" src="/img/insight/2027-01-05-korea-holidays-tokyo-station.webp" alt="青空の下、スーツケースを引いて東京駅の前を歩く女性" width="1600" height="1069" decoding="async" /><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>
 
 <p class="ap-lead">韓国の連休に合わせて、販促の予定は組んでいる。でも、同じ日が日本でも連休なのかは、並べて見ていない。2027年の10回を、日本の暦と重ねてみました。</p>
 
