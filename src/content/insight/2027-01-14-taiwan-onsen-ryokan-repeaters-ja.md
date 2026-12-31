@@ -13,7 +13,7 @@ featured: false
 draft: false
 ---
 
-<figure class="ap-hero ap-hero--in"><img src="/img/insight/2027-01-14-taiwan-onsen-ryokan-forest-bath.webp" alt="杉林に面した露天風呂の岩に置かれた木桶と手ぬぐい" width="1600" height="1067" decoding="async" style="object-position:50% 70%" /><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>
+<figure class="ap-hero ap-hero--in"><img src="/img/insight/2027-01-14-taiwan-onsen-ryokan-rotenburo.webp" alt="岩に囲まれた乳白色の露天風呂と木の湯桶" width="1600" height="1067" decoding="async" style="object-position:50% 70%" /><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>
 
 <p class="ap-lead">台湾向けに宿泊割引は出している。でも、何度も日本に来ている人の心に届いているのか分からない。旅行博の調査から、温泉旅館の伝え方を考えます。</p>
 
