@@ -2525,6 +2525,8 @@ body {
 .prose { --ap-note: var(--step-note); --ap-label: max(.75rem, var(--step--1)); --ap-rust: #B5502E; --ap-k: 14em; }
 .prose p, .prose li, .prose dd { line-break: strict; overflow-wrap: anywhere; }
 .prose .nb { white-space: nowrap; }
+/* 좁은 화면에서 제목을 끊을 폭 — 기사 front matter 의 titleMax (예: 11em) */
+@media (max-width: 600px) { .case-head__title { max-width: var(--title-max, none); } }
 
 /* 제목 아래 부제 / 첫 문단 */
 .prose .ap-sub { margin-top: .4rem; font-size: var(--step-1); font-weight: 500; line-height: 1.7; color: var(--ink); }
@@ -2686,6 +2688,36 @@ body {
 .ap-msg [lang=ko] > span { display: block; line-height: 1.7; }
 .ap-msg [lang=ko] > span:first-child { font-size: var(--step-1); font-weight: 500; line-height: 1.5; }
 .prose .ap-msg .ja { max-width: 31rem; margin: 1.1rem auto 0; font-size: var(--ap-note); line-height: 1.9; color: rgba(255, 255, 255, .86); }
+
+/* 글머리 사진 — 테두리 없이 가로로 넓게. 초점은 img 의 style="object-position:…" 로 */
+.prose .ap-hero { position: relative; margin: 0 0 2rem; }
+.prose .ap-hero img { border: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 700px) { .prose .ap-hero img { aspect-ratio: 16 / 8; } }
+.prose .ap-hero figcaption { margin-top: .5rem; text-align: right; }
+
+/* 하루의 시간 띠 — 위끝(밤)에서 아래끝(낮)으로. 눈금 있는 그래프가 아니다.
+   .a 위끝의 시각 / .b 시각이 정해지지 않은 구간(점선) / .c 아래끝의 시각 */
+.prose .ap-day { margin: 2.4rem 0; }
+.prose .ap-day figcaption { margin: 0 0 .8rem; text-align: left; font-size: var(--step-0); font-weight: 500; color: var(--ink); }
+.ap-sky { position: relative; height: 34rem; border-bottom: 1px solid var(--ink); background: linear-gradient(180deg, #0b0b0a 0, #0b0b0a 31%, #8c8c89 39%, #f1f1ef 46%, #fff 100%); }
+.ap-sky > div { position: absolute; left: clamp(1.1rem, 5vw, 2.4rem); right: clamp(1.1rem, 5vw, 2.4rem); }
+.ap-sky .tm { display: block; font-family: var(--sans); font-weight: 200; font-size: clamp(3.4rem, 17vw, 6rem); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.ap-sky .tx { display: block; margin-top: .7rem; line-height: 1.75; }
+.ap-sky .a { top: 1.6rem; color: #fff; }
+.ap-sky .b { top: 47%; padding: 1.1rem 0 1.1rem 1.1rem; border-left: 2px dashed var(--ink-25); color: var(--ink); }
+.ap-sky .b .tm { font-family: var(--cjk); font-weight: 500; font-size: var(--step-1); line-height: 1.4; letter-spacing: 0; }
+.ap-sky .b .tx { margin-top: .2rem; }
+.ap-sky .c { bottom: 1.4rem; color: var(--ink); }
+
+/* 문안 예시 — 현지어 문안과 일본어 풀이. 상자 대신 위아래 줄 */
+.prose .ap-copy { margin: 2.4rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.prose .ap-copy figcaption { margin: 0; padding: .75rem 0; text-align: left; border-bottom: 1px solid var(--rule); }
+.ap-copy .in { padding: clamp(1.3rem, 5vw, 2.2rem) 0; }
+.ap-copy [lang=zh-Hant] { font-family: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; color: var(--ink); }
+.ap-copy [lang=ko] { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; word-break: keep-all; color: var(--ink); }
+.ap-copy [lang] span { display: block; font-size: var(--step-1); line-height: 1.8; }
+.ap-copy [lang] span:first-child { font-size: var(--step-2); font-weight: 500; line-height: 1.5; }
+.prose .ap-copy .ja { margin: 1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--rule); font-size: var(--ap-note); line-height: 1.9; }
 
 /* TAG EIGHT の視点 — 러스트를 쓰는 한 곳 */
 .prose .ap-take { margin: clamp(3rem, 8vh, 4.5rem) 0 0; padding-top: 1.4rem; border-top: 3px solid var(--ap-rust); color: var(--ink); }
