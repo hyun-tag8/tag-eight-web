@@ -4,7 +4,6 @@
  * 줄은 WORKS 목록과 같은 CaseRows 를 쓴다. ja 전용.
  */
 import T from './T.astro';
-import Arrow from './Arrow.astro';
 import CaseRows from './CaseRows.astro';
 import type { Case } from '../data/cases';
 import { t, localePath, type Lang } from '../data/i18n';
@@ -17,6 +16,6 @@ const d = t[lang];
     <p class="seclabel">{d.works.eyebrow}</p>
     <h2 class="h-lg" style="margin-top:clamp(1.75rem,4vh,2.5rem)"><T text={d.works.head} lang={lang} /></h2>
     <CaseRows lang={lang} cases={cases} />
-    <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
+    <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span></a></p>
   </div>
 </section>

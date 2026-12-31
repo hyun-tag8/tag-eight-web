@@ -1,14 +1,11 @@
 ---
 import Sentences from '../components/Sentences.astro';
-import Arrow from '../components/Arrow.astro';
 import T from '../components/T.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import { getCases } from '../data/cases';
 import { company } from '../data/company';
 import { t, localePath, type Lang } from '../data/i18n';
-import { getHomeStream, fmtDate, CAT_SLUG } from '../lib/insight';
-import NewBadge from '../components/NewBadge.astro';
-import PromoBadge from '../components/PromoBadge.astro';
+import HomeInsight from '../components/HomeInsight.astro';
 import HomeWorks from '../components/HomeWorks.astro';
 import HomeServices from '../components/HomeServices.astro';
 import LabStrip from '../components/LabStrip.astro';
@@ -55,10 +52,6 @@ const svcAlt: Record<Lang, string[]> = {
   ],
 };
 
-/* 홈에 띄울 3건 — 분류마다 최신 1건씩.
-   「최신 3건」으로 뽑으면 한국 글만 3개 뜨는 날이 생기고,
-   그날은 대만을 다룬다는 신호가 사라진다. */
-const picks = await getHomeStream(lang, 3);
 ---
 
 <!-- 1. 히어로 — 3분할 세로 패널. 각 도시의 타임랩스 위에 아이덴티티가 서서히 떠오른다.
@@ -161,7 +154,7 @@ const picks = await getHomeStream(lang, 3);
         ))}
       </div>
     )}
-    <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
+    <p style="margin-top:var(--head-gap)"><a class="btn" href={localePath(lang, '/works')}><span>{d.nav.works}</span></a></p>
   </div>
 </section>
 )}
@@ -217,7 +210,7 @@ const picks = await getHomeStream(lang, 3);
     </div>
 
     <p style="margin-top:var(--head-gap)">
-      <a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a>
+      <a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span></a>
     </p>
   </div>
 </section>
@@ -254,43 +247,21 @@ const picks = await getHomeStream(lang, 3);
 
 <!-- 5. INSIGHT — 살아 있는 회사라는 신호. 1차 지시서(2026-12-02)로 하단 이동 — 첫 스크롤은 서비스 블록이 맡는다.
      분류마다 1건씩이라, 어느 날 봐도 韓国·台湾·お知らせ 세 축이 함께 선다. -->
-{picks.length > 0 && (
-  <section class="sec" data-layout="home-insight-v179">
+{(
+  <section class="sec" data-layout="home-insight-v200">
     <div class="wrap">
       <p class="seclabel">{d.journal.homeLabel}</p>
       <h2 class="h-lg" style="margin-top:clamp(1.75rem,4vh,2.5rem)"><T text={d.journal.homeHead} lang={lang} /></h2>
 
-      {/* 홈도 INSIGHT 페이지와 같은 3열. 다만 분류마다 최신 3건까지 세로로 쌓는다.
-          1건만 세우면 「가끔 쓰는 곳」으로 보이고, 쌓여 있으면 「계속 쓰는 곳」이 된다.
-          ⚠ 비어 있는 분류도 열을 남긴다 — 사라지면 그 시장은 안 한다로 읽힌다 */}
-      <div class="hins srows" style="margin-top:var(--head-gap)">
-        {picks.map(({ cat, posts }) => (
-          <div class="srow">
-            <p class="srow__head">
-              <a class="srow__link" href={localePath(lang, `/insight/${CAT_SLUG[cat as 'korea' | 'taiwan' | 'notice']}`)}>
-                <span>{d.journal.cat[cat as 'korea' | 'taiwan' | 'notice']}</span><Arrow variant="chev" cls="srow__arw" />
-              </a>
-            </p>
-            {posts.length === 0 ? (
-              <p class="srow__empty">{d.journal.catEmpty}</p>
-            ) : (
-              <div class="slist">
-                {posts.map((post) => (
-                  <a class="sitem" href={localePath(lang, `/insight/${post.data.postId}`)}>
-                    <span class="sitem__date">{fmtDate(post.data.date)}</span>
-                    <span class="sitem__title"><T text={post.data.title} lang={lang} /></span>
-                    <>{post.data.promo && <PromoBadge />}<>{post.data.promo && <PromoBadge />}<NewBadge date={post.data.date} /></></>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+      {/* INSIGHT 페이지와 같은 한 목록(2026-12-29). 분류를 행으로 나누지 않고 날짜순으로 세운다.
+          글이 아직 없는 언어판은 준비 중 한 줄. */}
+      <div style="margin-top:var(--head-gap)">
+        <HomeInsight lang={lang} />
       </div>
 
       <p style="margin-top:var(--head-gap)">
         <a class="btn" href={localePath(lang, '/insight')}>
-          <span>{d.nav.insight}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span>
+          <span>{d.nav.insight}</span>
         </a>
       </p>
     </div>

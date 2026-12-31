@@ -4,7 +4,6 @@
  * 2026-12-28 대표 확정(「가 가로 한 줄」). 업무 문구는 data/services.ts(CAPABILITIES 페이지와 공용), 문구 수정은 차후.
  */
 import T from './T.astro';
-import Arrow from './Arrow.astro';
 import { serviceGroups } from '../data/services';
 import { t, localePath, type Lang } from '../data/i18n';
 interface Props { lang: Lang }
@@ -36,7 +35,7 @@ const d = t[lang];
       ))}
     </div>
 
-    <p class="hsvc__cta"><a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span><span class="btn__slot"><Arrow variant="chev" cls="btn__arrow" /></span></a></p>
+    <p class="hsvc__cta"><a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span></a></p>
   </div>
 </section>
 
@@ -93,7 +92,7 @@ const d = t[lang];
      마우스를 떼면 고른 동사만 진하게 남는다 */
   @media (hover: hover) {
     .ct__tabs:has(.ct__tab:hover) .ct__tab:not(:hover) { opacity: .16; }
-    .ct__tabs .ct__tab:hover { opacity: 1; transform: scale(1.1); }
+    .ct__tabs .ct__tab:hover { opacity: 1; transform: scale(var(--grow-l)); }
   }
   .ct__tab:active { opacity: 1; transform: scale(1.06); }
   @media (min-width: 62rem) {
