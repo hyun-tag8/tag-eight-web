@@ -142,3 +142,26 @@ export function fmtDate(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
 }
+
+/**
+ * 공유 카드(og:image·twitter:image)와 구조화 데이터에 쓰는 기사 대표 사진. (2026-12-31)
+ *   1. cover
+ *   2. 없으면 본문에 처음 나오는 사진(<img> 또는 마크다운 이미지)
+ *   3. 그것도 없으면 undefined → 부르는 쪽이 공통 /og.jpg 를 쓴다
+ *
+ * ⚠ 화면 캡처(.ap-shot)는 건너뛴다. 남의 서비스 화면과 상호명이 기사의 얼굴이 되면 안 된다.
+ * ⚠ 이것 때문에 cover 를 채우지 말 것. cover 는 INSIGHT 첫 화면의 배경까지 바꾼다.
+ * ⚠ SVG 는 SNS 카드가 읽지 못하므로 제외한다.
+ */
+export function shareImage(post: Post): string | undefined {
+  if (post.data.cover) return post.data.cover;
+  const body = (post.body ?? '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<figure\b[^>]*\bap-shot\b[^>]*>[\s\S]*?<\/figure>/g, '');
+  const found = body.matchAll(/<img\b[^>]*?\ssrc=["']([^"']+)["']|!\[[^\]]*\]\(\s*([^\s)]+)/g);
+  for (const m of found) {
+    const src = m[1] ?? m[2];
+    if (/\.(webp|jpe?g|png)$/i.test(src)) return src;
+  }
+  return undefined;
+}
