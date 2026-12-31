@@ -2694,6 +2694,9 @@ body {
 .prose .ap-hero img { border: 0; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (min-width: 700px) { .prose .ap-hero img { aspect-ratio: 16 / 8; } }
 .prose .ap-hero figcaption { margin-top: .5rem; text-align: right; }
+/* 출처를 사진 안에 넣는 글머리 사진. 모바일 3:2 (2026-12-28 대표 결정) — 위 .ap-hero 뒤에 있어야 이긴다 */
+@media (max-width: 699.98px) { .prose .ap-hero--in img { aspect-ratio: 3 / 2; } }
+.prose .ap-hero--in figcaption { position: absolute; right: .6rem; bottom: .6rem; margin: 0; padding: .2rem .5rem; font-size: .68rem; line-height: 1.4; color: #fff; background: rgba(11, 11, 10, .55); }
 
 /* 하루의 시간 띠 — 위끝(밤)에서 아래끝(낮)으로. 눈금 있는 그래프가 아니다.
    .a 위끝의 시각 / .b 시각이 정해지지 않은 구간(점선) / .c 아래끝의 시각 */

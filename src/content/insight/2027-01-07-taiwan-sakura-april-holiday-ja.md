@@ -13,7 +13,7 @@ featured: false
 draft: false
 ---
 
-<figure class="ap-hero"><img src="/img/insight/2027-01-07-taiwan-sakura-branch.webp" alt="薄青い空に伸びる満開の桜の枝" width="1600" height="1067" decoding="async" /><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>
+<figure class="ap-hero ap-hero--in"><img src="/img/insight/2027-01-07-taiwan-sakura-branch.webp" alt="薄青い空に伸びる満開の桜の枝" width="1600" height="1067" decoding="async" /><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>
 
 <p class="ap-lead">2027年の桜の開花予想が出た2日後、台湾の旅行サイトは、4月の連休に桜が見られる街を記事で取り上げました。日本の宿や観光地は、1月に地元の桜をどう案内すればよいのでしょうか。</p>
 
