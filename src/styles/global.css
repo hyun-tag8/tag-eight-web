@@ -2511,3 +2511,181 @@ body {
 .closing .closing__answer,
 .closing .closing__invite { font-size: var(--hm-t); font-weight: 300; line-height: 1.6; color: #fff; }
 .closing .closing__note { font-size: var(--hm-b); color: var(--on-dark-55); }
+
+/* ============================================================
+   INSIGHT 기사 공통 부품 (ap- = article parts)  2026-12-30
+   기사 md 안에 <style> 을 따로 쓰지 않는다. 쓸 수 있는 부품과 규칙은
+   docs/INSIGHT_기사부품.md.
+   · 글자: 본문(--step-0) / 주석(--ap-note 13~14px) / 라벨(--ap-label 12px)
+           / 부제·리드(--step-1) / 큰 숫자·큰 낱말(--step-2, --step-3)
+   · 색: INK 와 회색만. 러스트(--ap-rust)는 「TAG EIGHT の視点」과
+         맺음 질문(.ap-ask) 한 곳에만 쓴다. 주황 숫자·주황 굵은 글자는 쓰지 않는다
+   · 네모 테두리 상자·둥근 버튼은 쓰지 않는다. 구분은 가는 줄로, 버튼은 .btn
+   ============================================================ */
+.prose { --ap-note: var(--step-note); --ap-label: max(.75rem, var(--step--1)); --ap-rust: #B5502E; --ap-k: 14em; }
+.prose p, .prose li, .prose dd { line-break: strict; overflow-wrap: anywhere; }
+.prose .nb { white-space: nowrap; }
+
+/* 제목 아래 부제 / 첫 문단 */
+.prose .ap-sub { margin-top: .4rem; font-size: var(--step-1); font-weight: 500; line-height: 1.7; color: var(--ink); }
+.prose .ap-lead { font-size: var(--step-1); line-height: 2; color: var(--ink); }
+
+/* 주석 · 출처 · 그림 설명 — 모두 같은 크기 */
+.prose .ap-src, .prose .ap-cap, .prose figcaption.ap-cap {
+  font-size: var(--ap-note); line-height: 1.75; color: var(--ink-55); text-align: left;
+}
+.prose p.ap-src { margin-top: .8rem; }
+.prose .ap-cap { margin: .9rem 0 0; }
+.prose .ap-lbl { margin: 0 0 .6rem; font-size: var(--ap-note); font-weight: 500; letter-spacing: .04em; color: var(--ink); }
+.prose .ap-ref { font-size: var(--ap-note); line-height: 1.8; color: var(--ink-55); }
+.prose .ap-ref p { margin: .6rem 0; }
+.prose .ap-ref--rule { margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+.prose .ap-ref ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.prose .ap-ref li { margin: 0; padding: .35rem 0; line-height: 1.7; }
+.prose .ap-ref .n { margin: 0 0 1.1rem; }
+
+/* 숫자 세 개 */
+.prose .ap-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem 1.6rem;
+  margin: 2.4rem 0 1.2rem; padding: 1.8rem 0 1.6rem;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
+}
+.ap-stats > div { min-width: 0; }
+.ap-stats b { display: block; font-weight: 300; font-size: var(--step-3); line-height: 1.05; letter-spacing: .01em; white-space: nowrap; color: var(--ink); }
+.ap-stats b small { font-size: .5em; font-weight: 400; margin-left: .12em; }
+.ap-stats .l { display: block; margin-top: .6rem; font-size: var(--ap-note); line-height: 1.7; color: var(--ink-55); }
+@media (max-width: 700px) { .prose .ap-stats { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; } }
+
+/* 가로 막대 — 이름 / 막대 / 값 (/ 금액). 좁은 화면에서는 이름이 막대 위로 올라간다 */
+.prose .ap-chart { margin: 2rem 0 .5rem; }
+.ap-bar, .ap-barhead {
+  display: grid; grid-template-columns: minmax(6.5em, var(--ap-k)) 1fr 3.6em; align-items: center; gap: .8rem;
+  font-size: var(--ap-note); line-height: 1.4; color: var(--ink);
+}
+.ap-bar { margin: .65rem 0; }
+.ap-bar--amt, .ap-barhead { grid-template-columns: minmax(6.5em, var(--ap-k)) 1fr 3.6em minmax(6.8em, auto); }
+.ap-barhead { font-size: var(--ap-label); color: var(--ink-55); margin-bottom: .4rem; }
+.ap-barhead span:nth-child(3) { text-align: right; }
+.ap-barhead span:nth-child(4) { text-align: right; padding-left: .8rem; }
+.ap-bar .v { white-space: nowrap; text-align: right; font-weight: 500; }
+.ap-bar .amt { white-space: nowrap; text-align: right; color: var(--ink-55); border-left: 1px solid var(--rule); padding-left: .8rem; }
+.ap-track { position: relative; height: 1rem; background: rgba(11, 11, 10, .07); }
+.ap-fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--ink); }
+.ap-prow { margin: 1.15rem 0; padding-bottom: 1.05rem; border-bottom: 1px solid var(--rule); }
+.ap-prow:last-of-type { border-bottom: 0; }
+.ap-prow .ap-bar { margin: 0; }
+.prose .ap-prow .note { margin: .45rem 0 0; font-size: var(--ap-note); line-height: 1.8; color: var(--ink-55); }
+.ap-prow .note b { font-weight: 500; color: var(--ink); }
+@media (min-width: 700px) { .prose .ap-prow .note { margin-left: calc(var(--ap-k) + .8rem); } }
+@media (max-width: 560px) {
+  .ap-bar { grid-template-columns: minmax(0, 1fr) 3.2em; gap: .3rem .6rem; }
+  .ap-bar--amt { grid-template-columns: minmax(0, 1fr) 3.2em minmax(5.4em, auto); }
+  .ap-bar .k { grid-column: 1 / -1; }
+  .ap-barhead { grid-template-columns: minmax(0, 1fr) 3.2em; gap: .3rem .6rem; }
+  .ap-barhead span:nth-child(2) { display: none; }
+  .ap-barhead:has(span:nth-child(4)) { grid-template-columns: minmax(0, 1fr) 3.2em minmax(5.4em, auto); }
+}
+
+/* 줄로 나눈 묶음 — 네모 상자 대신 위 줄 하나 */
+.prose .ap-rows { margin: 2rem 0; border-bottom: 1px solid var(--rule); }
+.ap-rows .cd { padding: 1.15rem 0 1.25rem; border-top: 1px solid var(--rule); }
+.ap-rows .cd:first-child { border-top-color: var(--ink); }
+.prose .ap-rows .cd p { margin: 0; line-height: 1.95; }
+.prose .ap-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4rem; margin: 2rem 0; border-top: 1px solid var(--ink); }
+@media (max-width: 700px) { .prose .ap-cases { grid-template-columns: minmax(0, 1fr); } }
+.ap-cases .cd { padding: 1.1rem 0 1.3rem; border-bottom: 1px solid var(--rule); }
+.ap-cases .ph { display: block; font-size: var(--ap-note); font-weight: 500; letter-spacing: .02em; color: var(--ink); }
+.prose .ap-cases dl { margin: .6rem 0 0; }
+.ap-cases dt { margin-top: .6rem; font-size: var(--ap-label); color: var(--ink-55); }
+.prose .ap-cases dd { margin: .15rem 0 0; font-size: var(--ap-note); line-height: 1.85; color: var(--ink); }
+
+/* 항목 : 값 목록 */
+.prose .ap-data { margin: 2rem 0; padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.prose .ap-data .h { margin: 0 0 .9rem; font-size: var(--ap-note); font-weight: 500; letter-spacing: .04em; color: var(--ink); }
+.prose .ap-data ul { list-style: none; margin: 0; padding: 0; }
+.prose .ap-data li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .5rem 0; border-bottom: 1px solid var(--rule); font-size: var(--ap-note); line-height: 1.7; color: var(--ink); }
+.prose .ap-data li:last-child { border-bottom: 0; }
+.ap-data li b { font-weight: 500; white-space: nowrap; }
+
+/* 그림 · 도표 묶음 */
+.prose .ap-fig, .prose .ap-shot, .prose .ap-figure { margin: 2.4rem 0; }
+.prose .ap-fig--mono img { filter: grayscale(1); }
+.prose .ap-shot--tall img { max-width: 420px; margin-inline: auto; }
+.prose .ap-figure .fh { margin: 0 0 1rem; font-size: var(--step-0); font-weight: 500; line-height: 1.6; color: var(--ink); }
+.ap-figure .fh span { display: block; margin-bottom: .25rem; font-size: var(--ap-label); font-weight: 400; letter-spacing: .12em; color: var(--ink-55); }
+/* 문장이 들어가는 표 — 좁은 화면에서 행을 세로로 쌓는다 */
+.prose .ap-tbl td, .prose .ap-tbl th { white-space: normal; vertical-align: top; }
+.prose .ap-tbl td:first-child, .prose .ap-tbl th:first-child { white-space: nowrap; }
+@media (max-width: 640px) {
+  .prose .ap-tbl--stack, .prose .ap-tbl--stack tbody, .prose .ap-tbl--stack tr, .prose .ap-tbl--stack td { display: block; width: 100%; }
+  .prose .ap-tbl--stack thead { display: none; }
+  .prose .ap-tbl--stack tr { padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+  .prose .ap-tbl--stack td { padding: .15rem 0; border: 0 !important; white-space: normal !important; }
+  .prose .ap-tbl--stack td:first-child { font-weight: 500; }
+  .prose .ap-tbl--stack td[data-l]::before { content: attr(data-l) "："; color: var(--ink-55); }
+}
+
+/* 인용한 물음 */
+.prose .ap-q { margin: 1.2rem 0; padding-left: 1rem; border-left: 2px solid var(--ink); }
+.prose .ap-q p { margin: .3rem 0; }
+
+/* 두 갈래 비교 */
+.prose .ap-two { display: grid; gap: 1.8rem; margin: 1.8rem 0; }
+.ap-two > div { padding-top: 1rem; border-top: 1px solid var(--ink); }
+.prose .ap-two .pl { margin: 0 0 .5rem; font-family: var(--sans); font-weight: 300; font-size: var(--step-3); line-height: 1.2; letter-spacing: .01em; color: var(--ink); }
+@media (min-width: 700px) { .prose .ap-two { grid-template-columns: 1fr 1fr; gap: 2.4rem; } }
+
+/* 단계 흐름 — 빈 원(확정 전) → 채운 원(확정 후) */
+.prose .ap-flow { margin: 2.4rem 0; padding: 1.6rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); color: var(--ink); }
+.prose .ap-flow figcaption { margin: 0; text-align: left; font-size: var(--step-0); font-weight: 500; color: var(--ink); }
+.prose .ap-key { display: flex; gap: 1.4rem; margin: .5rem 0 0; font-size: var(--ap-note); line-height: 1.6; color: var(--ink-55); }
+.ap-key i, .ap-lane li::before { content: ""; box-sizing: border-box; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; }
+.ap-key i { display: inline-block; width: .72rem; height: .72rem; margin-right: .45em; vertical-align: -.05em; }
+.ap-key .on { background: var(--ink); }
+.ap-lane { margin-top: 1.7rem; }
+.prose .ap-lane .nm { margin: 0 0 .7rem; font-size: var(--ap-note); font-weight: 500; }
+.prose .ap-lane ol { display: grid; list-style: none; margin: 0; padding: 0; }
+.prose .ap-lane li { position: relative; margin: 0; padding: 0 0 1.3rem 2.2rem; line-height: 1.6; }
+.ap-lane li::before { position: absolute; z-index: 1; left: 0; top: .18rem; width: 1.1rem; height: 1.1rem; }
+.ap-lane li:last-child::before { background: var(--ink); }
+.ap-lane li:not(:last-child)::after { content: ""; position: absolute; left: .5rem; top: 1.3rem; bottom: -.2rem; border-left: 1.5px dashed var(--ink-25); }
+.prose .ap-lane li:last-child { padding-bottom: 0; font-weight: 500; }
+@media (min-width: 700px) {
+  .ap-lane { display: grid; grid-template-columns: 4.5rem 1fr; }
+  .prose .ap-lane ol { grid-template-columns: repeat(3, 1fr); }
+  .prose .ap-lane li { padding: 1.9rem 1.2rem 0 0; }
+  .ap-lane li:not(:last-child)::after { left: 1.4rem; right: .3rem; top: .7rem; bottom: auto; border-left: 0; border-top: 1.5px dashed var(--ink-25); }
+}
+
+/* 휴대폰 알림 — 검은 면 위의 흰 알림 한 장 */
+.prose .ap-lock { margin: 0 0 2rem; padding: clamp(3rem, 11vw, 5.5rem) clamp(1rem, 6vw, 4rem); background: var(--ink); }
+.prose .ap-msg { margin: 2.4rem 0; padding: clamp(1.6rem, 5vw, 3rem) clamp(1rem, 6vw, 4rem) clamp(1.5rem, 4vw, 2.4rem); background: var(--ink); }
+.ap-push { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .2rem .9rem; align-items: center; max-width: 31rem; margin: 0 auto; padding: 1rem 1.1rem; border-radius: 1.1rem; background: #fff; color: var(--ink); }
+.ap-ico { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .7rem; background: var(--ink); color: #fff; font-family: var(--sans); font-weight: 500; font-size: var(--ap-note); line-height: 1; }
+.ap-push b { font-weight: 500; font-size: var(--step-2); line-height: 1.4; }
+.prose .ap-msg figcaption { margin: 0 auto 1rem; max-width: 31rem; text-align: left; font-size: var(--ap-note); color: rgba(255, 255, 255, .78); }
+.ap-msg .ap-push { align-items: start; }
+.ap-msg [lang=ko] { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; word-break: keep-all; }
+.ap-msg [lang=ko] > span { display: block; line-height: 1.7; }
+.ap-msg [lang=ko] > span:first-child { font-size: var(--step-1); font-weight: 500; line-height: 1.5; }
+.prose .ap-msg .ja { max-width: 31rem; margin: 1.1rem auto 0; font-size: var(--ap-note); line-height: 1.9; color: rgba(255, 255, 255, .86); }
+
+/* TAG EIGHT の視点 — 러스트를 쓰는 한 곳 */
+.prose .ap-take { margin: clamp(3rem, 8vh, 4.5rem) 0 0; padding-top: 1.4rem; border-top: 3px solid var(--ap-rust); color: var(--ink); }
+.ap-take > * + * { margin-top: 1.3rem; }
+.prose .ap-take .h { margin: 0; font-size: var(--ap-note); font-weight: 500; color: var(--ap-rust); }
+.prose .ap-take h2 { margin-top: .5rem; font-size: var(--step-3); line-height: 1.55; }
+.prose .ap-take ol { list-style: none; margin: 1.6rem 0; padding: 0; counter-reset: v; }
+.prose .ap-take li { display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; margin: 0; padding: .8rem 0; border-top: 1px solid var(--rule); font-weight: 500; line-height: 1.7; counter-increment: v; }
+.prose .ap-take li:last-child { border-bottom: 1px solid var(--rule); }
+.ap-take li::before { content: counter(v); font-family: var(--sans); font-weight: 300; font-size: var(--step-2); line-height: 1; color: var(--ap-rust); }
+.prose .ap-take .b { margin-top: 1.8rem; font-size: var(--step-1); font-weight: 500; line-height: 1.95; }
+.prose .ap-ask { color: var(--ap-rust); font-weight: 500; }
+
+/* 기사 안 버튼 — 사이트 공통 .btn 을 그대로 쓴다 */
+/* 기운 상자가 좌우로 조금 나오므로 그만큼 폭을 줄이고 안쪽으로 들인다 */
+.prose a.btn { margin: 1.4rem 0 0 .6rem; color: var(--btn-p); text-decoration: none; max-width: calc(100% - 1.2rem); line-height: 1.5; text-align: left; }
+.prose a.btn > span { text-wrap: balance; }
+@media (max-width: 560px) { .prose a.btn { padding: .95rem 1.5rem; } }
+.prose a.btn:hover { opacity: 1; }
+.prose a.btn:active { color: var(--btn-k); }
