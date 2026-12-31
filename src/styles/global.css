@@ -2613,11 +2613,6 @@ body {
 .prose .ap-shot--tall img { max-width: 420px; margin-inline: auto; }
 .prose .ap-figure .fh { margin: 0 0 1rem; font-size: var(--step-0); font-weight: 500; line-height: 1.6; color: var(--ink); }
 .ap-figure .fh span { display: block; margin-bottom: .25rem; font-size: var(--ap-label); font-weight: 400; letter-spacing: .12em; color: var(--ink-55); }
-/* 메인 사진 — 리드 앞 한 장. 모바일 3:2, 700px 이상 2:1. 출처·AI生成 표기는 사진 안 오른쪽 아래에 작게 (2026-12-28 대표 결정) */
-.prose .ap-hero { position: relative; margin: 0 0 2rem; }
-.prose .ap-hero img { display: block; width: 100%; height: auto; border: 0; aspect-ratio: 3 / 2; object-fit: cover; }
-@media (min-width: 700px) { .prose .ap-hero img { aspect-ratio: 2 / 1; } }
-.prose .ap-hero figcaption { position: absolute; right: .6rem; bottom: .6rem; margin: 0; padding: .2rem .5rem; font-size: .68rem; line-height: 1.4; color: #fff; background: rgba(11, 11, 10, .55); }
 /* 문장이 들어가는 표 — 좁은 화면에서 행을 세로로 쌓는다 */
 .prose .ap-tbl td, .prose .ap-tbl th { white-space: normal; vertical-align: top; }
 .prose .ap-tbl td:first-child, .prose .ap-tbl th:first-child { white-space: nowrap; }
