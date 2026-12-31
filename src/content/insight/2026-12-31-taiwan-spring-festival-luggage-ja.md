@@ -10,7 +10,7 @@ tags:
   - 春節とホテル
 promo: false
 featured: false
-draft: true
+draft: false
 ---
 
 <style>
@@ -86,7 +86,7 @@ draft: true
 
 <figure class="t28-card">
 <figcaption>プラン選択画面の文案例</figcaption>
-<div class="in"><div lang="zh-Hant"><span>入住當天可免費寄放行李。</span><span>沒有交通IC卡，請洽櫃檯。</span></div><p class="ja">チェックイン当日は荷物を無料で預けられます。交通系ICカードをお持ちでない方はフロントへ。</p></div>
+<div class="in"><div lang="zh-Hant"><span>入住當天可免費寄放行李。</span><span>寄物櫃以交通IC卡上鎖，若無卡片請洽櫃檯。</span></div><p class="ja">チェックイン当日は荷物を無料で預けられます。ロッカーの施錠には交通系ICカードを使います。お持ちでない方はフロントへ。</p></div>
 </figure>
 
 <div class="t28-take">
