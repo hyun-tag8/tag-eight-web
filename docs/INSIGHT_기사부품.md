@@ -28,6 +28,7 @@
 | 경우별 정리(2열) | `<div class="ap-cases"><div class="cd"><span class="ph">① …</span><dl><dt>…</dt><dd>…</dd></dl></div>…</div>` |
 | 항목 : 값 목록 | `<div class="ap-data"><p class="h">DATA｜…</p><ul><li>항목 <b>56%</b></li></ul></div>` |
 | 도표 묶음 | `<figure class="ap-figure"><p class="fh"><span>FIGURE 01</span>제목</p>…<figcaption class="ap-cap">…</figcaption></figure>` |
+| 글머리 사진(테두리 없이 넓게) | `<figure class="ap-hero"><img … style="object-position:100% 60%"><figcaption>イメージ</figcaption></figure>` (초점만 img 의 style 로) |
 | 사진(AI 생성 이미지는 흑백) | `<figure class="ap-fig ap-fig--mono"><img …><figcaption>…</figcaption></figure>` |
 | 화면 캡처 | `<figure class="ap-shot">` (세로로 긴 캡처는 `ap-shot ap-shot--tall`) |
 | 문장이 들어가는 표 | `<table class="ap-tbl">`, 모바일에서 행을 쌓으려면 `ap-tbl ap-tbl--stack` + 각 `td` 에 `data-l="열 이름"` |
@@ -35,8 +36,14 @@
 | 두 갈래 비교 | `<div class="ap-two"><div><p class="pl">Seoul</p><p>…</p></div><div>…</div></div>` |
 | 단계 흐름 | `<figure class="ap-flow"><figcaption>…</figcaption><p class="ap-key"><span><i></i>確定前</span><span><i class="on"></i>確定後</span></p><div class="ap-lane"><p class="nm">ホテル</p><ol><li>…</li></ol></div></figure>` |
 | 휴대폰 알림 | `<div class="ap-lock"><div class="ap-push"><span class="ap-ico">AI</span><b>…</b></div></div>`, 문안까지 보일 때는 `<figure class="ap-msg">` |
+| 하루의 시간 띠(밤→낮) | `<figure class="ap-day"><figcaption>…</figcaption><div class="ap-sky"><div class="a"><span class="tm">06:25</span><span class="tx">…</span></div><div class="b"><span class="tm">到着後</span><span class="tx">…</span></div><div class="c"><span class="tm">15:00</span><span class="tx">…</span></div></div></figure>` |
+| 문안 예시(현지어 + 일본어 풀이) | `<figure class="ap-copy"><figcaption>…</figcaption><div class="in"><div lang="zh-Hant"><span>첫 줄</span><span>둘째 줄</span></div><p class="ja">…</p></div></figure>` (한국어는 `lang="ko"`) |
 | TAG EIGHT の視点 | `<div class="ap-take"><p class="h">TAG EIGHT の視点</p> … <ol><li>…</li></ol><p class="b">…</p></div>` |
 | 맺음 질문 | `<p class="ap-ask">…</p>` |
 | 참고 자료 | `<div class="ap-ref">…</div>` (위에 줄을 그으려면 `ap-ref ap-ref--rule`) |
 | 버튼 | `<a class="btn btn--long" href="/contact/?s=…"><span>…</span></a>` |
 | 줄바꿈 금지 | `<span class="nb">…</span>` |
+
+## 제목 줄바꿈
+
+좁은 화면에서 제목을 특정 자리에서 끊고 싶으면 기사에 style 을 쓰지 말고 front matter 에 `titleMax: 11em` 처럼 폭을 적는다(600px 이하에서만 적용).

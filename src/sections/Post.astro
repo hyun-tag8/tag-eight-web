@@ -100,7 +100,7 @@ const articleLd = JSON.stringify({
           ))}
         </p>
       )}
-      <h1 class="case-head__title"><T text={post.data.title} lang={lang} /></h1>
+      <h1 class="case-head__title" style={post.data.titleMax ? `--title-max:${post.data.titleMax}` : undefined}><T text={post.data.title} lang={lang} /></h1>
     </div>
   </header>
 
