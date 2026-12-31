@@ -104,6 +104,10 @@ type Dict = {
     guideHead: string; guideSub: string;
     /** 3열 박스의 열 이름 */
     cat: { korea: string; taiwan: string; notice: string };
+    /** 화면에서 크게 세우는 짧은 분류명. 페이지 title·기사 표기는 검색용으로 cat(긴 이름)을 그대로 쓴다 */
+    catShort: { korea: string; taiwan: string; notice: string };
+    /** 분류를 가리지 않는 목록 */
+    catAll: string;
     /** 열이 비었을 때 */
     catEmpty: string;
     /** 홈의 신설 블록 */
@@ -352,6 +356,8 @@ export const t: Record<Lang, Dict> = {
       guideHead: '韓国・台湾のメディア施策を、はじめから。',
       guideSub: 'インフルエンサー起用、NAVERブログ、プレスリリース、テレビPPL。仕組みと進め方を、実務の言葉で書いています。',
       cat: { korea: '韓国インサイト', taiwan: '台湾インサイト', notice: 'お知らせ' },
+      catShort: { korea: '韓国', taiwan: '台湾', notice: 'お知らせ' },
+      catAll: 'すべて',
       catEmpty: '準備中',
       homeLabel: 'INSIGHT',
       homeHead: '市場は、いま動いている。',
@@ -616,6 +622,8 @@ export const t: Record<Lang, Dict> = {
       guideHead: '한국·대만 미디어 실행을, 처음부터.',
       guideSub: '인플루언서 기용, 네이버 블로그, 프레스 릴리스, TV PPL. 구조와 진행 방식을 실무의 언어로 씁니다.',
       cat: { korea: '한국 인사이트', taiwan: '대만 인사이트', notice: '소식' },
+      catShort: { korea: '한국', taiwan: '대만', notice: '소식' },
+      catAll: '전체',
       catEmpty: '준비 중',
       homeLabel: 'INSIGHT',
       homeHead: '시장은, 지금 움직이고 있다.',
@@ -880,6 +888,8 @@ export const t: Record<Lang, Dict> = {
       guideHead: '韓國・台灣的媒體操作，從頭說起。',
       guideSub: '網紅合作、NAVER部落格、新聞稿發布、電視置入。以實務語言說明架構與執行方式。',
       cat: { korea: '韓國洞察', taiwan: '台灣洞察', notice: '消息' },
+      catShort: { korea: '韓國', taiwan: '台灣', notice: '消息' },
+      catAll: '全部',
       catEmpty: '準備中',
       homeLabel: 'INSIGHT',
       homeHead: '市場，正在移動。',

@@ -83,6 +83,21 @@ export async function getHomeStream(lang: Lang, n = 3): Promise<{ cat: Category;
   return STREAM.map((c) => ({ cat: c, posts: s[c].slice(0, n) }));
 }
 
+/**
+ * 홈의 한 목록 — INSIGHT 페이지와 같은 줄 구성으로 n건.
+ * 분류마다 최신 1건은 반드시 넣고, 남는 자리를 전체 최신순으로 채운 뒤 날짜순으로 세운다.
+ * ⚠ 단순히 「최신 n건」으로 뽑으면 한국 글만 뜨는 날이 생기고, 그날은 대만을 다룬다는 신호가 사라진다.
+ */
+export async function getHomeList(lang: Lang, n = 5): Promise<{ cat: 'korea' | 'taiwan' | 'notice'; post: Post }[]> {
+  const s = await getStream(lang);
+  type Row = { cat: 'korea' | 'taiwan' | 'notice'; post: Post };
+  const all: Row[] = STREAM.flatMap((c) => s[c].map((post) => ({ cat: c as Row['cat'], post })));
+  const byNew = (a: Row, b: Row) => +b.post.data.date - +a.post.data.date;
+  const heads = STREAM.map((c) => all.find((r) => r.cat === c)).filter((r): r is Row => !!r);
+  const rest = all.filter((r) => !heads.includes(r)).sort(byNew);
+  return [...heads, ...rest.slice(0, Math.max(0, n - heads.length))].sort(byNew);
+}
+
 /** NEW 배지가 붙는 기간(일). 판정은 브라우저에서 한다 — 아래 isFresh 주석 참조 */
 export const NEW_DAYS = 7;
 

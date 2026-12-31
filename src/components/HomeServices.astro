@@ -1,0 +1,104 @@
+---
+/**
+ * 홈 CAPABILITIES — 네 동사를 가로 한 줄로 크게. 고른 동사 하나만 진하고, 아래에 그 업무가 한 줄씩 나온다.
+ * 2026-12-28 대표 확정(「가 가로 한 줄」). 업무 문구는 data/services.ts(CAPABILITIES 페이지와 공용), 문구 수정은 차후.
+ */
+import T from './T.astro';
+import { serviceGroups } from '../data/services';
+import { t, localePath, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t[lang];
+---
+<section class="sec sec--flush sec--tint hsvc">
+  <div class="wrap">
+    <p class="seclabel">{d.whatWeDo.eyebrow}</p>
+    <p class="secsub hsvc__lead">
+      <span class="jp-line"><T text="私たちが担う仕事です。" lang={lang} /></span>
+      <span class="jp-line"><T text="単体でも、組み合わせでも。実施内容に合わせて、費用と期間をご提案します。" lang={lang} /></span>
+    </p>
+
+    <div class="hv">
+      <div class="ct__tabs" role="tablist" aria-label="CAPABILITIES">
+        {serviceGroups.map((grp, i) => (
+          <button class="ct__tab" role="tab" type="button" id={`ct-tab-${i}`} aria-controls={`ct-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{grp.g}</button>
+        ))}
+      </div>
+      {serviceGroups.map((grp, i) => (
+        <div class="ct__panel" role="tabpanel" id={`ct-panel-${i}`} aria-labelledby={`ct-tab-${i}`} hidden={i !== 0}>
+          <ul class="svl">
+            {grp.items.map(([name, desc]) => (
+              <li><p class="svl__name"><T text={name} lang={lang} /></p><p class="svl__desc"><T text={desc} lang={lang} /></p></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <p class="hsvc__cta"><a class="btn" href={localePath(lang, '/capabilities')}><span>{d.nav.service}</span></a></p>
+  </div>
+</section>
+
+<script>
+  {
+    const sec = document.querySelector<HTMLElement>('.hsvc')!;
+    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('.ct__tab')];
+    const panels = [...sec.querySelectorAll<HTMLElement>('.ct__panel')];
+    const pick = (i: number, focus = false) => {
+      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+      panels.forEach((p, k) => { p.hidden = k !== i; });
+      if (focus) tabs[i].focus();
+    };
+    let wait = 0;
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => pick(i));
+      /* 마우스가 있는 기기는 올리기만 해도 그 동사의 업무로 바뀐다(2026-12-28 대표 요청).
+         스쳐 지나갈 때 깜빡이지 않게 아주 짧게 기다린다. 터치는 지금처럼 누른다 */
+      b.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        clearTimeout(wait); wait = window.setTimeout(() => pick(i), 60);
+      });
+      b.addEventListener('pointerleave', () => clearTimeout(wait));
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') pick((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') pick((i + tabs.length - 1) % tabs.length, true);
+      });
+    });
+  }
+</script>
+
+<style>
+  .hsvc__lead { margin-top: clamp(1.75rem, 4vh, 2.5rem); }
+  .hsvc__cta { margin-top: var(--head-gap); }
+  .hv { margin-top: var(--head-gap); }
+
+  /* 공용: 업무 목록. 한 줄에 한 업무, 왼쪽 이름·오른쪽 설명 */
+  .svl { margin: 0; padding: 0; list-style: none; }
+  .svl li { display: grid; gap: .2rem; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
+  .svl__name { font-size: var(--hm-b); font-weight: 500; line-height: 1.7; }
+  .svl__desc { font-size: var(--hm-b); line-height: 1.85; color: var(--ink-55); }
+  @media (min-width: 62rem) { .svl li { grid-template-columns: 24rem minmax(0, 1fr); gap: 0 2rem; align-items: baseline; } }
+
+  /* 네 동사 — 고른 하나만 진하다 */
+  .ct__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; padding-bottom: clamp(1rem, 2.4vh, 1.5rem); border-bottom: 1px solid var(--ink); }
+  .ct__tab {
+    padding: 0; border: 0; background: none; cursor: pointer; text-align: left; white-space: nowrap;
+    font-family: inherit; font-size: clamp(2.6rem, 13vw, 4rem); font-weight: 200; line-height: 1.25; letter-spacing: 0;
+    color: var(--ink); opacity: .26; transform-origin: center bottom;
+    transition: opacity .25s ease, transform .35s cubic-bezier(.16, 1, .3, 1);
+  }
+  .ct__tab[aria-selected='true'] { opacity: 1; }
+  /* 호버 — 올리면 진해지며 커지고(그 동사가 곧 선택된다), 나머지는 더 옅어진다. transform 이라 자리는 밀리지 않는다.
+     마우스를 떼면 고른 동사만 진하게 남는다 */
+  @media (hover: hover) {
+    .ct__tabs:has(.ct__tab:hover) .ct__tab:not(:hover) { opacity: .16; }
+    .ct__tabs .ct__tab:hover { opacity: 1; transform: scale(var(--grow-l)); }
+  }
+  .ct__tab:active { opacity: 1; transform: scale(1.06); }
+  @media (min-width: 62rem) {
+    .ct__tabs { display: flex; justify-content: space-between; align-items: baseline; }
+    .ct__tab { font-size: clamp(4rem, 6.4vw, 6.5rem); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ct__tab { transition: none; } }
+
+</style>

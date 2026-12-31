@@ -1,0 +1,61 @@
+---
+/**
+ * INSIGHT 글 목록의 줄 — INSIGHT 페이지와 홈이 함께 쓴다.
+ * 줄 구성은 WORKS 와 같다: 왼쪽 작은 글(분류·날짜) · 제목 · 꺾쇠.
+ * 호버는 올린 줄만 남고 그 줄의 글이 살짝 커진다 (2026-12-29 대표 확정).
+ *
+ * compact: 홈용. 섹션이 이어지는 자리라 제목을 한 단 작게, 줄 간격을 좁게.
+ * slot: 목록 끝에 붙일 것(거른 결과가 없을 때의 안내 등).
+ */
+import T from './T.astro';
+import Arrow from './Arrow.astro';
+import NewBadge from './NewBadge.astro';
+import PromoBadge from './PromoBadge.astro';
+import { t, localePath, type Lang } from '../data/i18n';
+import { fmtDate, type Post } from '../lib/insight';
+
+interface Props { lang: Lang; items: { cat: 'korea' | 'taiwan' | 'notice'; post: Post }[]; compact?: boolean }
+const { lang, items, compact = false } = Astro.props;
+const d = t[lang];
+---
+<div class:list={['irs', compact && 'irs--compact']}>
+  {items.map(({ cat, post }) => (
+    <a class="ir" data-cat={cat} href={localePath(lang, `/insight/${post.data.postId}`)}>
+      <span class="ir__meta"><span>{d.journal.catShort[cat]}</span><span>{fmtDate(post.data.date)}</span></span>
+      <span class="ir__title"><T text={post.data.title} lang={lang} /><>{post.data.promo && <PromoBadge />}<NewBadge date={post.data.date} /></></span>
+      <Arrow variant="chev" cls="ir__arw" />
+    </a>
+  ))}
+  <slot />
+</div>
+
+<style>
+  /* 줄: 분류·날짜 | 제목 | 꺾쇠 */
+  .irs { border-top: 1px solid var(--ink); overflow-x: clip; }
+  .ir { display: grid; grid-template-columns: minmax(0, 1fr) 1rem; gap: .25rem 1.5rem; align-items: center; padding-block: clamp(1.3rem, 3.2vh, 1.9rem); border-bottom: 1px solid var(--rule); color: var(--ink); transition: opacity .3s ease; }
+  .ir[hidden] { display: none; }
+  .ir__meta { grid-column: 1; display: flex; gap: .2rem 1.25rem; font-size: var(--step-note); line-height: 1.8; color: var(--ink-55); }
+  .ir__title { grid-column: 1; justify-self: start; max-width: 94%; font-size: clamp(1.25rem, 2.1vw, 1.9rem); font-weight: 200; line-height: 1.5; transform-origin: left center; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .ir__title :global(.nbadge), .ir__title :global(.pbadge) { margin-left: .7rem; vertical-align: .25em; }
+  .ir :global(.ir__arw) { grid-column: 2; grid-row: 1 / span 2; width: 1rem; height: 1rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+  @media (min-width: 62rem) {
+    .ir { grid-template-columns: 12rem minmax(0, 1fr) 1rem; }
+    .ir__meta { flex-direction: column; }
+    .ir__title { grid-column: 2; }
+    .ir :global(.ir__arw) { grid-column: 3; grid-row: auto; }
+  }
+  /* 홈용: 제목 한 단 작게(항목 제목 단), 분류와 날짜는 한 줄로 */
+  .irs--compact .ir { padding-block: clamp(.85rem, 2vh, 1.1rem); }
+  .irs--compact .ir__title { font-size: clamp(1rem, .9rem + .45vw, 1.25rem); font-weight: 300; line-height: 1.6; }
+  @media (min-width: 62rem) { .irs--compact .ir__meta { flex-direction: row; gap: 0 1rem; } }
+  /* 호버 — 올린 줄만 남고(WORKS 와 같은 문법) 그 줄의 글이 살짝 커진다.
+     font-size 가 아니라 scale 이라 줄 높이와 옆 줄은 밀리지 않는다 */
+  @media (hover: hover) {
+    .irs:hover .ir { opacity: .28; }
+    .irs:hover .ir:hover { opacity: 1; }
+    .ir:hover .ir__title { transform: scale(var(--grow-s)); }
+    .ir:hover :global(.ir__arw) { transform: translateX(4px) scale(1.7); }
+  }
+  .ir:active .ir__title { transform: scale(1.03); }
+  @media (prefers-reduced-motion: reduce) { .ir, .ir__title { transition: none; } }
+</style>

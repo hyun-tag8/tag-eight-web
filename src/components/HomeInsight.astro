@@ -1,0 +1,75 @@
+---
+/**
+ * 홈의 INSIGHT 목록 — 한 목록 + 시장 거르기 (2026-12-30 대표 확정: "나 거르기가 좋다").
+ *
+ * · すべて: 날짜순 5건(분류마다 최신 1건은 꼭 들어간다, lib getHomeList)
+ * · 韓国 / 台湾: 그 시장의 최신 4건. お知らせ는 すべて 에서만 보인다
+ * · 제목은 PC 20px · 모바일 16px (대표: "항목 글이 좀 크다")
+ * 줄 모양과 호버는 INSIGHT 페이지와 같은 InsightRows 를 쓴다.
+ */
+import InsightRows from './InsightRows.astro';
+import { t, type Lang } from '../data/i18n';
+import { getHomeList, getStream } from '../lib/insight';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t[lang];
+type SC = 'korea' | 'taiwan' | 'notice';
+const MARKETS = ['korea', 'taiwan'] as const;
+const PER_MARKET = 4;
+const stream = await getStream(lang);
+const list = await getHomeList(lang, 5);
+/* 전체 5건 + 시장별 최신 4건을 한 번에 깔아 두고, 버튼이 보일 줄만 고른다 */
+const inAll = new Set(list.map((r) => r.post.id));
+const perCat = MARKETS.flatMap((c) => stream[c].slice(0, PER_MARKET).map((post) => ({ cat: c as SC, post })));
+const union = [...list, ...perCat.filter((r) => !inAll.has(r.post.id))]
+  .sort((a, b) => +b.post.data.date - +a.post.data.date);
+const allIds = JSON.stringify(list.map((r) => String(r.post.data.postId)));
+---
+{list.length === 0 ? (
+  <p class="srow__empty">{d.journal.empty}</p>
+) : (
+  <div class="hi" data-all={allIds} data-per={PER_MARKET}>
+    <div class="hf" role="group" aria-label={d.journal.eyebrow}>
+      <button class="hf__b" type="button" data-f="all" aria-pressed="true">{d.journal.catAll}</button>
+      {MARKETS.map((c) => (
+        <button class="hf__b" type="button" data-f={c} aria-pressed="false" aria-label={d.journal.cat[c]}>{d.journal.catShort[c]}</button>
+      ))}
+    </div>
+    <InsightRows lang={lang} items={union} compact>
+      <p class="hf__empty" hidden>{d.journal.catEmpty}</p>
+    </InsightRows>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.hi').forEach((hi) => {
+    const all: string[] = JSON.parse(hi.dataset.all || '[]');
+    const per = Number(hi.dataset.per) || 4;
+    const rows = [...hi.querySelectorAll<HTMLAnchorElement>('.ir')];
+    const bs = [...hi.querySelectorAll<HTMLButtonElement>('.hf__b')];
+    const empty = hi.querySelector<HTMLElement>('.hf__empty');
+    const idOf = (r: HTMLAnchorElement) => decodeURIComponent(r.getAttribute('href')!.replace(/\/$/, '').split('/').pop()!);
+    const apply = (f: string) => {
+      bs.forEach((x) => x.setAttribute('aria-pressed', x.dataset.f === f ? 'true' : 'false'));
+      let n = 0;
+      rows.forEach((r) => {
+        const show = f === 'all' ? all.includes(idOf(r)) : r.dataset.cat === f && n < per;
+        if (show) n++;
+        r.hidden = !show;
+      });
+      if (empty) empty.hidden = n > 0;
+    };
+    bs.forEach((b) => b.addEventListener('click', () => apply(b.dataset.f!)));
+    apply('all');
+  });
+</script>
+
+<style>
+  /* INSIGHT 페이지의 거르기 버튼(.ia__fb)과 같은 값 */
+  .hf { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: clamp(.8rem, 2vh, 1.1rem); }
+  .hf__b { padding: .2rem 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: var(--hm-b); color: var(--ink); opacity: .62; transition: opacity .25s ease; }
+  .hf__b:hover { opacity: .85; }
+  .hf__b[aria-pressed='true'] { opacity: 1; font-weight: 500; }
+  .hi :global(.hf__empty) { margin: 0; padding-block: 1.2rem; color: var(--ink-55); font-size: var(--hm-b); }
+</style>

@@ -1,0 +1,53 @@
+---
+/**
+ * # × ∞ — 굵은 획이 한 획씩 그어진다(2026-12-29 대표: "굵은 폰트를 그리는 느낌으로").
+ * 획마다 path 를 나눠 순서대로 긋는다. JS 가 .is-armed(숨김) → .is-drawn(긋기)을 붙인다.
+ * JS 가 없거나 모션 최소화면 처음부터 다 그려진 상태로 보인다.
+ */
+---
+<div class="ng" aria-hidden="true">
+  <svg class="ng__svg" viewBox="0 0 100 100">
+    <path pathLength="1" style="--i:0" d="M34 4 L26 96" />
+    <path pathLength="1" style="--i:1" d="M70 4 L62 96" />
+    <path pathLength="1" style="--i:2" d="M6 32 L96 32" />
+    <path pathLength="1" style="--i:3" d="M4 66 L94 66" />
+  </svg>
+  <span class="ng__x">&times;</span>
+  <svg class="ng__svg ng__svg--inf" viewBox="0 0 160 92">
+    <path pathLength="1" d="M80 46 C64 16, 24 16, 20 46 C24 76, 64 76, 80 46 C96 16, 136 16, 140 46 C136 76, 96 76, 80 46 Z" />
+  </svg>
+</div>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    document.querySelectorAll<HTMLElement>('.ng').forEach((g) => {
+      g.classList.add('is-armed');
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        g.classList.add('is-drawn'); io.disconnect();
+        g.querySelector('.ng__svg--inf path')!.addEventListener('animationend', () => g.classList.add('is-done'), { once: true });
+      }), { threshold: 0.6 });
+      io.observe(g);
+    });
+  }
+</script>
+
+<style>
+  .ng { display: flex; align-items: center; gap: clamp(1.25rem, 4vw, 3.5rem); color: inherit; }
+  .ng__svg { height: var(--ng-h, clamp(4.5rem, 17vw, 13rem)); width: auto; display: block; overflow: visible; }
+  .ng__svg path { fill: none; stroke: currentColor; stroke-width: 12; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .ng__svg--inf path { stroke-width: 11; stroke-linejoin: round; }
+  .ng__x { font-family: var(--sans); font-weight: 400; font-size: clamp(1.2rem, 3vw, 2.6rem); opacity: .6; }
+  /* 긋기 전 */
+  /* 길이 0 인 대시도 가는 점으로 찍힌다. 긋기 전에는 아예 감춘다 */
+  .ng.is-armed path { stroke-dashoffset: 1; visibility: hidden; }
+  .ng.is-armed .ng__x { opacity: 0; }
+  /* 긋기 — # 은 세로 두 획, 가로 두 획 순서로. 이어서 ×, 마지막에 ∞ 를 한 붓으로 */
+  .ng.is-drawn path { animation: ng-draw .42s cubic-bezier(.5, 0, .2, 1) calc(.15s + var(--i, 0) * .3s) forwards; }
+  .ng.is-drawn .ng__x { opacity: .6; transition: opacity .4s ease 1.45s; }
+  .ng.is-drawn .ng__svg--inf path { animation: ng-draw 1.5s cubic-bezier(.6, 0, .25, 1) 1.75s forwards; }
+  @keyframes ng-draw { from { stroke-dashoffset: 1; visibility: visible; } to { stroke-dashoffset: 0; visibility: visible; } }
+  /* 다 그은 뒤에는 대시를 풀어 이음매를 없앤다 */
+  .ng.is-done path { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; visibility: visible; }
+</style>
