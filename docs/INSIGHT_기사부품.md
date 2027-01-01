@@ -29,6 +29,7 @@
 | 항목 : 값 목록 | `<div class="ap-data"><p class="h">DATA｜…</p><ul><li>항목 <b>56%</b></li></ul></div>` |
 | 도표 묶음 | `<figure class="ap-figure"><p class="fh"><span>FIGURE 01</span>제목</p>…<figcaption class="ap-cap">…</figcaption></figure>` |
 | 글머리 사진(테두리 없이 넓게) | `<figure class="ap-hero"><img … style="object-position:100% 60%"><figcaption>イメージ</figcaption></figure>` (초점만 img 의 style 로) |
+| 글머리 사진(출처는 사진 안) | `<figure class="ap-hero ap-hero--in"><img …><figcaption>イメージ　写真：Adobe Stock</figcaption></figure>` (AI 생성이면 `ap-fig--mono` 를 더하고 `イメージ・AI生成`) |
 | 사진(AI 생성 이미지는 흑백) | `<figure class="ap-fig ap-fig--mono"><img …><figcaption>…</figcaption></figure>` |
 | 화면 캡처 | `<figure class="ap-shot">` (세로로 긴 캡처는 `ap-shot ap-shot--tall`) |
 | 문장이 들어가는 표 | `<table class="ap-tbl">`, 모바일에서 행을 쌓으려면 `ap-tbl ap-tbl--stack` + 각 `td` 에 `data-l="열 이름"` |
